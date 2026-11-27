@@ -4,6 +4,11 @@ import Link from "next/link";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  BlockScreenMock,
+  NudgeScreenMock,
+  PhoneFrame,
+} from "@/components/reelBlocker/ReelScreenMock";
+import {
   Activity,
   BarChart3,
   Download,
@@ -14,6 +19,7 @@ import {
   Target,
   Trophy,
   BookOpen,
+  ArrowRight,
 } from "lucide-react";
 
 const PLAYSTORE_URL =
@@ -273,6 +279,91 @@ export default function YourHourFeaturesModernPage() {
             </motion.div>
           </AnimatePresence>
         </div>
+      </section>
+
+      {/* SHORT VIDEO BLOCKER HIGHLIGHT */}
+      <section
+        id="reel-blocker"
+        className="container mx-auto max-w-7xl px-4 pb-24"
+      >
+        <Link
+          href="/reel-blocker"
+          aria-label="Open Short Video Blocker feature details"
+          className="group block rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 transition-all hover:border-[#00BCD4] hover:shadow-2xl hover:shadow-cyan-500/20"
+        >
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-6">
+                <span className="inline-flex items-center gap-2 font-semibold border border-[#00BCD4] px-4 py-2 rounded-full text-[#00BCD4]">
+                  <ShieldCheck className="w-4 h-4" /> Short Video Blocker
+                </span>
+                <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-950">
+                  Pro
+                </span>
+                <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-950">
+                  Just track is free
+                </span>
+              </div>
+
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight">
+                Stop endless
+                <span className="text-[#00BCD4]"> short-video scrolling</span>
+              </h2>
+
+              <p className="text-slate-300 mt-4 text-lg">
+                Block Reels, Shorts and Spotlight while keeping the rest of
+                each app usable. Block them, set a daily limit, get a nudge to
+                pause, or just track your watch time, app by app.
+              </p>
+
+              <div className="flex flex-wrap gap-2 mt-6">
+                {[
+                  "YouTube Shorts",
+                  "Instagram Reels",
+                  "Snapchat Spotlight",
+                  "Facebook Reels",
+                ].map((platform) => (
+                  <span
+                    key={platform}
+                    className="rounded-full border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-sm text-slate-300"
+                  >
+                    {platform}
+                  </span>
+                ))}
+              </div>
+
+              <ul className="mt-6 space-y-2 text-slate-400">
+                <li>• Block, Daily limit, Nudge or Just track</li>
+                <li>• Blocked hours, unlocks and a lock for your settings</li>
+                <li>• Your data stays on your device</li>
+              </ul>
+
+              <span className="inline-flex items-center gap-2 mt-8 bg-[#00BCD4] font-semibold px-5 py-3 rounded-full transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/40">
+                View Feature Details
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+
+            <div className="flex justify-center gap-4">
+              <PhoneFrame
+                label="YourHour block screen: YouTube Shorts, Blocked. The rest of YouTube still works."
+                className="w-56"
+              >
+                <BlockScreenMock surfaceName="YouTube Shorts" appName="YouTube" />
+              </PhoneFrame>
+              <PhoneFrame
+                label="YourHour nudge screen: Time for a pause?"
+                className="hidden sm:block w-56 mt-10"
+              >
+                <NudgeScreenMock
+                  surfaceName="Instagram Reels"
+                  reels={10}
+                  time="6 Minutes"
+                />
+              </PhoneFrame>
+            </div>
+          </div>
+        </Link>
       </section>
 
       {/* BENTO GRID */}

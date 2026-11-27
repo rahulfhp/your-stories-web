@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // yourhourapp Website pages 
     { url: `${websiteBase}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${websiteBase}/blogs`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${websiteBase}/reel-blocker`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${websiteBase}/faqs`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${websiteBase}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
   ];

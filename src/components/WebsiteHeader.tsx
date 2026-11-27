@@ -82,6 +82,12 @@ export default function WebsiteHeader() {
                 Android TV
               </Link>
               <Link
+                href="/reel-blocker"
+                className="hover:text-[#00BCD4] transition-colors"
+              >
+                Reel Blocker
+              </Link>
+              <Link
                 href="/blogs"
                 className="hover:text-[#00BCD4] transition-colors"
               >
@@ -201,6 +207,13 @@ export default function WebsiteHeader() {
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Android TV
+                  </Link>
+                  <Link
+                    href="/reel-blocker"
+                    className="hover:text-[#00BCD4] transition-colors py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Reel Blocker
                   </Link>
                   <Link
                     href="/blogs"
