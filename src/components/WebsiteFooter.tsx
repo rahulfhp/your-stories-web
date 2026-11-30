@@ -21,7 +21,7 @@ export default function WebsiteFooter() {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/mindefy_technologies?igsh=MThpZGRkeWNxdHhnaA==",
+      href: "https://www.instagram.com/yourhour_app?cnvx=bnE2MnR2MXBlOGh4",
       background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
       icon: (
         <svg
@@ -51,7 +51,7 @@ export default function WebsiteFooter() {
     },
     {
       name: "YouTube",
-      href: "https://www.youtube.com/@YourHour_2018",
+      href: "https://youtube.com/@yourhourapp?si=ZKJ_jm8k6Y8REgHI",
       background: "#FF0000",
       icon: (
         <svg
