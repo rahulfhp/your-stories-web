@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Header from "@/components/Header";
 import WebsiteHeader from "@/components/WebsiteHeader";
 import { Toaster } from "react-hot-toast";
 import { useThemeStore } from "@/stores/theme";
 import Footer from "./Footer";
 import WebsiteFooter from "./WebsiteFooter";
-import { getDomainType } from "@/lib/domainUtils";
+import { useDomainType } from "@/lib/useDomainType";
 
 interface ClientLayoutProps {
   children: React.ReactNode;
@@ -15,14 +15,7 @@ interface ClientLayoutProps {
 
 export default function ClientLayout({ children }: ClientLayoutProps) {
   const { theme } = useThemeStore();
-  const [domainType, setDomainType] = useState<
-    "app" | "website" | "localhost" | null
-  >(null);
-
-  useEffect(() => {
-    // Detect domain type immediately on mount
-    setDomainType(getDomainType());
-  }, []);
+  const domainType = useDomainType();
 
   useEffect(() => {
     // Initialize theme on mount

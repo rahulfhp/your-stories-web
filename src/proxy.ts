@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * Domain-based Routing Middleware
- * 
- * This middleware routes users based on the domain they're accessing:
+ * Domain-based routing
+ *
+ * This proxy routes users based on the domain they're accessing:
  * - stories.yourhourapp.com: Shows app pages (/, /bookmarked, /profile, /screentime, /search, /write)
  * - yourhourapp.com: Shows website/info pages (/, /faqs, /blogs, /blog, /privacy-policy)
  */
@@ -32,7 +32,7 @@ const APP_DOMAINS = ['stories.yourhourapp.com'];
 // Domains that serve website pages (main domain equivalent)
 const WEBSITE_DOMAINS = ['yourhourapp.com', 'www.yourhourapp.com'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hostname = request.headers.get('host') || '';
 
@@ -75,7 +75,7 @@ export function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Configure which routes should be processed by middleware
+// Configure which routes should be processed by the proxy
 export const config = {
   matcher: [
     /*
