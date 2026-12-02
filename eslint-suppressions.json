@@ -1,0 +1,30 @@
+{
+  "src/app/(stories-webapp)/search/page.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Header.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/MindfulNestChatbot.jsx": {
+    "react-hooks/immutability": {
+      "count": 3
+    }
+  },
+  "src/components/ReadStoryPage.tsx": {
+    "react-hooks/immutability": {
+      "count": 1
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 2
+    }
+  },
+  "src/components/websiteHome/Hero.jsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  }
+}
