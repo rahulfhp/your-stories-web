@@ -28,7 +28,7 @@ export default function Stories() {
         <SectionHeading
           badge="Inspiration"
           title="Where Stories Find You"
-          subtitle="Join thousands of users who have transformed their digital habits with Your Hour by Mindefy."
+          subtitle="Join thousands of users who have transformed their digital habits with YourHour by Mindefy."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">

@@ -8,7 +8,8 @@ export default function StructuredDataSchema({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "YourHour App",
+    name: "YourHour",
+    alternateName: "Your Hour",
     url: "https://www.yourhourapp.com",
     description:
       "YourHour helps you understand and reduce phone usage with daily limits, detailed reports, and mindful nudges to build healthier digital habits.",
@@ -56,7 +57,7 @@ export default function StructuredDataSchema({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Mindefy Technologies",
-    alternateName: "Mindefy Technologies",
+    alternateName: ["Mindefy Technologies", "YourHour", "Your Hour"],
     url: "https://mindefy.tech/",
     logo: "https://mindefy.tech/images/nav-logo.svg",
     sameAs: [

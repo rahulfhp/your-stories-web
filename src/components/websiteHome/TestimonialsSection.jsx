@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           badge="Testimonials"
-          title="Rated By Our Users"
+          title="Rated by Our Users"
           subtitle="Real reviews from people improving their digital habits."
         />
         <div className="overflow-x-auto md:overflow-hidden">

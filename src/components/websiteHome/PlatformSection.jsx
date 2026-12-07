@@ -62,7 +62,7 @@ export default function PlatformSection() {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <SectionHeading
             badge="One Account Every Screen"
-            title="A Connected Ecosystem For Mobile, TV, And Apple."
+            title="A Connected Ecosystem for Mobile, TV, and iPhone"
             subtitle=" Pick your platform experience and stay in control across every device."
           />
         </div>

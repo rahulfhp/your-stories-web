@@ -69,7 +69,7 @@ export const metadata: Metadata = {
         url: "/yourhour-website-img/website-favicon.png",
         width: 1200,
         height: 630,
-        alt: "YourHour App",
+        alt: "YourHour",
       },
     ],
   },
