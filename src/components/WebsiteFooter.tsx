@@ -74,12 +74,15 @@ export default function WebsiteFooter() {
           {/* Logo and Social */}
           <div className="flex flex-col items-start">
             <div className="mb-4">
-              <h4 className="w-fit text-lg font-semibold text-white font-montserrat">
-                Handcrafted with ❤️ By
-              </h4>
+              <p
+                className="w-fit text-lg font-semibold text-white font-montserrat"
+                aria-label="Handcrafted with love by"
+              >
+                Handcrafted with <span aria-hidden="true">❤️</span> by
+              </p>
             </div>
             <a
-              href="https://mind-e-fy.com/"
+              href="https://mindefy.tech/"
               target="_blank"
               rel="noopener noreferrer"
               className="mb-6 hover:opacity-80 transition-opacity"

@@ -83,7 +83,7 @@ export default function Hero() {
                   size={14}
                   className="text-cyan-400 fill-cyan-400 group-hover:scale-110 transition-transform"
                 />
-                <span>The Ultimate Digital Wellbeing App Android</span>
+                <span>The Ultimate Digital Wellbeing App for Android</span>
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight">

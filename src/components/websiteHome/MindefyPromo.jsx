@@ -32,7 +32,7 @@ export default function MindefyPromo() {
               </span>
             </h2>
             <p className="text-slate-400 text-lg mb-8 leading-relaxed">
-              Your Hour is a testament to our engineering excellence. At{" "}
+              YourHour is a testament to our engineering excellence. At{" "}
               <span className="font-bold text-white">Mindefy Technologies</span>
               , we turn ambitious ideas into scalable products.
             </p>

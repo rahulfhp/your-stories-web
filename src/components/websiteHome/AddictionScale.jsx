@@ -81,11 +81,11 @@ export default function AddictionScale() {
             <SectionHeading
               align="left"
               badge="Know Your Level"
-              title="Identify & Overcome Digital Addiction"
+              title="Identify and Overcome Digital Addiction"
               subtitle={
                 <>
                   Using data from the past 7 days,{" "}
-                  <span className="font-bold text-[#00BCD4]">Your Hour</span>{" "}
+                  <span className="font-bold text-[#00BCD4]">YourHour</span>{" "}
                   defines your Phone Addict Category. We help you move from{" "}
                   <span className="text-rose-500 font-bold bg-rose-500/10 px-2 py-1 rounded">
                     Addicted

@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       default: isWebsite
-        ? "YourHour App: Screen Time & Digital Wellbeing"
+        ? "YourHour: Screen Time & Digital Wellbeing"
         : "YourStories: Screen Time Recovery Stories",
       template: isWebsite ? "%s | YourHour" : "%s | YourStories",
     },
@@ -115,7 +115,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: "en_US",
       url: metadataBase.toString(),
-      siteName: isWebsite ? "YourHour App" : "YourStories - YourHour",
+      siteName: isWebsite ? "YourHour" : "YourStories - YourHour",
       title: isWebsite
         ? "YourHour - Screen Time Management & Digital Wellbeing"
         : "YourStories - Real Screen Time Recovery Stories",
@@ -127,7 +127,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/yourhour-website-img/website-favicon.png",
           width: 1200,
           height: 630,
-          alt: isWebsite ? "YourHour App" : "YourStories",
+          alt: isWebsite ? "YourHour" : "YourStories",
         },
       ],
     },
