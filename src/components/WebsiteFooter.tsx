@@ -73,7 +73,7 @@ export default function WebsiteFooter() {
   ];
 
   return (
-    <footer className="pt-16 pb-6">
+    <footer className="dark pt-16 pb-6 bg-background text-foreground">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         {/* Top Section */}
         <div className="relative rounded-3xl p-6 lg:p-10 bg-slate-800/60 backdrop-blur-xl border border-slate-800/50 shadow-xl shadow-black/40 flex flex-col lg:flex-row justify-between gap-20">
