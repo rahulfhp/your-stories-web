@@ -6,5 +6,5 @@ import StoriesHomePage from "@/components/StoriesHomePage";
 
 export default function Home() {
   const domainType = useDomainType();
-  return true ? <WebsiteHomePage /> : <StoriesHomePage />;
+  return domainType === "website" ? <WebsiteHomePage /> : <StoriesHomePage />;
 }
