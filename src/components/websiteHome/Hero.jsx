@@ -13,54 +13,18 @@ import {
   Youtube,
   Zap,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import RevealOnScroll from "./RevealOnScroll";
+
+const phrases = [
+  "Losing control is.",
+  "Doomscrolling is.",
+  "The dopamine loop is.",
+  "Mental clutter is.",
+];
 
 export default function Hero() {
   const [isBlocked, setIsBlocked] = useState(false);
-  const [displayText, setDisplayText] = useState("");
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const phrases = [
-    "Losing control is.",
-    "Doomscrolling is.",
-    "The dopamine loop is.",
-    "Mental clutter is.",
-  ];
-
-  // Typewriter effect
-  useEffect(() => {
-    let timeout;
-    const currentPhrase = phrases[phraseIndex];
-
-    if (isDeleting) {
-      // Deleting characters
-      if (displayText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayText(currentPhrase.substring(0, displayText.length - 1));
-        }, 50);
-      } else {
-        // Done deleting, move to next phrase
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      }
-    } else {
-      // Typing characters
-      if (displayText.length < currentPhrase.length) {
-        timeout = setTimeout(() => {
-          setDisplayText(currentPhrase.substring(0, displayText.length + 1));
-        }, 100);
-      } else {
-        // Done typing, wait then start deleting
-        timeout = setTimeout(() => {
-          setIsDeleting(true);
-        }, 2000);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, phraseIndex]);
 
   return (
     <section className="relative pt-24 pb-20 md:pt-32 md:pb-32 overflow-hidden text-white min-h-[90vh] flex items-center">
@@ -86,14 +50,28 @@ export default function Hero() {
                 <span>The Ultimate Digital Wellbeing App for Android</span>
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight">
-                Your phone isn't the problem. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4] relative">
-                  {displayText}
-                  <span className="animate-blink">|</span>
-                </span>
-                <br />
-              </h1>
+              <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight">
+                <h1>
+                  Your phone isn't the problem.{" "}
+                  <span className="hero-heading-ending block text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4]">
+                    Losing control is.
+                  </span>
+                </h1>
+                <div aria-hidden="true" className="hero-animated-phrases hidden">
+                  {phrases.map((phrase, index) => (
+                    <span
+                      key={phrase}
+                      className="hero-animated-phrase col-start-1 row-start-1 justify-self-center lg:justify-self-start text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4]"
+                      style={{
+                        animationDelay: `${index * 4 - 1.4}s`,
+                        animationTimingFunction: `steps(${phrase.length}, end)`,
+                      }}
+                    >
+                      {phrase}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
               <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
                 Reclaim 2+ hours daily. The only app that intelligently blocks{" "}
@@ -343,14 +321,26 @@ export default function Hero() {
       </div>
 
       <style jsx>{`
-        @keyframes blink {
-          0%,
-          100% {
-            opacity: 1;
+        @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+          .hero-heading-ending {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
           }
-          50% {
-            opacity: 0;
+          .hero-animated-phrases {
+            display: grid;
           }
+          .hero-animated-phrase {
+            animation: hero-type-phrase 16s infinite both;
+          }
+        }
+
+        @keyframes hero-type-phrase {
+          0%, 25%, 100% { clip-path: inset(0 100% 0 0); }
+          8%, 19% { clip-path: inset(0); }
         }
 
         @keyframes vote-pop {
@@ -380,10 +370,6 @@ export default function Hero() {
             transform: translate3d(0, -20px, 0) scale(1);
             opacity: 0;
           }
-        }
-
-        .animate-blink {
-          animation: blink 0.75s step-end infinite;
         }
 
         .animate-vote-pop {

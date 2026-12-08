@@ -1,4 +1,3 @@
-import { useState } from "react";
 import SectionHeading from "./SectionHeading";
 
 export default function FAQsSection() {
@@ -37,39 +36,22 @@ export default function FAQsSection() {
     },
   ];
 
-  const [open, setOpen] = useState(null);
-
   // Split FAQs into 2 columns
   const mid = Math.ceil(items.length / 2);
   const col1 = items.slice(0, mid);
   const col2 = items.slice(mid);
 
-  const renderItem = (it, idx) => (
-    <li key={idx} className="border-b border-slate-800">
-      <button
-        className="w-full text-left py-4 px-4 flex items-center justify-between cursor-pointer hover:bg-slate-900 rounded-lg transition-colors"
-        onClick={() => setOpen(open === idx ? null : idx)}
-      >
-        <span className="text-white font-semibold text-lg">{it.q}</span>
-        <span
-          className={`text-[#00BCD4] transition-transform duration-300 ${
-            open === idx ? "rotate-180" : ""
-          }`}
-        >
-          ▼
-        </span>
-      </button>
-      <div
-        className={`grid transition-all duration-300 ease-in-out ${
-          open === idx
-            ? "grid-rows-[1fr] opacity-100 pb-4"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden px-4 text-slate-400 leading-relaxed">
+  const renderItem = (it) => (
+    <li key={it.q} className="border-b border-slate-800">
+      <details name="home-faq" className="group">
+        <summary className="w-full text-left py-4 px-4 flex items-center justify-between cursor-pointer hover:bg-slate-900 rounded-lg transition-colors">
+          <span className="text-white font-semibold text-lg">{it.q}</span>
+          <span className="text-[#00BCD4] transition-transform duration-300 group-open:rotate-180" aria-hidden="true">▼</span>
+        </summary>
+        <div className="px-4 pb-4 text-slate-400 leading-relaxed">
           {it.a}
         </div>
-      </div>
+      </details>
     </li>
   );
 
@@ -86,11 +68,11 @@ export default function FAQsSection() {
           {/* Two Columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             <ul className="space-y-4">
-              {col1.map((it, idx) => renderItem(it, idx))}
+              {col1.map(renderItem)}
             </ul>
 
             <ul className="space-y-4">
-              {col2.map((it, idx) => renderItem(it, idx + mid))}
+              {col2.map(renderItem)}
             </ul>
           </div>
         </div>

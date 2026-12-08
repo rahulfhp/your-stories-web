@@ -50,7 +50,6 @@ const faqs = [
 ];
 
 export default function FAQPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [isSticky, setIsSticky] = useState(false);
 
   useEffect(() => {
@@ -104,30 +103,19 @@ export default function FAQPage() {
         <div className="container mx-auto">
           <div className="max-w-3xl mx-auto">
             <ul className="space-y-4">
-              {faqs.map((faq, index) => (
-                <li key={index} className="border-b border-slate-800">
-                  <button
-                    className="w-full cursor-pointer text-left py-3 px-5 flex items-center justify-between hover:bg-slate-900 transition-colors rounded-lg"
-                    onClick={() =>
-                      setOpenIndex(openIndex === index ? null : index)
-                    }
-                  >
-                    <span className="max-w-[90%] text-sm md:text-base font-semibold text-slate-200 pr-10 font-montserrat">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 transition-transform ${
-                        openIndex === index
-                          ? "rotate-180 text-[#4DD0E1]"
-                          : "text-slate-400"
-                      }`}
-                    />
-                  </button>
-                  {openIndex === index && (
+              {faqs.map((faq) => (
+                <li key={faq.question} className="border-b border-slate-800">
+                  <details name="website-faq" className="group">
+                    <summary className="w-full cursor-pointer text-left py-3 px-5 flex items-center justify-between hover:bg-slate-900 transition-colors rounded-lg">
+                      <span className="max-w-[90%] text-sm md:text-base font-semibold text-slate-200 pr-10 font-montserrat">
+                        {faq.question}
+                      </span>
+                      <ChevronDown className="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180 group-open:text-[#4DD0E1]" />
+                    </summary>
                     <div className="px-5 pb-4 text-sm text-slate-400 leading-relaxed font-normal font-montserrat">
                       {faq.answer}
                     </div>
-                  )}
+                  </details>
                 </li>
               ))}
             </ul>

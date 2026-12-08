@@ -21,10 +21,5 @@
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
-  },
-  "src/components/websiteHome/Hero.jsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
   }
 }

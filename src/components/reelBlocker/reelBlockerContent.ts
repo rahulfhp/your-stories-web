@@ -1,3 +1,8 @@
+import youtubeApp from "../../../public/yourhour-website-img/youtube-app.webp";
+import instagramApp from "../../../public/yourhour-website-img/instagram-app.webp";
+import snapchatApp from "../../../public/yourhour-website-img/snapchat-app.webp";
+import facebookApp from "../../../public/yourhour-website-img/facebook-app.webp";
+import type { StaticImageData } from "next/image";
 /**
  * Content for the Short Video Blocker (Reel & Shorts Blocker) feature page.
  *
@@ -28,7 +33,7 @@ export interface Platform {
   supportedApps: string[];
   detail: string;
   /** Tailwind classes for the brand-coloured icon tile */
-  tileClass: string;
+  appIcon: StaticImageData;
 }
 
 // TikTok exists in the app code but has no detection rules and no Focus card, so it is not listed.
@@ -40,7 +45,7 @@ export const PLATFORMS: Platform[] = [
     supportedApps: ["YouTube"],
     detail:
       "Only Shorts are stopped. Regular YouTube videos keep working, so learning and music stay one tap away.",
-    tileClass: "bg-[#FF0000]",
+    appIcon: youtubeApp,
   },
   {
     id: "instagram_reels",
@@ -49,7 +54,7 @@ export const PLATFORMS: Platform[] = [
     supportedApps: ["Instagram", "Instagram Lite"],
     detail:
       "Reels are stopped while your feed, stories and DMs stay open, so you can still keep up with friends.",
-    tileClass: "bg-gradient-to-br from-[#FEDA75] via-[#D62976] to-[#4F5BD5]",
+    appIcon: instagramApp,
   },
   {
     id: "snapchat_spotlight",
@@ -58,7 +63,7 @@ export const PLATFORMS: Platform[] = [
     supportedApps: ["Snapchat"],
     detail:
       "Spotlight's endless video feed is stopped, while the camera, chats and stories stay available.",
-    tileClass: "bg-[#FFFC00]",
+    appIcon: snapchatApp,
   },
   {
     id: "facebook_reels",
@@ -67,7 +72,7 @@ export const PLATFORMS: Platform[] = [
     supportedApps: ["Facebook", "Facebook Lite"],
     detail:
       "Facebook Reels are stopped, so a quick check of your timeline doesn't turn into an hour of short videos.",
-    tileClass: "bg-[#1877F2]",
+    appIcon: facebookApp,
   },
 ];
 
