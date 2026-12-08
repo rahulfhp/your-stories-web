@@ -1,10 +1,9 @@
-import { Globe, Star, Users } from "lucide-react";
+import { Star, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
-import RevealOnScroll from "./RevealOnScroll";
 
-const Globe3D = () => {
+export default function Globe3D({ onStatus }) {
   const containerRef = useRef(null);
   const [tooltipData, setTooltipData] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
@@ -14,6 +13,21 @@ const Globe3D = () => {
     if (!containerRef.current) return;
 
     const container = containerRef.current;
+    // Three.js requires WebGL 2. Probe the same canvas and context used for rendering.
+    const canvas = document.createElement("canvas");
+    let renderer;
+    try {
+      const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+      if (!context || context.isContextLost()) {
+        onStatus("unavailable");
+        return;
+      }
+      renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    } catch {
+      onStatus("unavailable");
+      return;
+    }
+
     const scene = new THREE.Scene();
 
     // Camera
@@ -26,7 +40,6 @@ const Globe3D = () => {
     camera.position.z = 2.5;
 
     // Renderer
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     container.appendChild(renderer.domElement);
@@ -227,8 +240,7 @@ const Globe3D = () => {
 
     // Animation Loop
     let animationId;
-    const animate = () => {
-      animationId = requestAnimationFrame(animate);
+    const renderFrame = () => {
       controls.update();
 
       if (pointerInsideRef.current) {
@@ -254,7 +266,20 @@ const Globe3D = () => {
 
       renderer.render(scene, camera);
     };
-    animate();
+    const handleContextLost = () => {
+      cancelAnimationFrame(animationId);
+      onStatus("unavailable");
+    };
+    const animate = () => {
+      try {
+        renderFrame();
+      } catch {
+        handleContextLost();
+        return;
+      }
+      animationId = requestAnimationFrame(animate);
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost);
 
     // Handle Resize
     const handleResize = () => {
@@ -265,6 +290,8 @@ const Globe3D = () => {
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
     window.addEventListener("resize", handleResize);
+    animate();
+    if (animationId !== undefined) onStatus("ready");
 
     // Cleanup
     return () => {
@@ -273,6 +300,7 @@ const Globe3D = () => {
       container.removeEventListener("pointerleave", handlePointerLeave);
       container.removeEventListener("wheel", handlePointerLeave);
       cancelAnimationFrame(animationId);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
       if (container && renderer.domElement) {
         container.removeChild(renderer.domElement);
       }
@@ -286,7 +314,7 @@ const Globe3D = () => {
       ringGeo.dispose();
       ringMat.dispose();
     };
-  }, []);
+  }, [onStatus]);
 
   return (
     <>
@@ -315,62 +343,5 @@ const Globe3D = () => {
         </div>
       )}
     </>
-  );
-};
-
-export default function TrustedBySection() {
-  return (
-    <section className="pt-20 sm:pt-24 lg:pt-32 pb-12 sm:pb-14 lg:pb-16 bg-slate-950 relative">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="bg-slate-950 rounded-[3rem] text-white relative overflow-hidden text-center shadow-2xl shadow-cyan-900/10 h-[520px] sm:h-[620px] md:h-[720px] lg:h-[800px] border border-slate-900">
-          {/* 3D Globe Container */}
-          <Globe3D />
-
-          {/* Overlay Content */}
-          <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between z-10 pt-2 md:pt-10 md:pb-32">
-            <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
-              <RevealOnScroll>
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900/80 rounded-full border border-cyan-600 text-cyan-400 font-bold uppercase text-xs tracking-wider mb-8 backdrop-blur-sm">
-                  <Globe size={14} />
-                  <span className="w-max">
-                    Reclaiming Digital Lives Globally
-                  </span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight drop-shadow-xl text-white">
-                  Trusted by{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4]">
-                    5 Million+
-                  </span>{" "}
-                  Users
-                </h2>
-                <p className="text-slate-400 text-base sm:text-lg md:text-xl mb-4 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
-                  Spin the globe to explore our impact.
-                </p>
-              </RevealOnScroll>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pointer-events-auto max-w-2xl mx-auto px-6 w-full">
-              {[
-                { val: "5M+", label: "Downloads" },
-                { val: "4.3", label: "Rating" },
-                { val: "180+", label: "Countries" },
-                { val: "25+", label: "Languages" },
-              ].map((stat, i) => (
-                <RevealOnScroll key={i} delay={i * 100}>
-                  <div className="p-2 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/50 hover:bg-slate-800/80 transition-colors text-center">
-                    <div className="text-2xl md:text-3xl font-black text-white mb-1">
-                      {stat.val}
-                    </div>
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                      {stat.label}
-                    </div>
-                  </div>
-                </RevealOnScroll>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

@@ -22,15 +22,21 @@ export default function WebsiteFooter() {
     {
       name: "Instagram",
       href: "https://www.instagram.com/yourhour_app?cnvx=bnE2MnR2MXBlOGh4",
-      background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
+      background:
+        "radial-gradient(circle at 18% 100%, #ffdd55 0%, #ff7a00 22%, #ff0069 48%, #d300c5 72%, #7638fa 100%)",
+      borderRadius: "26%",
       icon: (
         <svg
           viewBox="0 0 24 24"
           aria-hidden
-          className="w-5 h-5"
-          fill="currentColor"
+          className="w-6 h-6"
+          fill="none"
         >
-          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm10 1.25a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+          <g stroke="currentColor" strokeWidth="2.2">
+            <rect x="1.5" y="1.5" width="21" height="21" rx="6" />
+            <circle cx="12" cy="12" r="5" />
+          </g>
+          <circle cx="18.3" cy="5.8" r="1.35" fill="currentColor" />
         </svg>
       ),
     },
@@ -112,6 +118,7 @@ export default function WebsiteFooter() {
                   className="w-9 h-9 rounded-full flex items-center justify-center shadow-lg shadow-black/30 ring-1 ring-white/10 hover:ring-white/40 hover:scale-110 transition-all"
                   style={{
                     background: social.background,
+                    //borderRadius: social.borderRadius,
                     color: "#fff",
                   }}
                 >

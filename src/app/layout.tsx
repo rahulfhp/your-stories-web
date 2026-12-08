@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono, Montserrat, Lobster } from "next/font/google";
 import ClientLayout from "@/components/ClientLayout";
+import WebsiteHeader from "@/components/WebsiteHeader";
+import WebsiteFooter from "@/components/WebsiteFooter";
 import "./globals.css";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
@@ -33,8 +35,7 @@ const lobster = Lobster({
 export async function generateMetadata(): Promise<Metadata> {
   const h = headers();
   const host = (await h).get("x-forwarded-host") || (await h).get("host") || "";
-
-  const domainType = getDomainTypeByHost(host);
+  const domainType = getDomainTypeByHost(host.split(",")[0].trim().replace(/:\d+$/, ""));
   const isWebsite = domainType === "website";
 
   // Decide favicon path
@@ -162,11 +163,22 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Determine domain type
   const h = headers();
   const host = (await h).get("x-forwarded-host") || (await h).get("host") || "";
-  const domainType = getDomainTypeByHost(host);
+  const domainType = getDomainTypeByHost(host.split(",")[0].trim().replace(/:\d+$/, ""));
   const isWebsite = domainType === "website";
+  let bodyContent: React.ReactNode;
+  if (isWebsite) {
+    bodyContent = (
+      <>
+        <WebsiteHeader />
+        {children}
+        <WebsiteFooter />
+      </>
+    );
+  } else {
+    bodyContent = <ClientLayout>{children}</ClientLayout>;
+  }
 
   return (
     <html lang="en">
@@ -251,7 +263,7 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${lobster.variable} antialiased`}
       >
-        <ClientLayout>{children}</ClientLayout>
+        {bodyContent}
       </body>
     </html>
   );

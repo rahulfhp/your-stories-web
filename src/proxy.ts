@@ -48,6 +48,16 @@ export function proxy(request: NextRequest) {
   // Check if it's a website domain (demo subdomain or main domain)
   const isWebsiteDomain = !isLocalhost && WEBSITE_DOMAINS.some(websiteDomain => domain === websiteDomain);
 
+  // Keep the public website URL at / while loading its separate route bundle.
+  if (isAppDomain && pathname === '/website-home') {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
+  if (isWebsiteDomain && pathname === '/') {
+    const websiteUrl = request.nextUrl.clone();
+    websiteUrl.pathname = '/website-home';
+    return NextResponse.rewrite(websiteUrl);
+  }
+
   // If accessing app pages on website domain, redirect to root
   if (isWebsiteDomain) {
     const isAppPage = SUBDOMAIN_PAGES.some(page =>

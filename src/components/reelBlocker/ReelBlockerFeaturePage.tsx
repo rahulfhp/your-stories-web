@@ -1,18 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
   Bell,
-  Camera,
   CheckCircle2,
   ChevronDown,
   Clock,
   Crown,
   Gauge,
-  Ghost,
   Hand,
   Layers,
   LayoutDashboard,
@@ -23,7 +22,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  ThumbsUp,
   TrendingDown,
   Unlock,
   XCircle,
@@ -47,7 +45,6 @@ import {
   STATUS_STATES,
   USE_CASES,
   type ModeId,
-  type PlatformId,
 } from "./reelBlockerContent";
 import {
   BlockScreenMock,
@@ -56,41 +53,12 @@ import {
   TrackScreenMock,
 } from "./ReelScreenMock";
 
-const PLATFORM_ICONS: Record<PlatformId, LucideIcon> = {
-  youtube_shorts: Play,
-  instagram_reels: Camera,
-  snapchat_spotlight: Ghost,
-  facebook_reels: ThumbsUp,
-};
-
-const PLATFORM_ICON_COLOR: Record<PlatformId, string> = {
-  youtube_shorts: "text-white fill-white",
-  instagram_reels: "text-white",
-  snapchat_spotlight: "text-black",
-  facebook_reels: "text-white",
-};
-
 const MODE_ICONS: Record<ModeId, LucideIcon> = {
   block: ShieldCheck,
   limit: Gauge,
   nudge: Hand,
   track: BarChart3,
 };
-
-function PlatformTile({ id, size = "md" }: { id: PlatformId; size?: "sm" | "md" }) {
-  const platform = PLATFORMS.find((p) => p.id === id)!;
-  const Icon = PLATFORM_ICONS[id];
-  const box = size === "sm" ? "h-8 w-8 rounded-lg" : "h-12 w-12 rounded-2xl";
-  const icon = size === "sm" ? "h-4 w-4" : "h-6 w-6";
-  return (
-    <div
-      className={`${box} ${platform.tileClass} flex shrink-0 items-center justify-center`}
-      aria-hidden="true"
-    >
-      <Icon className={`${icon} ${PLATFORM_ICON_COLOR[id]}`} />
-    </div>
-  );
-}
 
 function Badge({ kind }: { kind: "Pro" | "Free" | "Recommended" }) {
   const style = {
@@ -196,7 +164,6 @@ export default function ReelBlockerFeaturePage() {
   const [allowed, setAllowed] = useState(1);
   const [cooldown, setCooldown] = useState(10);
   const [activeOem, setActiveOem] = useState(OEM_GUIDES[0].id);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const mode = MODES.find((m) => m.id === activeMode) ?? MODES[0];
   const oemGuide = OEM_GUIDES.find((g) => g.id === activeOem) ?? OEM_GUIDES[0];
@@ -279,7 +246,7 @@ export default function ReelBlockerFeaturePage() {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
-              className="relative"
+              className="noscript:opacity-100! noscript:transform-none! relative"
             >
               <div className="absolute inset-0 -z-10 rounded-[3rem] bg-[#00BCD4]/20 blur-3xl" />
               <PhoneFrame label="YourHour block screen for YouTube Shorts with the reason: I want more time for reading">
@@ -312,7 +279,13 @@ export default function ReelBlockerFeaturePage() {
               <RevealOnScroll key={platform.id} delay={index * 100}>
                 <div className="h-full rounded-3xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-[#00BCD4]/50">
                   <div className="flex items-center gap-4">
-                    <PlatformTile id={platform.id} />
+                    <Image
+                      src={platform.appIcon}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 shrink-0 rounded-2xl"
+                    />
                     <div>
                       <h3 className="text-xl font-bold">{platform.name}</h3>
                       <p className="text-sm text-slate-400">
@@ -402,7 +375,7 @@ export default function ReelBlockerFeaturePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="grid items-center gap-12 lg:grid-cols-2"
+              className="noscript:opacity-100! noscript:transform-none! grid items-center gap-12 lg:grid-cols-2"
             >
               <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-2">
@@ -566,7 +539,7 @@ export default function ReelBlockerFeaturePage() {
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: reel * 0.05 }}
-                        className={`flex aspect-[9/14] flex-col items-center justify-center rounded-xl border text-center ${
+                        className={`noscript:opacity-100! noscript:transform-none! flex aspect-[9/14] flex-col items-center justify-center rounded-xl border text-center ${
                           blocked
                             ? "border-[#00BCD4]/40 bg-gradient-to-b from-[#006064] to-[#00838F]"
                             : "border-slate-700 bg-slate-800"
@@ -950,7 +923,7 @@ export default function ReelBlockerFeaturePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25 }}
-                  className="mt-6 space-y-3"
+                  className="noscript:opacity-100! noscript:transform-none! mt-6 space-y-3"
                 >
                   {oemGuide.steps.map((step, index) => (
                     <li
@@ -1070,43 +1043,20 @@ export default function ReelBlockerFeaturePage() {
             subtitle="Everything you need to know before you switch it on."
           />
           <div className="space-y-3">
-            {FAQS.map((faq, index) => {
-              const open = openFaq === index;
-              return (
-                <div
-                  key={faq.question}
-                  className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setOpenFaq(open ? null : index)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-semibold"
-                  >
-                    {faq.question}
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#00BCD4] transition-transform ${
-                        open ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <p className="px-5 pb-5 leading-7 text-slate-400">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+            {FAQS.map((faq, index) => (
+              <details
+                key={faq.question}
+                name="reel-blocker-faq"
+                open={index === 0}
+                className="group overflow-hidden rounded-2xl border border-slate-800 bg-slate-900"
+              >
+                <summary className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-semibold">
+                  {faq.question}
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#00BCD4] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="px-5 pb-5 leading-7 text-slate-400">{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
