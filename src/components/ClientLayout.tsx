@@ -41,7 +41,7 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
 
   return (
     <>
-      {true ? <WebsiteHeader /> : <Header />}
+      {useWebsiteLayout ? <WebsiteHeader /> : <Header />}
       {children}
       <Toaster
         position="top-center"
@@ -68,7 +68,7 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
           },
         }}
       />
-      {true ? <WebsiteFooter /> : <Footer />}
+      {useWebsiteLayout ? <WebsiteFooter /> : <Footer />}
     </>
   );
 }

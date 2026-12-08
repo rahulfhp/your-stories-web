@@ -26,11 +26,10 @@ class GlobeErrorBoundary extends Component {
 function GlobeShimmer({ unavailable }) {
   return (
     <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4">
-      <div aria-hidden="true" className="globe-shimmer relative w-64 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:w-80">
-        <div className="mb-5 h-20 rounded-lg bg-slate-800/70" />
-        <div className="mb-3 h-3 w-3/4 rounded-full bg-slate-800" />
-        <div className="h-3 w-1/2 rounded-full bg-slate-800" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="globe-shimmer relative aspect-square w-[min(82vw,34rem)] overflow-hidden rounded-full border border-cyan-400/20 bg-slate-900 shadow-[0_0_90px_rgba(0,188,212,0.14)]"
+      />
       <p className="max-w-xs px-4 text-center text-sm text-slate-400">
         {unavailable ? "Interactive globe is unavailable on this device." : "Loading interactive globe…"}
       </p>
@@ -39,7 +38,7 @@ function GlobeShimmer({ unavailable }) {
           content: "";
           position: absolute;
           inset: 0;
-          background: linear-gradient(100deg, transparent 20%, rgba(77, 208, 225, 0.12) 50%, transparent 80%);
+          background: linear-gradient(100deg, transparent 20%, rgba(77, 208, 225, 0.22) 50%, transparent 80%);
           transform: translateX(-100%);
           animation: globe-shimmer-sweep 2s ease-in-out infinite;
         }
