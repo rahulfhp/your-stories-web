@@ -1,29 +1,31 @@
-import RevealOnScroll from "./RevealOnScroll";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
-import {
-  trackWebsiteHandpickedStoryCardClicked,
-  trackWebsiteLetsReadClicked,
-} from "@/lib/website-analytics";
-import { createStorySlug } from "@/lib/utils";
-import useStoriesStore from "@/stores/stories";
-import WebsiteStoryCard from "@/components/WebsiteStoryCard";
-import { useEffect } from "react";
+import { trackWebsiteLetsReadClicked } from "@/lib/website-analytics";
+
+const HandpickedStories = dynamic(() => import("./HandpickedStories"));
 
 export default function Stories() {
-  const { handpickedStories, fetchHandpickedStories } = useStoriesStore();
+  const section = useRef(null);
+  const [loadCards, setLoadCards] = useState(false);
 
   useEffect(() => {
-    fetchHandpickedStories();
-  }, [fetchHandpickedStories]);
-
-  const handleStoryClick = (storyId, storyTitle) => {
-    trackWebsiteHandpickedStoryCardClicked(storyId, storyTitle);
-    const slug = createStorySlug(storyTitle, storyId);
-    window.open(`https://stories.yourhourapp.com/screentime/${slug}`, "_blank");
-  };
+    if (!window.IntersectionObserver) {
+      const frame = requestAnimationFrame(() => setLoadCards(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setLoadCards(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "800px" });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="stories" className="py-24 bg-slate-950 relative">
+    <section id="stories" ref={section} className="py-24 bg-slate-950 relative">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           badge="Inspiration"
@@ -32,14 +34,7 @@ export default function Stories() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {handpickedStories.slice(0, 3).map((story) => (
-            <RevealOnScroll key={story._id}>
-              <WebsiteStoryCard
-                storyData={story}
-                onClick={() => handleStoryClick(story._id, story.storyTitle)}
-              />
-            </RevealOnScroll>
-          ))}
+          {loadCards && <HandpickedStories />}
         </div>
 
         <div className="text-center">

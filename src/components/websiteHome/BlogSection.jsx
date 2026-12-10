@@ -2,24 +2,16 @@ import { ArrowRight } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll";
 import SectionHeading from "./SectionHeading";
 import { createBlogSlug } from "@/lib/utils";
-import { popularPosts, blogData } from "@/lib/website-blogs";
+import { popularPosts } from "@/lib/website-blogs";
 import { useRouter } from "next/navigation";
 import { trackWebsiteBlogCardClicked } from "@/lib/website-analytics";
 
 export default function BlogSection() {
   const router = useRouter();
 
-  const handlePostClick = (id) => {
-    const post = popularPosts.find((p) => p.id === id);
-    if (post) {
-      trackWebsiteBlogCardClicked(post.id, post.title, "popular");
-    }
-
-    const actualBlog = blogData[id];
-    if (actualBlog) {
-      const slug = createBlogSlug(actualBlog.title, id);
-      router.push(`/blog/${slug}`);
-    }
+  const handlePostClick = (post) => {
+    trackWebsiteBlogCardClicked(post.id, post.title, "popular");
+    router.push(`/blog/${createBlogSlug(post.title, post.id)}`);
   };
 
   return (
@@ -34,7 +26,7 @@ export default function BlogSection() {
           {popularPosts.slice(0, 3).map((post, index) => (
             <RevealOnScroll key={post.id} delay={index * 100}>
               <div
-                onClick={() => handlePostClick(post.id)}
+                onClick={() => handlePostClick(post)}
                 className="cursor-pointer group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-cyan-900/10"
               >
                 <div className="h-48 overflow-hidden relative">

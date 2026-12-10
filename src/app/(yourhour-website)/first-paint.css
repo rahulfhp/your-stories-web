@@ -1,0 +1,10 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "../theme.css";
+
+@source "../layout.tsx";
+@source "../../components/WebsiteHeader.tsx";
+@source "../../components/WebsiteFooter.tsx";
+@source "../../components/WebsiteHomePage.tsx";
+/* The server-rendered sections need their layout even before hydration. */
+@source "../../components/websiteHome";

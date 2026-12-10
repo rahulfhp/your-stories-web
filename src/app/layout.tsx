@@ -1,35 +1,11 @@
-import { Geist, Geist_Mono, Montserrat, Lobster } from "next/font/google";
+import StoriesFullStyles from "@/components/StoriesFullStyles";
 import ClientLayout from "@/components/ClientLayout";
 import WebsiteHeader from "@/components/WebsiteHeader";
 import WebsiteFooter from "@/components/WebsiteFooter";
-import "./globals.css";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { getDomainTypeByHost } from "@/lib/domainUtils";
 import StructuredDataSchema from "@/components/SEOSchema";
-
-// Fonts
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const lobster = Lobster({
-  variable: "--font-lobster",
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 // Dynamic Metadata for the (favicon + title) based on the domain
 export async function generateMetadata(): Promise<Metadata> {
@@ -107,6 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     metadataBase,
+    robots: isWebsite ? { index: true, follow: true } : undefined,
     alternates: {
       canonical: "./",
     },
@@ -260,9 +237,8 @@ export default async function RootLayout({
         )}
       </head>
 
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${lobster.variable} antialiased`}
-      >
+      <body className="antialiased">
+        {!isWebsite && <StoriesFullStyles />}
         {bodyContent}
       </body>
     </html>

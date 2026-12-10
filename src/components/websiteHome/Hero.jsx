@@ -14,7 +14,6 @@ import {
   Zap,
 } from "lucide-react";
 import { useState } from "react";
-import RevealOnScroll from "./RevealOnScroll";
 
 const phrases = [
   "Losing control is.",
@@ -41,7 +40,6 @@ export default function Hero() {
       <div className="container w-full max-w-7xl mx-auto relative z-10 px-2">
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-16">
           <div className="flex-1 text-center lg:text-left">
-            <RevealOnScroll>
               <div className="inline-flex sm:items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-cyan-400 text-xs font-bold uppercase tracking-wide mb-4 shadow-lg shadow-cyan-900/10 hover:border-cyan-500/50 transition-all group">
                 <Zap
                   size={14}
@@ -141,12 +139,11 @@ export default function Hero() {
                   </div>
                 </div>
               </div>
-            </RevealOnScroll>
           </div>
 
           {/* Animated Phone Mockup - Focusing on Blocking */}
           <div className="flex-1 relative w-full max-w-[500px] lg:max-w-none flex justify-center lg:justify-end perspective-1000">
-            <RevealOnScroll delay={200} className="relative z-10 w-75 md:w-85">
+            <div className="relative z-10 w-75 md:w-85">
               <div className="relative mx-auto w-full h-[680px] bg-slate-900 rounded-[3rem] border-8 border-slate-800 shadow-2xl overflow-hidden transform rotate-y-12 hover:rotate-0 transition-transform duration-700 ease-out shadow-black/50">
                 {/* Screen Content: Showing Simulated Reel OR Blocking Overlay */}
                 <div className="w-full h-full bg-black relative overflow-hidden">
@@ -315,7 +312,7 @@ export default function Hero() {
                   </div>
                 </div>
               </div>
-            </RevealOnScroll>
+            </div>
           </div>
         </div>
       </div>

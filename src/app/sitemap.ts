@@ -1,15 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
+import { blogs } from '@/lib/website-blogs';
+import { createBlogSlug } from '@/lib/utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const h = headers();
   const host = (await h).get('x-forwarded-host') || (await h).get('host') || '';
 
-  const now = new Date().toISOString();
   const websiteBase = 'https://www.yourhourapp.com';
   const storiesBase = 'https://stories.yourhourapp.com';
 
   if (host.includes('stories.')) {
+    const now = new Date().toISOString();
     return [
       // Stories web app pages
       { url: `${storiesBase}/`, lastModified: now, changeFrequency: 'daily', priority: 1 },
@@ -21,11 +23,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    // yourhourapp Website pages 
-    { url: `${websiteBase}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${websiteBase}/blogs`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${websiteBase}/reel-blocker`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${websiteBase}/faqs`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${websiteBase}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    // Update a date when the corresponding page's substantive content changes.
+    { url: `${websiteBase}/`, lastModified: '2026-12-08', changeFrequency: 'weekly', priority: 1 },
+    { url: `${websiteBase}/blogs`, lastModified: '2026-12-08', changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${websiteBase}/reel-blocker`, lastModified: '2026-12-08', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${websiteBase}/faqs`, lastModified: '2026-12-08', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${websiteBase}/privacy-policy`, lastModified: '2026-08-04', changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${websiteBase}/yourhour-features`, lastModified: '2026-11-27' },
+    { url: `${websiteBase}/yourhour-ios`, lastModified: '2026-10-06' },
+    { url: `${websiteBase}/yourhour-tv`, lastModified: '2026-07-07' },
+    { url: `${websiteBase}/website-site-map`, lastModified: '2026-11-27' },
+    // The article records have publication dates, but no per-article revision dates.
+    ...blogs.map(blog => ({ url: `${websiteBase}/blog/${createBlogSlug(blog.title, blog.id)}` })),
   ];
 }
