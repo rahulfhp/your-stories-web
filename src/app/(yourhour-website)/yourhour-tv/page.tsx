@@ -114,7 +114,9 @@ export default function TVPlatformPage() {
             <Image
               src="/yourhour-website-img/tv-hero.webp"
               alt="YourHour TV Platform"
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
+              preload
               width={1200}
               height={675}
               className="mx-auto"

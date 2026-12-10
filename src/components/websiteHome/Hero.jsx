@@ -90,6 +90,9 @@ export default function Hero() {
                   </div>
 
                   <button
+                    type="button"
+                    aria-label="Toggle interactive blocking demo"
+                    aria-pressed={isBlocked}
                     onClick={() => setIsBlocked(!isBlocked)}
                     className={`relative w-16 h-8 cursor-pointer rounded-full transition-colors duration-300 focus:outline-none ${isBlocked ? "bg-[#00BCD4]" : "bg-slate-700"
                       }`}

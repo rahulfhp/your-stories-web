@@ -41,6 +41,7 @@ export default function WebsiteHeader() {
             <div className="flex items-center justify-start">
               <Link
                 href="/"
+                aria-label="YourHour home"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 hover:opacity-80 transition-opacity"
               >
@@ -99,12 +100,13 @@ export default function WebsiteHeader() {
             <div className="flex items-center justify-end gap-5">
               <a
                 href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                aria-label="Get YourHour on Google Play"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <img
                   src="/yourhour-website-img/play-store.png"
-                  alt="YourStories"
+                  alt="Get YourHour on Google Play"
                   loading="lazy"
                   width={120}
                   height={40}
@@ -113,12 +115,13 @@ export default function WebsiteHeader() {
               </a>
               <a
                 href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                aria-label="Get YourHour on the App Store"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <img
                   src="/yourhour-website-img/app-store.png"
-                  alt="YourStories"
+                  alt="Get YourHour on the App Store"
                   loading="lazy"
                   width={120}
                   height={40}
@@ -133,6 +136,7 @@ export default function WebsiteHeader() {
             {/* YourHour Logo */}
             <Link
               href="/"
+              aria-label="YourHour home"
               rel="noopener noreferrer"
               className="flex-shrink-0 hover:opacity-80 transition-opacity"
             >
@@ -228,12 +232,13 @@ export default function WebsiteHeader() {
                 <div className="flex flex-col gap-4 pt-3 border-t border-slate-700">
                   <a
                     href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                    aria-label="Get YourHour on Google Play"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <img
                       src="/yourhour-website-img/play-store.png"
-                      alt="YourStories"
+                      alt="Get YourHour on Google Play"
                       loading="lazy"
                       width={120}
                       height={40}
@@ -242,12 +247,13 @@ export default function WebsiteHeader() {
                   </a>
                   <a
                     href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                    aria-label="Get YourHour on the App Store"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <img
                       src="/yourhour-website-img/app-store.png"
-                      alt="YourStories"
+                      alt="Get YourHour on the App Store"
                       loading="lazy"
                       width={120}
                       height={40}

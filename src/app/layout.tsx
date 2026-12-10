@@ -13,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = (await h).get("x-forwarded-host") || (await h).get("host") || "";
   const domainType = getDomainTypeByHost(host.split(",")[0].trim().replace(/:\d+$/, ""));
   const isWebsite = domainType === "website";
+  const websiteTitle = "YourHour: Screen Time Management & Digital Wellbeing";
 
   // Decide favicon path
   const iconPath = isWebsite
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       default: isWebsite
-        ? "YourHour: Screen Time & Digital Wellbeing"
+        ? websiteTitle
         : "YourStories: Screen Time Recovery Stories",
       template: isWebsite ? "%s | YourHour" : "%s | YourStories",
     },
@@ -95,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: metadataBase.toString(),
       siteName: isWebsite ? "YourHour" : "YourStories - YourHour",
       title: isWebsite
-        ? "YourHour - Screen Time Management & Digital Wellbeing"
+        ? websiteTitle
         : "YourStories - Real Screen Time Recovery Stories",
       description: isWebsite
         ? "Take control of your screen time with YourHour. Track usage, set limits, and build healthier digital habits."
@@ -114,7 +115,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: isWebsite
-        ? "YourHour - Screen Time Management & Digital Wellbeing"
+        ? websiteTitle
         : "YourStories - Real Screen Time Recovery Stories",
       description: isWebsite
         ? "Take control of your screen time with YourHour."
@@ -148,8 +149,11 @@ export default async function RootLayout({
   if (isWebsite) {
     bodyContent = (
       <>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded focus:bg-white focus:p-3 focus:text-black">
+          Skip to main content
+        </a>
         <WebsiteHeader />
-        {children}
+        <div id="main-content" tabIndex={-1}>{children}</div>
         <WebsiteFooter />
       </>
     );

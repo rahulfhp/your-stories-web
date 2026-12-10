@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 
 // The page is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  title: "YourHour for Android: Screen Time Tracker & Blocker",
+  title: { absolute: "Screen Time in Android: Tracker & App Blocker | YourHour" },
   description:
-    "Track screen time on Android with YourHour. See your daily dashboard, daily, weekly and monthly reports, and your addiction level, block Reels and Shorts, take challenges and pause before opening distracting apps.",
+    "Track screen time in Android with daily, weekly and monthly reports. Use the screen timer and app blocker, set app limits, and block Reels & Shorts.",
   alternates: {
     canonical: "/yourhour-features",
   },

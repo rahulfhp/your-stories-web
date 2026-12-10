@@ -55,7 +55,9 @@ export function proxy(request: NextRequest) {
   if (isWebsiteDomain && pathname === '/') {
     const websiteUrl = request.nextUrl.clone();
     websiteUrl.pathname = '/website-home';
-    return NextResponse.rewrite(websiteUrl);
+    const response = NextResponse.rewrite(websiteUrl);
+    response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+    return response;
   }
 
   // If accessing app pages on website domain, redirect to root

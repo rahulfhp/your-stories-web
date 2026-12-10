@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 
 // The page is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  title: "YourHour for iPhone: Screen Time Tracker & Reports",
+  title: { absolute: "Screen Time App for iPhone: Track Usage & Reports | YourHour" },
   description:
-    "Track screen time on iPhone with YourHour. See your daily dashboard, daily, weekly and monthly reports and your addiction level, take challenges and pause before opening distracting apps.",
+    "Screen time app for iPhone with daily, weekly and monthly reports, an addiction level, challenges, and a mindful pause before distracting apps.",
   alternates: {
     canonical: "/yourhour-ios",
   },
