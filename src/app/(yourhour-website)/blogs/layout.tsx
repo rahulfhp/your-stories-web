@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 
 // The page is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  title: "YourHour Blogs: Screen Time & Digital Wellbeing Tips",
+  title: { absolute: "YourHour Blogs: Screen Time Control & Digital Detox Tips" },
   description:
-    "Read the YourHour blog for tips and stories on phone addiction, screen time, mindfulness, productivity and building healthier digital habits.",
+    "Practical guides to reduce screen time, beat phone addiction and do a digital detox, plus app comparisons and stories from the YourHour team.",
   alternates: {
     canonical: "/blogs",
   },

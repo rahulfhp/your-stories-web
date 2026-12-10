@@ -89,6 +89,7 @@ export default function WebsiteFooter() {
             </div>
             <a
               href="https://mindefy.tech/"
+              aria-label="Visit Mindefy Technologies"
               target="_blank"
               rel="noopener noreferrer"
               className="mb-6 hover:opacity-80 transition-opacity"
@@ -114,7 +115,7 @@ export default function WebsiteFooter() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.name}
+                  aria-label={`Follow YourHour on ${social.name}`}
                   className="w-9 h-9 rounded-full flex items-center justify-center shadow-lg shadow-black/30 ring-1 ring-white/10 hover:ring-white/40 hover:scale-110 transition-all"
                   style={{
                     background: social.background,
@@ -130,12 +131,13 @@ export default function WebsiteFooter() {
             <div className="flex flex-col md:flex-row gap-4 mt-6">
               <a
                 href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                aria-label="Get YourHour on Google Play"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <img
                   src="/yourhour-website-img/play-store.png"
-                  alt="YourStories"
+                  alt="Get YourHour on Google Play"
                   loading="lazy"
                   width={120}
                   height={40}
@@ -144,13 +146,14 @@ export default function WebsiteFooter() {
               </a>
               <a
                 href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                aria-label="Get YourHour on the App Store"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2.5"
               >
                 <img
                   src="/yourhour-website-img/app-store.png"
-                  alt="YourStories"
+                  alt="Get YourHour on the App Store"
                   loading="lazy"
                   width={120}
                   height={40}
@@ -177,12 +180,13 @@ export default function WebsiteFooter() {
                 </span>
                 (M.P.) India
               </p>
-              <a
-                href="mailto:rahul@mindefy.tech"
+              <button
+                type="button"
+                onClick={() => { window.location.href = `mailto:${['rahul', 'mindefy.tech'].join('@')}`; }}
                 className="text-sm w-fit font-medium text-slate-400 hover:text-[#00BCD4] leading-loose block mt-1 font-montserrat"
               >
                 Email Us
-              </a>
+              </button>
               <p className="text-sm font-medium text-slate-400 leading-loose font-montserrat">
                 +91-731-2996160
               </p>

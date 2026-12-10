@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 
 export default function PrivacyPolicyPage() {
   const [isSticky, setIsSticky] = useState(false);
+  const [contactEmail, setContactEmail] = useState("");
 
   useEffect(() => {
+    setContactEmail(["rahul", "mindefy.tech"].join("@"));
     const handleScroll = () => {
       setIsSticky(window.scrollY > 100);
     };
@@ -311,7 +313,14 @@ export default function PrivacyPolicyPage() {
         <p className="mb-4 text-slate-400 leading-relaxed text-base font-normal font-montserrat">
           If you have any grievance relating to the processing of information
           provided by you, please contact our Grievance Department at{" "}
-          <b className="text-white">rahul@mindefy.tech</b> or write to us at:
+          {contactEmail ? (
+            <a href={`mailto:${contactEmail}`} className="text-white underline hover:text-[#4DD0E1]">
+              {contactEmail}
+            </a>
+          ) : (
+            <span className="text-white">Email Us</span>
+          )}{" "}
+          or write to us at:
         </p>
 
         <p className="text-slate-400 text-base leading-relaxed font-normal font-montserrat mb-2">

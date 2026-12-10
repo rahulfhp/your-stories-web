@@ -54,7 +54,7 @@ export default function WebsiteHomePage() {
   }, []);
 
   return (
-    <div className="font-sans text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 scroll-smooth mx-auto">
+    <main className="font-sans text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 scroll-smooth mx-auto">
       <GlobalStyles />
       <Hero />
       <LogoTicker />
@@ -73,12 +73,14 @@ export default function WebsiteHomePage() {
       {/* Scroll to Top Button */}
       {isSticky && (
         <button
+          type="button"
+          aria-label="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] transition-all z-[99] text-4xl border border-slate-700"
         >
           <span className="text-2xl">↑</span>
         </button>
       )}
-    </div>
+    </main>
   );
 }

@@ -4,9 +4,9 @@ import ReelBlockerFeaturePage from "@/components/reelBlocker/ReelBlockerFeatureP
 import { FAQS } from "@/components/reelBlocker/reelBlockerContent";
 
 export const metadata: Metadata = {
-  title: "Short Video Blocker: Block Reels, Shorts & Spotlight",
+  title: { absolute: "Reels Blocker App: Block Reels & YouTube Shorts | YourHour" },
   description:
-    "Reels and Shorts blocker for Android. Block or set a time limit for Instagram Reels, YouTube Shorts, Snapchat Spotlight and Facebook Reels. Stop doomscrolling.",
+    "Reels blocker app for Android & iOS. Block Instagram Reels, YouTube Shorts, Snapchat Spotlight. Set a daily limit or get a nudge, while the rest app keeps working.",
   keywords: [
     // Feature and brand
     "short video blocker",

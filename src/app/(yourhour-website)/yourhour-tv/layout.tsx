@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 
 // The page is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-  title: "YourHour for Android TV: Parental Controls & Limits",
+  title: { absolute: "Android TV Parental Control App for Screen Time | YourHour" },
   description:
-    "Protect your kids from infinite scrolling on Android TV. Set unbreakable limits, track family viewing habits and manage the living room directly from your phone with YourHour.",
+    "An Android TV parental control app to protect kids from endless watching. Set unbreakable limits and manage screen time from your phone with YourHour.",
   alternates: {
     canonical: "/yourhour-tv",
   },

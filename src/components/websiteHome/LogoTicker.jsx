@@ -1,5 +1,5 @@
 export default function LogoTicker() {
-  // Use ISO country codes and fetch flag PNGs to avoid OS-dependent emoji rendering
+  // Use local SVG flags to avoid third-party image requests.
   const logos = [
     { key: "inc42", label: "inc42", countryCode: "IN" },
     { key: "dainik_bhasker", label: "dainik_bhasker", countryCode: "IN" },
@@ -29,6 +29,18 @@ export default function LogoTicker() {
 
   return (
     <section className="py-10 bg-slate-950 border-y border-slate-800 overflow-hidden">
+      <svg aria-hidden="true" className="absolute h-0 w-0">
+        <defs>
+          <symbol id="flag-in" viewBox="0 0 30 20"><path fill="#f93" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30V20H0z"/><path fill="#138808" d="M0 13.33h30V20H0z"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth=".5"/><path stroke="#000080" strokeWidth=".18" d="M15 7.4v5.2M12.4 10h5.2m-4.24-1.84 3.68 3.68m0-3.68-3.68 3.68"/></symbol>
+          <symbol id="flag-bd" viewBox="0 0 30 20"><path fill="#006a4e" d="M0 0h30v20H0z"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></symbol>
+          <symbol id="flag-gb" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" strokeWidth="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" strokeWidth="1.5" d="m0 0 30 20M30 0 0 20"/><path fill="#fff" d="M0 7h30v6H0zM12 0h6v20h-6z"/><path fill="#c8102e" d="M0 8.5h30v3H0zM13.5 0h3v20h-3z"/></symbol>
+          <symbol id="flag-us" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#b22234" d="M0 0h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V7.7H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V20H0z"/><path fill="#3c3b6e" d="M0 0h12v10.77H0z"/><path fill="#fff" d="M2 2h1v1H2zm3 0h1v1H5zm3 0h1v1H8zM2 5h1v1H2zm3 0h1v1H5zm3 0h1v1H8zM2 8h1v1H2zm3 0h1v1H5zm3 0h1v1H8z"/></symbol>
+          <symbol id="flag-nl" viewBox="0 0 30 20"><path fill="#ae1c28" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30V20H0z"/><path fill="#21468b" d="M0 13.33h30V20H0z"/></symbol>
+          <symbol id="flag-eg" viewBox="0 0 30 20"><path fill="#ce1126" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path d="M0 13.33h30V20H0z"/><path fill="#c09300" d="M14 8h2l.5 3-1.5 1-1.5-1z"/></symbol>
+          <symbol id="flag-es" viewBox="0 0 30 20"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M9 8h3v5H9z"/><path fill="#fff" d="M9.5 9h2v2.5h-2z"/></symbol>
+          <symbol id="flag-de" viewBox="0 0 30 20"><path d="M0 0h30v20H0z"/><path fill="#dd0000" d="M0 6.67h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></symbol>
+        </defs>
+      </svg>
       <div className="container mx-auto px-4 mb-10 text-center">
         <p className="mx-auto max-w-fit text-sm font-bold rounded-full border border-slate-500 text-slate-500 py-2 px-4 uppercase tracking-widest">
           Featured In Global Media
@@ -43,20 +55,16 @@ export default function LogoTicker() {
             >
               <div className="relative p-4 border border-white rounded-xl">
                 <img
-                  src={`yourhour-website-img/yourhour_${logo.label}.${"webp"}`}
+                  src={`/yourhour-website-img/yourhour_${logo.label}.webp`}
                   alt={logo.label}
                   className="h-20 md:h-32 max-w-fit object-contain brightness-0 invert"
                   loading="lazy"
                 />
               </div>
               <span className="absolute bottom-1 -right-4.5 shadow-sm rounded-full flex items-center justify-center p-1">
-                <img
-                  src={`https://flagcdn.com/w40/${logo.countryCode.toLowerCase()}.png`}
-                  alt={`${logo.countryCode} flag`}
-                  className="w-8 h-6 object-cover rounded-sm"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
+                <svg role="img" aria-label={`${logo.countryCode} flag`} viewBox="0 0 30 20" className="w-8 h-6 rounded-sm">
+                  <use href={`#flag-${logo.countryCode.toLowerCase()}`} />
+                </svg>
               </span>
             </div>
           ))}
