@@ -1,4 +1,5 @@
 "use client";
+import "../content-first-paint.css";
 
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";

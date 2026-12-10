@@ -1,3 +1,4 @@
+import "../content-first-paint.css";
 import type { Metadata } from "next";
 import ReelBlockerFeaturePage from "@/components/reelBlocker/ReelBlockerFeaturePage";
 import { FAQS } from "@/components/reelBlocker/reelBlockerContent";

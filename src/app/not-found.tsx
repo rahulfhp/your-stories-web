@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { getDomainTypeByHost } from "@/lib/domainUtils";
+import StoriesFullStyles from "@/components/StoriesFullStyles";
 
 export default function NotFound() {
   const router = useRouter();
@@ -36,6 +37,7 @@ export default function NotFound() {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] lg:w-[600px] lg:h-[600px] bg-slate-900/50 rounded-full blur-3xl"></div>
       </div>
 
+      <StoriesFullStyles />
       {isWebsite ? (
         <div className="container mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8 pt-24 sm:pt-28 md:pt-32 lg:pt-32 relative z-5">
           <div className="flex flex-col items-center justify-center min-h-[calc(100vh-200px)] text-center">

@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import GlobalStyles from "./websiteHome/GlobalStyles";
 import Hero from "./websiteHome/Hero";
 import LogoTicker from "./websiteHome/LogoTicker";
 import TrustedBySection from "./websiteHome/TrustedBySection";
 import PlatformSection from "./websiteHome/PlatformSection";
-import DashboardFeatures from "./websiteHome/DashboardFeatures";
-import AIDetoxCoachSection from "./websiteHome/AIDetoxCoachSection";
 import AddictionScale from "./websiteHome/AddictionScale";
 import Challenges from "./websiteHome/Challenges";
-import TestimonialsSection from "./websiteHome/TestimonialsSection";
 import Stories from "./websiteHome/Stories";
 import MindefyPromo from "./websiteHome/MindefyPromo";
 import BlogSection from "./websiteHome/BlogSection";
 import FAQsSection from "./websiteHome/FAQsSection";
+
+const DashboardFeatures = dynamic(() => import("./websiteHome/DashboardFeatures"));
+const AIDetoxCoachSection = dynamic(() => import("./websiteHome/AIDetoxCoachSection"));
+const TestimonialsSection = dynamic(() => import("./websiteHome/TestimonialsSection"));
 
 export default function WebsiteHomePage() {
   const [isSticky, setIsSticky] = useState(false);

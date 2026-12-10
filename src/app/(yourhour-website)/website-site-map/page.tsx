@@ -1,3 +1,4 @@
+import "../content-first-paint.css";
 import Link from "next/link";
 
 const websitePages = [
