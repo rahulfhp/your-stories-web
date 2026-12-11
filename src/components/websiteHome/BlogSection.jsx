@@ -3,17 +3,9 @@ import RevealOnScroll from "./RevealOnScroll";
 import SectionHeading from "./SectionHeading";
 import { createBlogSlug } from "@/lib/utils";
 import { popularPosts } from "@/lib/website-blogs";
-import { useRouter } from "next/navigation";
 import { trackWebsiteBlogCardClicked } from "@/lib/website-analytics";
 
 export default function BlogSection() {
-  const router = useRouter();
-
-  const handlePostClick = (post) => {
-    trackWebsiteBlogCardClicked(post.id, post.title, "popular");
-    router.push(`/blog/${createBlogSlug(post.title, post.id)}`);
-  };
-
   return (
     <section className="py-24 bg-slate-950 relative border-t border-slate-900">
       <div className="container mx-auto px-4 md:px-6">
@@ -25,9 +17,10 @@ export default function BlogSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {popularPosts.slice(0, 3).map((post, index) => (
             <RevealOnScroll key={post.id} delay={index * 100}>
-              <div
-                onClick={() => handlePostClick(post)}
-                className="cursor-pointer group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-cyan-900/10"
+              <a
+                href={`/blog/${createBlogSlug(post.title, post.id)}`}
+                onClick={() => trackWebsiteBlogCardClicked(post.id, post.title, "popular")}
+                className="block h-full cursor-pointer group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-cyan-900/10"
               >
                 <div className="h-48 overflow-hidden relative">
                   <img
@@ -49,7 +42,7 @@ export default function BlogSection() {
                     Read Article <ArrowRight size={16} className="ml-2" />
                   </div>
                 </div>
-              </div>
+              </a>
             </RevealOnScroll>
           ))}
         </div>

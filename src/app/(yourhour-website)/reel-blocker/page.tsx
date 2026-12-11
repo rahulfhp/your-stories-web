@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     url: "/reel-blocker",
     images: [
       {
-        url: "/yourhour-website-img/website-favicon.png",
+        url: "https://www.yourhourapp.com/yourhour-website-img/share-image.png",
         width: 1200,
         height: 630,
         alt: "YourHour",

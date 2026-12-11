@@ -14,9 +14,6 @@ import type { StaticImageData } from "next/image";
  * Kept in a plain (non-client) module so the server page can reuse the FAQ entries for structured data.
  */
 
-export const PLAYSTORE_URL =
-  "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_IN&gl=US";
-
 /** The app's own name for the feature (strings.xml: reel_blocker / reel_dashboard_title). */
 export const FEATURE_NAME = "Short Video Blocker";
 

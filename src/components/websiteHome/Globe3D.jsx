@@ -327,9 +327,9 @@ export default function Globe3D({ onStatus }) {
           className="fixed z-50 bg-slate-900/90 backdrop-blur-md border border-slate-700 p-4 rounded-xl shadow-xl pointer-events-none transform -translate-x-1/2 -translate-y-full -mt-2.5 animate-fade-in"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
-          <h3 className="font-bold text-white text-lg mb-1">
+          <p className="font-bold text-white text-lg mb-1">
             {tooltipData.country}
-          </h3>
+          </p>
           <div className="flex items-center gap-4 text-sm text-slate-300">
             <div className="flex items-center gap-1">
               <Users size={14} className="text-cyan-400" />

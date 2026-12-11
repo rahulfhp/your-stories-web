@@ -16,7 +16,7 @@ const features = [
   },
   {
     id: "focus-mode",
-    title: "Block Reels & Shorts",
+    title: "Reel Blocker for Reels & Shorts",
     description:
       "Silence endless scrolling by blocking YouTube Shorts, Instagram Reels, and Facebook Reels. YourHour detects short-video sections and instantly shows a focus overlay to help users stay mindful and avoid distractions.",
     image: "/yourhour-website-img/focus.webp",

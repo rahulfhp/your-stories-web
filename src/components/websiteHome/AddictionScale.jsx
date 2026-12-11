@@ -56,13 +56,13 @@ export default function AddictionScale() {
                     ></div>
                     <div className="bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-800 flex items-center justify-between group-hover:shadow-lg group-hover:border-slate-700 group-hover:-translate-x-2 transition-all duration-300 cursor-default">
                       <div>
-                        <h4
+                        <p
                           className={`font-bold text-lg ${
                             index > 3 ? "text-rose-500" : "text-white"
                           }`}
                         >
                           {level.label}
-                        </h4>
+                        </p>
                         <p className="text-sm text-slate-400">{level.desc}</p>
                       </div>
                       <div
@@ -98,6 +98,9 @@ export default function AddictionScale() {
                 </>
               }
             />
+            <p className="mb-10 text-base text-slate-400 leading-7">
+              Look at a full week before you judge a busy day. YourHour groups your use into levels so you can spot a trend and choose a next step. If your total rises, find the time of day when you tend to scroll. Set a limit for that window, then check the next weekly report. Your goal can be more focused time, more rest, or fewer unplanned checks.
+            </p>
 
             <RevealOnScroll delay={200}>
               <div className="bg-cyan-400/50 border border-slate-800 p-4 md:p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden group hover:scale-[1.02] transition-transform duration-500 shadow-cyan-900/50">
@@ -108,9 +111,9 @@ export default function AddictionScale() {
                     <Zap size={32} className="text-yellow-300 fill-current" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-2xl mb-3">
+                    <h3 className="font-bold text-2xl mb-3">
                       Mindefy Smart Analysis
-                    </h4>
+                    </h3>
                     <p className="text-cyan-50 leading-relaxed text-lg">
                       Our proprietary algorithm developed at Mindefy
                       Technologies analyzes your peak usage times, frequency of

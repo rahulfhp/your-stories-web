@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -22,8 +23,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const PLAYSTORE_URL =
-  "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_IN&gl=US";
+const PLAYSTORE_URL = getStoreUrl("android", "/yourhour-features");
 
 const featureScreens = [
   {
@@ -170,6 +170,7 @@ export default function YourHourFeaturesModernPage() {
             <div className="flex gap-4 mt-8 flex-wrap">
               <Link
                 href={PLAYSTORE_URL}
+                onClick={() => trackStoreClick("android", "android_hero")}
                 target="_blank"
                 className="bg-[#00BCD4] px-4 py-2 rounded-full font-semibold flex items-center gap-2 hover:shadow-cyan-500/40 hover:scale-105 transition-all"
               >
@@ -199,7 +200,7 @@ export default function YourHourFeaturesModernPage() {
       </section>
 
       {/* TABS FEATURE SECTION */}
-      <section className="container mx-auto max-w-7xl px-4 pb-24">
+      <section id="explore-features" className="container mx-auto max-w-7xl px-4 pb-24 scroll-mt-24">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold">
             Explore YourHour Features
@@ -271,6 +272,7 @@ export default function YourHourFeaturesModernPage() {
 
               <a
                 href={PLAYSTORE_URL}
+                onClick={() => trackStoreClick("android", "android_features")}
                 target="_blank"
                 className="inline-flex mt-6 bg-[#00BCD4] font-semibold px-5 py-3 rounded-full hover:shadow-cyan-500/40 hover:scale-105 transition-all"
               >
@@ -399,6 +401,7 @@ export default function YourHourFeaturesModernPage() {
 
         <a
           href={PLAYSTORE_URL}
+          onClick={() => trackStoreClick("android", "android_bottom")}
           target="_blank"
           className="inline-flex mt-6 bg-[#00BCD4] px-5 py-3 font-semibold rounded-full hover:shadow-cyan-500/40 hover:scale-105 transition-all"
         >

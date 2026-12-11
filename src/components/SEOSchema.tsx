@@ -53,7 +53,21 @@ export default function StructuredDataSchema({
   };
 
   // Organization Schema (appears on both domains)
-  const organizationSchema = {
+  const organizationSchema = isWebsite ? {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "YourHour",
+    alternateName: "Your Hour",
+    url: "https://www.yourhourapp.com/",
+    logo: "https://www.yourhourapp.com/yourhour-website-img/YourHourApp-logo.svg",
+    parentOrganization: { "@type": "Organization", name: "Mindefy Technologies", url: "https://mindefy.tech/" },
+    sameAs: [
+      "https://www.facebook.com/YourHourApp/",
+      "https://www.instagram.com/yourhour_app/",
+      "https://www.linkedin.com/company/yourhour-screen-time-control/",
+      "https://youtube.com/@yourhourapp",
+    ],
+  } : {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Mindefy Technologies",
@@ -137,11 +151,9 @@ export default function StructuredDataSchema({
       availability: "https://schema.org/InStock",
       url: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_IN&gl=US",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.3",
-      ratingCount: "77000",
-    },
+    ...(isWebsite ? { downloadUrl: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe" } : { aggregateRating: {
+      "@type": "AggregateRating", ratingValue: "4.3", ratingCount: "77000",
+    } }),
     url: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_IN&gl=US",
   };
 

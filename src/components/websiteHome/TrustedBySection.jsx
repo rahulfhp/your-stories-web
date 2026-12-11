@@ -96,13 +96,13 @@ export default function TrustedBySection() {
                     Reclaiming Digital Lives Globally
                   </span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight drop-shadow-xl text-white">
+                <p className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight drop-shadow-xl text-white">
                   Trusted by{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4]">
                     5 Million+
                   </span>{" "}
                   Users
-                </h2>
+                </p>
                 {status === "ready" && (
                   <p className="text-slate-400 text-base sm:text-lg md:text-xl mb-4 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
                     Spin the globe to explore our impact.

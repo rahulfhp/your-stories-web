@@ -3,6 +3,18 @@ import SectionHeading from "./SectionHeading";
 export default function FAQsSection() {
   const items = [
     {
+      q: "What does YourHour help me do?",
+      a: "YourHour helps you see your screen time, set limits, and notice when you pick up your phone. Start with one goal, such as fewer Reels at night or less scrolling while you study. Check your report after a few days and change the limit if needed.",
+    },
+    {
+      q: "Can I block short videos without avoiding my phone all day?",
+      a: "The Reel Blocker is designed to help you pause Reels and Shorts while you keep using your phone for other tasks. Choose when you need more focus, then use your daily report to see whether the change helped.",
+    },
+    {
+      q: "Who can use YourHour?",
+      a: "YourHour is useful for students, people at work, and anyone who wants a calmer phone routine. You can begin with a short daily limit. A goal that fits your day is easier to keep than a strict rule you cannot follow.",
+    },
+    {
       q: "Why floating timer suddenly stops?",
       a: "Some devices like Redmi, Oppo, Vivo, Realme etc kill the background service when you close the app by removing it from recent apps. Features like floating timer, auto lock, app usage alerts, etc does not work without the service. To use them make sure the sticky notifications always stay in the notification tray. If you can see the sticky notification then app's background service is running.",
     },
@@ -61,8 +73,11 @@ export default function FAQsSection() {
         <SectionHeading
           badge="FAQs"
           title="Frequently Asked Questions"
-          subtitle="Find quick answers to common questions."
+          subtitle="Find quick answers to common questions. Read more in our full FAQ."
         />
+        <p className="text-center mb-8 text-slate-400">
+          Need setup or account help? Visit the <a href="/faqs" className="text-cyan-400 underline hover:text-cyan-300">YourHour FAQ and support answers</a>. Learn how data is handled in the <a href="/privacy-policy" className="text-cyan-400 underline hover:text-cyan-300">YourHour Privacy Policy</a>.
+        </p>
 
         <div className="max-w-6xl mx-auto">
           {/* Two Columns */}

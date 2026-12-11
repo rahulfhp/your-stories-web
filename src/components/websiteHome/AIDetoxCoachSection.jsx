@@ -87,9 +87,8 @@ export default function AIDetoxCoachSection() {
               The AI Habit Roast
             </h2>
             <p className="text-xl text-slate-400">
-              Tell us your bad habit. We'll roast your scrolling addiction and
-              provide a scientific dopamine detox plan to cut down screen time
-              immediately.
+              Enter a habit and your daily use to get a playful prompt and a
+              simple idea for cutting back. Then choose a limit you can follow.
             </p>
           </RevealOnScroll>
         </div>
@@ -155,9 +154,9 @@ export default function AIDetoxCoachSection() {
                         <Zap className="w-6 h-6 text-red-400" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-red-400 text-sm uppercase tracking-wide mb-2">
+                        <p className="font-bold text-red-400 text-sm uppercase tracking-wide mb-2">
                           The Roast 🔥
-                        </h4>
+                        </p>
                         <p className="text-base md:text-lg leading-relaxed text-white">
                           {currentOption.roast({ appName, hoursLabel })}
                         </p>
@@ -169,9 +168,9 @@ export default function AIDetoxCoachSection() {
                         <Shield className="w-6 h-6 text-green-400" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-green-400 text-sm uppercase tracking-wide mb-2">
+                        <p className="font-bold text-green-400 text-sm uppercase tracking-wide mb-2">
                           The Rescue Plan 🛡️
-                        </h4>
+                        </p>
                         <p className="text-base md:text-lg leading-relaxed text-slate-300">
                           {currentOption.rescue({
                             appName,
