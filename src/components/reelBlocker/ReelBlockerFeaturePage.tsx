@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -39,7 +40,6 @@ import {
   MODES,
   OEM_GUIDES,
   PLATFORMS,
-  PLAYSTORE_URL,
   SETUP_STEPS,
   SOFTER_CHOICES,
   STATUS_STATES,
@@ -207,7 +207,8 @@ export default function ReelBlockerFeaturePage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href={PLAYSTORE_URL}
+                href={getStoreUrl("android", "/reel-blocker")}
+                onClick={() => trackStoreClick("android", "reel_blocker_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-full bg-[#00BCD4] px-6 py-3 font-semibold transition-all hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/40"
@@ -1073,7 +1074,8 @@ export default function ReelBlockerFeaturePage() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
-            href={PLAYSTORE_URL}
+            href={getStoreUrl("android", "/reel-blocker")}
+            onClick={() => trackStoreClick("android", "reel_blocker_bottom")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex rounded-full bg-[#00BCD4] px-6 py-3 font-semibold transition-all hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/40"

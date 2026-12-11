@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 
 export default function WebsiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const pagePath = usePathname();
 
   const handleScrollToMindefy = () => {
     const target = document.getElementById("mindefy");
@@ -56,14 +58,7 @@ export default function WebsiteHeader() {
 
             {/* Center: Navigation Links */}
             <div className="flex items-center justify-center gap-6 text-base font-semibold text-slate-300">
-              <button
-                type="button"
-                onClick={handleScrollToMindefy}
-                className="hover:text-[#00BCD4] transition-colors cursor-pointer"
-              >
-                About Us
-              </button>
-
+              
               <Link
                 href="/yourhour-features"
                 className="hover:text-[#00BCD4] transition-colors"
@@ -88,6 +83,13 @@ export default function WebsiteHeader() {
               >
                 Reel Blocker
               </Link>
+              <button
+                type="button"
+                onClick={handleScrollToMindefy}
+                className="hover:text-[#00BCD4] transition-colors cursor-pointer"
+              >
+                About Us
+              </button>
               <Link
                 href="/blogs"
                 className="hover:text-[#00BCD4] transition-colors"
@@ -99,7 +101,8 @@ export default function WebsiteHeader() {
             {/* Right: YourStories Logo & Get App Button */}
             <div className="flex items-center justify-end gap-5">
               <a
-                href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                href={getStoreUrl("android", pagePath)}
+                onClick={() => trackStoreClick("android", "header_desktop")}
                 aria-label="Get YourHour on Google Play"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -114,7 +117,8 @@ export default function WebsiteHeader() {
                 />
               </a>
               <a
-                href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                href={getStoreUrl("ios", pagePath)}
+                onClick={() => trackStoreClick("ios", "header_desktop")}
                 aria-label="Get YourHour on the App Store"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -231,7 +235,8 @@ export default function WebsiteHeader() {
                 {/* platforms Logo & Get App Button */}
                 <div className="flex flex-col gap-4 pt-3 border-t border-slate-700">
                   <a
-                    href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                    href={getStoreUrl("android", pagePath)}
+                    onClick={() => trackStoreClick("android", "header_mobile")}
                     aria-label="Get YourHour on Google Play"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -246,7 +251,8 @@ export default function WebsiteHeader() {
                     />
                   </a>
                   <a
-                    href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                    href={getStoreUrl("ios", pagePath)}
+                    onClick={() => trackStoreClick("ios", "header_mobile")}
                     aria-label="Get YourHour on the App Store"
                     target="_blank"
                     rel="noopener noreferrer"

@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useState } from "react";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 
 const phrases = [
   "Losing control is.",
@@ -70,11 +71,11 @@ export default function Hero() {
                   ))}
                 </div>
               </div>
-
-              <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                Reclaim 2+ hours daily. The only app that intelligently blocks{" "}
-                <span className="font-bold text-[#00BCD4]">Shorts & Reels</span>{" "}
-                without blocking the entire app.
+              <p className="text-lg md:text-xl text-cyan-300 mb-4 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-semibold">
+                Track screen time, block Reels and Shorts, and build healthier phone habits.
+              </p>
+              <p className="text-base md:text-lg text-slate-400 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                YourHour shows where your time goes each day. See which activities pull you back to your phone, then set limits that fit your routine. You can block short videos when you need to focus and check your progress over time. Start with one small change, such as fewer late-night scrolls, and build from there.
               </p>
 
               {/* --- Interactive Demo Control --- */}
@@ -113,7 +114,8 @@ export default function Hero() {
 
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
                 <a
-                  href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_IN&gl=US"
+                  href={getStoreUrl("android", "/")}
+                  onClick={() => trackStoreClick("android", "home_hero")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4] text-white font-bold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-105 transition-all"
@@ -231,9 +233,9 @@ export default function Hero() {
                     <div className="w-24 h-24 bg-cyan-900/20 rounded-full flex items-center justify-center mb-6 animate-pulse border border-cyan-500/20">
                       <Shield size={48} className="text-[#00BCD4]" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white mb-2">
+                    <p className="text-2xl font-bold text-white mb-2">
                       Limit Reached!
-                    </h3>
+                    </p>
                     <p className="text-slate-400 mb-8 leading-relaxed">
                       You've hit your 30m limit on Reels. Time to focus on your
                       goals!

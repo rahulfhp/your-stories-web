@@ -73,9 +73,15 @@ export default function DashboardFeatures() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <SectionHeading
           badge="Powerful Features"
-          title="The Awareness Lab"
-          subtitle='Encourage high "time on page" through interactive demos.'
+          title="Awareness Lab: screen time tracker and app limits"
+          subtitle="See your habits clearly, then choose where to set a limit."
         />
+        <p className="max-w-4xl mx-auto mb-12 text-center text-base text-slate-400 leading-7">
+          Open the dashboard to see how long you use your phone and which activities take the most time. The unlock count shows how often you return, even for a quick check. A floating timer can keep time in view while you use your phone. If one activity keeps interrupting your day, set a daily limit or use Strict Mode. Review the next day and adjust your plan. The aim is steady progress, not a perfect score.
+        </p>
+        <p className="max-w-4xl mx-auto mb-12 text-center text-base text-slate-400 leading-7">
+          Want to pause short videos? See how the <a href="/reel-blocker" className="text-cyan-400 underline hover:text-cyan-300">YourHour Reel Blocker</a> works. For more tools, explore the <a href="/yourhour-features" className="text-cyan-400 underline hover:text-cyan-300">Android screen time features</a>.
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           <FeatureCard
@@ -87,7 +93,7 @@ export default function DashboardFeatures() {
           />
           <FeatureCard
             icon={Lock}
-            title="Strict Mode Simulator"
+            title="Strict Mode app blocker"
             description="Experience the ultimate social media detox. Lock distracting apps (Games, Social, Video) with zero bypasses."
             color="orange"
             delay={100}

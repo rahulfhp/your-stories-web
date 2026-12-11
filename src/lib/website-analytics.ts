@@ -2,6 +2,36 @@ import mixpanel from '@/config/mixpanelConfig';
 
 const isBrowser = typeof window !== 'undefined';
 
+export type StorePlatform = 'android' | 'ios';
+
+export const getStoreUrl = (platform: StorePlatform, pagePath: string) => {
+  const page = pagePath.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9_-]/gi, '_') || 'home';
+  if (platform === 'android') {
+    const referrer = encodeURIComponent(`utm_source=website&utm_medium=organic&utm_campaign=${page}`);
+    return `https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&referrer=${referrer}`;
+  }
+  const url = new URL('https://apps.apple.com/in/app/yourhour/id6784166547');
+  const providerToken = process.env.NEXT_PUBLIC_APP_STORE_PROVIDER_TOKEN;
+  if (providerToken) {
+    url.searchParams.set('pt', providerToken);
+    url.searchParams.set('ct', `web_seo_${page}`);
+    url.searchParams.set('mt', '8');
+  }
+  return url.toString();
+};
+
+export const trackStoreClick = (platform: StorePlatform, ctaLocation: string) => {
+  if (!isBrowser) return;
+  const pagePath = window.location.pathname;
+  const parameters = { platform, page_path: pagePath, cta_location: ctaLocation };
+  (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'cta_store_click', parameters);
+  try {
+    mixpanel.track('cta_store_click', parameters);
+  } catch (error) {
+    console.error('Mixpanel track error:', error);
+  }
+};
+
 // Header events
 export const trackWebsiteHeaderStoriesLogoClicked = () => {
   if (!isBrowser) return;

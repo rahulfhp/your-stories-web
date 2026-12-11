@@ -63,6 +63,14 @@ export default function FAQPage() {
 
   return (
     <div className="bg-slate-950 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(({ question, answer }) => ({
+          "@type": "Question", name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      }) }} />
       {/* Header Section */}
       <div className="relative w-full overflow-hidden bg-slate-950 pt-[12%] md:pt-[8%] lg:pt-[4%]">
         {/* SKY BACKGROUND IMAGE */}

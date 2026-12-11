@@ -1,6 +1,9 @@
 "use client";
+import { usePathname } from "next/navigation";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 
 export default function WebsiteFooter() {
+  const pagePath = usePathname();
   const getYear = new Date().getFullYear();
 
   const socialLinks = [
@@ -130,7 +133,8 @@ export default function WebsiteFooter() {
             {/* platforms Logo & Get App Button */}
             <div className="flex flex-col md:flex-row gap-4 mt-6">
               <a
-                href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                href={getStoreUrl("android", pagePath)}
+                onClick={() => trackStoreClick("android", "footer")}
                 aria-label="Get YourHour on Google Play"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -145,7 +149,8 @@ export default function WebsiteFooter() {
                 />
               </a>
               <a
-                href="https://apps.apple.com/in/app/yourhour/id6784166547"
+                href={getStoreUrl("ios", pagePath)}
+                onClick={() => trackStoreClick("ios", "footer")}
                 aria-label="Get YourHour on the App Store"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -167,9 +172,9 @@ export default function WebsiteFooter() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 flex-1">
             {/* India & UAE Office */}
             <div>
-              <h4 className="font-semibold text-base text-white mb-4 font-montserrat">
+              <p className="font-semibold text-base text-white mb-4 font-montserrat">
                 INDIA OFFICE
-              </h4>
+              </p>
               <p className="text-sm font-medium text-slate-400 leading-loose font-montserrat">
                 201, Atulya IT Park,
                 <br />
@@ -195,9 +200,9 @@ export default function WebsiteFooter() {
               </p>
 
               <div>
-                <h4 className="font-semibold text-base text-white leading-loose mb-2 font-montserrat">
+                <p className="font-semibold text-base text-white leading-loose mb-2 font-montserrat">
                   UAE OFFICE
-                </h4>
+                </p>
                 <p className="text-sm font-medium text-slate-400 leading-normal font-montserrat">
                   Dubai Silicon Oasis, DDP,
                   <br />
@@ -214,11 +219,11 @@ export default function WebsiteFooter() {
             {/* Company */}
             <div>
               <div className="mb-8">
-                <h4 className="font-semibold text-base text-white mb-4 font-montserrat">
+                <p className="font-semibold text-base text-white mb-4 font-montserrat">
                   COMPANY
-                </h4>
+                </p>
                 <a
-                  href="https://mindefy.tech/about-us-technology-innovators"
+                  href="https://mindefy.tech/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat"
@@ -237,24 +242,22 @@ export default function WebsiteFooter() {
                   href="/privacy-policy"
                   className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors font-montserrat"
                 >
-                  Privacy Policy
+                  YourHour Privacy Policy
                 </a>
+                <a href="/faqs" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mt-4 font-montserrat">YourHour FAQ</a>
+                <a href="/blogs" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mt-4 font-montserrat">Screen time blogs</a>
               </div>
             </div>
 
             {/* Portfolio */}
             <div>
-              <h4 className="font-semibold text-base text-white mb-4 font-montserrat">
+              <p className="font-semibold text-base text-white mb-4 font-montserrat">
                 PORTFOLIO
-              </h4>
-              <a
-                href="https://mindefy.tech/yourhour-screentime-app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] mb-4 font-montserrat"
-              >
-                YourHour
-              </a>
+              </p>
+              <a href="/yourhour-features" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] mb-4 font-montserrat">YourHour Android App</a>
+              <a href="/yourhour-ios" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] mb-4 font-montserrat">YourHour iPhone App</a>
+              <a href="/yourhour-tv" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] mb-4 font-montserrat">YourHour Android TV</a>
+              <a href="/reel-blocker" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] mb-4 font-montserrat">YourHour Reel Blocker</a>
               <a
                 href="https://mindefy.tech/spector-analytics-software"
                 target="_blank"
@@ -291,9 +294,9 @@ export default function WebsiteFooter() {
 
             {/* Services */}
             <div>
-              <h4 className="font-semibold text-base text-white mb-4 font-montserrat">
+              <p className="font-semibold text-base text-white mb-4 font-montserrat">
                 SERVICES
-              </h4>
+              </p>
               <a
                 href="https://mindefy.tech/hybrid-app-development-services"
                 target="_blank"

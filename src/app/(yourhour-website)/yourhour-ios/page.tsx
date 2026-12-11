@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import { useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -13,8 +14,7 @@ import {
   Trophy,
 } from "lucide-react";
 
-const APP_STORE_URL =
-  "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547";
+const APP_STORE_URL = getStoreUrl("ios", "/yourhour-ios");
 
 const featureScreens = [
   {
@@ -132,6 +132,7 @@ export default function YourHourIOSFeaturesPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href={APP_STORE_URL}
+                onClick={() => trackStoreClick("ios", "ios_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-full bg-[#00BCD4] px-4 py-2 font-semibold transition-all hover:scale-105 hover:shadow-cyan-500/40"
@@ -241,6 +242,7 @@ export default function YourHourIOSFeaturesPage() {
 
               <a
                 href={APP_STORE_URL}
+                onClick={() => trackStoreClick("ios", "ios_features")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all hover:scale-105 hover:shadow-cyan-500/40"
@@ -285,6 +287,7 @@ export default function YourHourIOSFeaturesPage() {
 
         <a
           href={APP_STORE_URL}
+          onClick={() => trackStoreClick("ios", "ios_bottom")}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all hover:scale-105 hover:shadow-cyan-500/40"

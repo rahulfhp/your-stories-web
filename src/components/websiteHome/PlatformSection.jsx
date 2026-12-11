@@ -7,7 +7,7 @@ import SectionHeading from "./SectionHeading";
 const platformCards = [
   {
     title: "Android App",
-    subtitle: "The most powerful digital detox engine available on Mobile",
+    subtitle: "See daily use, set limits, and pause short videos on your Android phone. Pick the tools that match your goals, then review your progress each week.",
     badge: null,
     icon: <Smartphone className="w-7 h-7" strokeWidth={1.8} />,
     features: [
@@ -17,13 +17,13 @@ const platformCards = [
     ],
     button: {
       label: "Explore Android App",
-      href: "yourhour-features",
+      href: "/yourhour-features",
       variant: "primary",
     },
   },
   {
     title: "Android TV",
-    subtitle: "Bring mindful viewing to the center of your living room.",
+    subtitle: "Make shared viewing more mindful. Set a plan for screen time in the living room and give your family a clear point to stop.",
     badge: "NEW",
     icon: <MonitorSmartphone className="w-7 h-7" strokeWidth={1.8} />,
     features: [
@@ -39,7 +39,7 @@ const platformCards = [
   },
   {
     title: "iPhone App",
-    subtitle: "The beautiful simplicity of YourHour, engineered for Apple.",
+    subtitle: "Explore YourHour on iPhone if you want a clearer view of your phone habits. Check the iPhone page for the tools available on iOS.",
     badge: "NEW",
     icon: <Apple className="w-7 h-7" strokeWidth={1.8} />,
     features: [
@@ -62,9 +62,12 @@ export default function PlatformSection() {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <SectionHeading
             badge="One Account Every Screen"
-            title="A Connected Ecosystem for Mobile, TV, and iPhone"
-            subtitle=" Pick your platform experience and stay in control across every device."
+            title="Connected Ecosystem for screen time and digital detox"
+            subtitle="Choose the YourHour experience that fits your device and daily routine."
           />
+          <p className="text-base text-slate-400 leading-7">
+            YourHour is for people who want to use their screens with more purpose. Students can protect study time. People at work can reduce quick checks between tasks. Families can talk about shared viewing and set a simple evening plan. Start with the device you use most, then choose a goal you can keep. A small limit is easier to follow than an all-day ban.
+          </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

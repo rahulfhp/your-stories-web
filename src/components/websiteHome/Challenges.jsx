@@ -19,9 +19,12 @@ export default function Challenges() {
       <div className="container mx-auto px-4 relative z-10">
         <SectionHeading
           badge="Take Control"
-          title="Smart & Curated Challenges"
-          subtitle="Break the habit loop with personalized challenges designed to reduce screen time gradually."
+          title="Challenges for a digital detox"
+          subtitle="Try one small change at a time and make room for what matters."
         />
+        <p className="max-w-4xl mx-auto mb-12 text-center text-base text-slate-400 leading-7">
+          A digital detox does not have to mean giving up your phone. Try a short phone fast during a meal, or leave your device in another room while you study. Set a limit for one distracting activity before you change the rest of your day. Each challenge gives you a clear step to try. If a goal feels too hard, make it smaller and try again tomorrow. You can also read the <a href="/blogs" className="text-cyan-400 underline hover:text-cyan-300">YourHour blogs on phone habits</a> for ideas.
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           {[

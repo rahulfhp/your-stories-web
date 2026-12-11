@@ -1,6 +1,7 @@
 import "../content-first-paint.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getStoreUrl } from "@/lib/website-analytics";
 
 // The page is a client component, so its metadata lives here.
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: "/yourhour-features",
     images: [
       {
-        url: "/yourhour-website-img/website-favicon.png",
+        url: "https://www.yourhourapp.com/yourhour-website-img/share-image.png",
         width: 1200,
         height: 630,
         alt: "YourHour",
@@ -27,5 +28,11 @@ export const metadata: Metadata = {
 };
 
 export default function YourHourAndroidLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+    "@context": "https://schema.org", "@type": "MobileApplication",
+    name: "YourHour: Screen Time Control", operatingSystem: "Android",
+    applicationCategory: "ProductivityApplication",
+    url: "https://www.yourhourapp.com/yourhour-features",
+    downloadUrl: getStoreUrl("android", "/yourhour-features"),
+  }) }} />{children}</>;
 }

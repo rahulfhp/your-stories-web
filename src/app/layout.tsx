@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { getDomainTypeByHost } from "@/lib/domainUtils";
 import StructuredDataSchema from "@/components/SEOSchema";
+import Script from "next/script";
 
 // Dynamic Metadata for the (favicon + title) based on the domain
 export async function generateMetadata(): Promise<Metadata> {
@@ -103,7 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
         : "Read and share authentic stories about overcoming phone addiction and reducing screen time.",
       images: [
         {
-          url: "/yourhour-website-img/website-favicon.png",
+          url: isWebsite ? "https://www.yourhourapp.com/yourhour-website-img/share-image.png" : "/yourhour-website-img/website-favicon.png",
           width: 1200,
           height: 630,
           alt: isWebsite ? "YourHour" : "YourStories",
@@ -120,7 +121,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: isWebsite
         ? "Take control of your screen time with YourHour."
         : "Read and share authentic screen time recovery stories.",
-      images: ["/yourhour-website-img/website-favicon.png"],
+      images: [isWebsite ? "https://www.yourhourapp.com/yourhour-website-img/share-image.png" : "/yourhour-website-img/website-favicon.png"],
     },
 
     // Additional metadata
@@ -180,6 +181,9 @@ export default async function RootLayout({
           name="google-site-verification"
           content="d7wxqNf7N5syZIKKGLIN8uJtbicO3hn1kmZOpWnZhmk"
         />
+        {isWebsite && process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && (
+          <meta name="msvalidate.01" content={process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION} />
+        )}
         <link
           rel="icon"
           type={isWebsite ? "image/png" : "image/x-icon"}
@@ -242,6 +246,14 @@ export default async function RootLayout({
       </head>
 
       <body className="antialiased">
+        {isWebsite && process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script id="yourhour-ga4" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        )}
         {!isWebsite && <StoriesFullStyles />}
         {bodyContent}
       </body>

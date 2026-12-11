@@ -1,6 +1,7 @@
 "use client";
 
 import SectionHeading from "@/components/websiteHome/SectionHeading";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import {
   Lock,
   TimerIcon,
@@ -100,7 +101,8 @@ export default function TVPlatformPage() {
             </p>
             <div className="mt-10 flex justify-center">
               <a
-                href="https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe"
+                href={getStoreUrl("android", "/yourhour-tv")}
+                onClick={() => trackStoreClick("android", "tv_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full bg-[#00F0FF] px-8 py-4 cursor-pointer text-lg font-semibold text-slate-950 shadow-[0_0_30px_rgba(0,85,255,0.4)] transition hover:bg-[#00d0ff]"

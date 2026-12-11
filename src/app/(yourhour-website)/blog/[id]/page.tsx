@@ -102,6 +102,14 @@ function findBlogBySlug(slug: string) {
   return null;
 }
 
+function validPublishedDate(value: string) {
+  const day = Number(value.match(/\b(\d{1,2}),/)?.[1]);
+  const parsed = new Date(value);
+  return Number.isFinite(parsed.getTime()) && parsed.getUTCDate() === day
+    ? parsed.toISOString()
+    : undefined;
+}
+
 /* Main Blog Detail Component */
 export default function BlogDetailPage() {
   const params = useParams();
@@ -165,6 +173,16 @@ export default function BlogDetailPage() {
 
   return (
     <div className="bg-slate-950 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: blog.title,
+        author: { "@type": "Person", name: blog.author },
+        datePublished: validPublishedDate(blog.date),
+        image: blog.image ? new URL(blog.image, "https://www.yourhourapp.com").toString() : undefined,
+        mainEntityOfPage: `https://www.yourhourapp.com/blog/${slug}`,
+        publisher: { "@type": "Organization", name: "YourHour", logo: { "@type": "ImageObject", url: "https://www.yourhourapp.com/yourhour-website-img/YourHourApp-logo.svg" } },
+      }) }} />
       {/* Blog Header */}
       <div className="max-w-4xl mx-auto px-4 pt-20 md:pt-32 pb-8">
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-6 font-montserrat">
