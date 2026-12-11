@@ -14,45 +14,49 @@ export default function TestimonialsSection() {
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
   const testimonials = [
     {
-      name: "o lemonqueen o",
+      name: "Nikunj Ojha",
       rating: 5,
-      date: "4 February 2026",
+      date: "9 December 2026",
+      platform: "Google Play",
+      sourceUrl: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_US",
       review:
-        "Beautiful beautiful update YourHour team, thank you! I never blocked YouTube because I have practical uses at times and now I'm forced to think about it for a second. I had another app that had this function but wanted to charge for multiple apps. Now I continue to stick with you guys, thanks :)",
+        "usually I don't use to rate any app but this time bcoz of introducing the reel short block feature, I'm rating 5 star…",
     },
     {
-      name: "Kiran Kiran",
+      name: "RealBESR",
       rating: 5,
-      date: "3 February 2026",
+      date: "3 October 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/us/app/yourhour-screen-time-control/id6784166547",
       review:
-        "It is one of the best applications for tracking time you on your phone and apps and unlock counts. I love the floating clock feature of this application.❤️❤️❤️🙌🏻🙌🏻🙌🏻🥳🥳🥳",
+        "Greatest app ever for saving your time and life🙏",
     },
     {
-      name: "Sudeeksha",
+      name: "Niayesh-777",
       rating: 5,
-      date: "13 February 2026",
+      date: "30 August 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/us/app/yourhour-screen-time-control/id6784166547",
       review:
-        "it's worth spending the money. it's features are really helpful in tracking your screen time and seeing the key areas for that are distracting you. i have reduced my screen time from 4-5 he per day to about 1-2 hrs and the change is really good. now I have a lot of time in hand to do things I have always missed out on and tbh my productivity is wayy better now..hope this helps, if you keep being consistent this app will be a really helpful tool",
+        "It is a very good app and it shows the exact screen time.…",
     },
     {
-      name: "Mustafa Joha glass",
+      name: "Pandeyhxrsh",
       rating: 5,
-      date: "25 January 2026",
+      date: "20 August 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547",
       review:
-        "very nice app for people tryin to control screen time and see how much they can control themselves.also easy to use , go with the flow kind of app",
+        "YourHour has helped me pay more attention to how often I use my phone.",
     },
     {
-      name: "richita dutta",
+      name: "shii640",
       rating: 5,
-      date: "14 January 2026",
+      date: "23 July 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547",
       review:
-        "Its an Amazing app. It genuinely helps cut down unnecessary phone usage. That said, phones are essential for study and work, so time spent on productive apps should be excluded from both the addiction level and total usage. That distinction would make the insights far more accurate and fair.",
-    },
-    {
-      name: "Aman Pandey",
-      rating: 5,
-      date: "7 February 2026",
-      review: "I am a pro user for more than 3 years now.",
+        "Finally got this APP in iOS, waiting for long period…",
     },
   ];
 
@@ -80,7 +84,7 @@ export default function TestimonialsSection() {
         <div className="overflow-x-auto md:overflow-hidden">
           <div className="flex flex-row gap-6 w-max snap-x snap-mandatory animate-scroll md:snap-none">
             {marqueeTestimonials.map((t, i) => {
-              const canExpandReview = t.review.length > 120;
+              const canExpandReview = t.review.length > 120 && !t.review.endsWith("…");
 
               return (
                 <div
@@ -101,7 +105,7 @@ export default function TestimonialsSection() {
                       ))}
                     </div>
                     <span className="text-slate-400 text-xs sm:text-sm">
-                      {t.date}
+                      {t.platform} · {t.date}
                     </span>
                   </div>
 
@@ -128,6 +132,7 @@ export default function TestimonialsSection() {
                     </div>
                     <div>
                       <div className="text-white font-bold">{t.name}</div>
+                      <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-300 underline">View on {t.platform}</a>
                     </div>
                   </div>
                 </div>
@@ -165,7 +170,7 @@ export default function TestimonialsSection() {
                     ))}
                   </div>
                   <span className="text-slate-400 text-xs sm:text-sm">
-                    {selectedTestimonial.date}
+                    {selectedTestimonial.platform} · {selectedTestimonial.date}
                   </span>
                 </div>
 
@@ -182,7 +187,7 @@ export default function TestimonialsSection() {
                       {selectedTestimonial.name}
                     </div>
                     <p className="text-slate-400 text-xs sm:text-sm">
-                      {selectedTestimonial.date}
+                      {selectedTestimonial.platform} · {selectedTestimonial.date}
                     </p>
                   </div>
                 </div>
