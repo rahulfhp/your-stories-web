@@ -122,26 +122,9 @@ export default function Hero() {
                 >
                   Reclaim My Focus
                 </a>
-
-                <div className="flex items-center gap-3 px-6 py-3 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-sm">
-                  <div className="flex -space-x-3">
-                    {[1, 2, 3].map((i) => (
-                      <div
-                        key={i}
-                        className="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-800 overflow-hidden"
-                      >
-                        <img
-                          src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 30
-                            }`}
-                          alt="user"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex flex-col text-xs text-left">
-                    <span className="font-bold text-white">4.3 Rating</span>
-                    <span className="text-slate-400">76.9k+ Reviews</span>
-                  </div>
+                <div className="flex flex-col text-xs text-left px-6 py-3 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-sm">
+                  <span className="font-bold text-white">4.3 Rating</span>
+                  <span className="text-slate-400">76.9k+ Reviews</span>
                 </div>
               </div>
           </div>
