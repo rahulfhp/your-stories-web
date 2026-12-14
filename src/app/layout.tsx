@@ -246,11 +246,11 @@ export default async function RootLayout({
       </head>
 
       <body className="antialiased">
-        {isWebsite && process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID && (
+        {isWebsite && process.env.GA4_MEASUREMENT_ID && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA4_MEASUREMENT_ID}`} strategy="afterInteractive" />
             <Script id="yourhour-ga4" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}');`}
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${process.env.GA4_MEASUREMENT_ID}');`}
             </Script>
           </>
         )}
