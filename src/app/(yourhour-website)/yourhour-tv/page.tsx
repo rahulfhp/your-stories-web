@@ -88,7 +88,7 @@ export default function TVPlatformPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center px-6 text-center">
           <div className="mb-16 max-w-4xl">
             <h1 className="text-5xl font-extrabold leading-tight text-white sm:text-6xl">
-              Modern Parenting For
+              Android TV Parental Controls For
               <br />
               <span className="bg-gradient-to-r from-[#00F0FF] to-[#00D0FF] bg-clip-text text-transparent">
                 The Big Screen.
@@ -107,7 +107,7 @@ export default function TVPlatformPage() {
                 rel="noopener noreferrer"
                 className="rounded-full bg-[#00F0FF] px-8 py-4 cursor-pointer text-lg font-semibold text-slate-950 shadow-[0_0_30px_rgba(0,85,255,0.4)] transition hover:bg-[#00d0ff]"
               >
-                Download TV App
+                Get YourHour for Android TV on Google Play
               </a>
             </div>
           </div>
@@ -278,70 +278,80 @@ export default function TVPlatformPage() {
         </div>
       </section>
 
-      <section id="setup" className="py-16 bg-[#020613]">
+      <section id="setup" className="bg-[#020613] py-16">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center reveal opacity-0 translate-y-6 transition-all duration-700">
-            <h2 className="text-4xl font-extrabold text-white md:text-5xl mb-4">
-              Seamless Setup & Total Control
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-4xl font-extrabold text-white md:text-5xl">
+              Set up YourHour on Android TV
             </h2>
-            <p className="text-lg leading-8 text-slate-400 max-w-2xl mx-auto">
-              Follow our guided TV onboarding to enable essential permissions
-              (Usage, Overlay, and Notifications) ensuring unbreakable
-              monitoring.
+            <p className="mx-auto max-w-2xl text-lg leading-8 text-slate-400">
+              Install the TV app, pair it with your phone, then choose the limits that work for your family.
             </p>
           </div>
-          {/* Image */}
-          <div className="flex justify-center">
-            <div className="relative w-full max-w-7xl aspect-[16/9]">
-              <Image
-                src="/yourhour-website-img/tv-setup.webp"
-                alt="setup"
-                loading="lazy"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="ecosystem" className="pt-16 bg-[#020613]">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center mb-12 reveal opacity-0 translate-y-6 transition-all duration-700">
-            <SectionHeading
-              badge="Premium Ecosystem"
-              title="Control From Your Pocket"
-              subtitle="Pair the TV with your YourHour mobile app via a quick QR code.
-              Follow these simple steps to manage your living room remotely in
-              real-time."
-            />
-          </div>
-          <div className="reveal rounded-3xl p-4 transition-all duration-700">
-            <h3 className="text-center text-2xl font-bold text-white mb-8">
-              Connect Your Mobile App
-            </h3>
-            <div className="flex flex-col items-center justify-center gap-2">
-              <div className="relative w-full max-w-7xl aspect-[16/8] md:aspect-[16/7]">
+          <ol className="mx-auto max-w-6xl space-y-8">
+            <li className="rounded-3xl border border-cyan-500/20 bg-[#0b111a] p-6 md:p-8">
+              <div className="mb-6 flex items-start gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#00F0FF] font-bold text-slate-950">1</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-white">Install and enable YourHour on your TV</h3>
+                  <p className="mt-2 leading-7 text-slate-300">
+                    On your Android TV, find YourHour in Google Play and install it. Open the app and use your remote to allow Usage Access, Overlay and Notifications when prompted.
+                  </p>
+                  <a href={getStoreUrl("android", "/yourhour-tv")} onClick={() => trackStoreClick("android", "tv_setup")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#00F0FF] underline underline-offset-4 hover:text-white">
+                    View YourHour on Google Play
+                  </a>
+                </div>
+              </div>
+              <figure>
+                <Image src="/yourhour-website-img/tv-setup.webp" alt="Android TV setup screens for Usage Access, Overlay and Notifications" width={1500} height={540} className="h-auto w-full" />
+                <figcaption className="mt-3 text-center text-sm text-slate-400">Follow the permission prompts on your TV.</figcaption>
+              </figure>
+            </li>
+
+            <li className="rounded-3xl border border-cyan-500/20 bg-[#0b111a] p-6 md:p-8">
+              <div className="mb-6 flex items-start gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#00F0FF] font-bold text-slate-950">2</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-white">Pair Android TV with your phone</h3>
+                  <p className="mt-2 leading-7 text-slate-300">
+                    Open YourHour on your phone. In Settings, choose Pair TV App, then enter the code shown on the TV. The phone app will confirm when pairing is complete.
+                  </p>
+                </div>
+              </div>
+              <div className="overflow-x-auto">
                 <Image
                   src="/yourhour-website-img/tv-steps.webp"
-                  alt="setup"
-                  loading="lazy"
-                  fill
-                  className="object-contain"
+                  alt="Six steps to pair YourHour on your phone with Android TV, from installing the app to entering the TV pairing code"
+                  width={3498}
+                  height={686}
+                  className="h-auto w-full min-w-[900px]"
                 />
               </div>
+            </li>
 
-              <div className="md:-top-36 relative w-full max-w-7xl aspect-[16/8] md:aspect-[16/10]">
-                <Image
-                  src="/yourhour-website-img/mobile-steps.webp"
-                  alt="setup"
-                  loading="lazy"
-                  fill
-                  className="object-contain"
-                />
+            <li className="rounded-3xl border border-cyan-500/20 bg-[#0b111a] p-6 md:p-8">
+              <div className="mb-6 flex items-start gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#00F0FF] font-bold text-slate-950">3</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-white">Set limits for TV apps</h3>
+                  <p className="mt-2 leading-7 text-slate-300">
+                    Choose the TV apps you want to manage and set their limits. When a limit is reached, use the TV remote to enter the parental PIN if you want to continue.
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                <figure className="rounded-2xl border border-white/10 bg-[#020613] p-4">
+                  <Image src="/yourhour-website-img/tv-applist.webp" alt="YourHour Android TV app list showing parental controls for TV apps" width={900} height={600} className="h-64 w-full object-contain" />
+                  <figcaption className="mt-3 text-center text-sm text-slate-400">Choose which TV apps to manage.</figcaption>
+                </figure>
+                <figure className="rounded-2xl border border-white/10 bg-[#020613] p-4">
+                  <Image src="/yourhour-website-img/tv-PINLock.webp" alt="Android TV parental PIN screen showing a highlighted remote-control key" width={900} height={600} className="h-64 w-full object-contain" />
+                  <figcaption className="mt-3 text-center text-sm text-slate-400">Use the remote to enter the parental PIN.</figcaption>
+                </figure>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

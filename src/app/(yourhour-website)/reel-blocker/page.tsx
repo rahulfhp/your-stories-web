@@ -4,9 +4,9 @@ import ReelBlockerFeaturePage from "@/components/reelBlocker/ReelBlockerFeatureP
 import { FAQS } from "@/components/reelBlocker/reelBlockerContent";
 
 export const metadata: Metadata = {
-  title: { absolute: "Reels Blocker App: Block Reels & YouTube Shorts | YourHour" },
+  title: { absolute: "Reel Blocker: Block Instagram Reels & YouTube Shorts | YourHour" },
   description:
-    "Reels blocker app for Android & iOS. Block Instagram Reels, YouTube Shorts, Snapchat Spotlight. Set a daily limit or get a nudge, while the rest app keeps working.",
+    "Reel Blocker for Android blocks Instagram Reels, YouTube Shorts, Snapchat Spotlight and Facebook Reels. Set a daily limit or nudge while the rest of each app works.",
   keywords: [
     // Feature and brand
     "short video blocker",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     canonical: "/reel-blocker",
   },
   openGraph: {
-    title: "YourHour Short Video Blocker",
+    title: "Reel Blocker: Block Instagram Reels & YouTube Shorts | YourHour",
     description:
-      "Reels and Shorts blocker for Android. Block, set a time limit, nudge or just track Instagram Reels, YouTube Shorts, Snapchat Spotlight and Facebook Reels while the rest of each app keeps working.",
+      "Reel Blocker for Android blocks Instagram Reels, YouTube Shorts, Snapchat Spotlight and Facebook Reels. Set a daily limit or nudge while the rest of each app works.",
     url: "/reel-blocker",
     images: [
       {

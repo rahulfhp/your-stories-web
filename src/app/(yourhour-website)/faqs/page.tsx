@@ -3,6 +3,7 @@ import "../content-first-paint.css";
 
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { OEM_GUIDES } from "@/components/reelBlocker/reelBlockerContent";
 
 const faqs = [
   {
@@ -128,6 +129,25 @@ export default function FAQPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="reel-blocker-accessibility" className="scroll-mt-24 px-4 pb-16 text-white">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-3 text-2xl font-semibold">Reel Blocker Accessibility setup</h2>
+          <p className="mb-6 text-slate-400">
+            In YourHour, choose a short-video app and a mode in the Focus tab. Then follow the steps for your phone to enable YourHour Short Video Blocker.
+          </p>
+          <div className="space-y-3">
+            {OEM_GUIDES.map((guide) => (
+              <details key={guide.id} className="rounded-xl border border-slate-800 bg-slate-900 p-4">
+                <summary className="cursor-pointer font-semibold">{guide.label}</summary>
+                <ol className="mt-4 list-decimal space-y-2 pl-6 text-sm text-slate-300">
+                  {guide.steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              </details>
+            ))}
           </div>
         </div>
       </section>
