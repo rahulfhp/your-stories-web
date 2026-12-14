@@ -6,8 +6,10 @@ import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   BarChart3,
   Bell,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -38,12 +40,10 @@ import {
   FEATURE_NAME,
   HOUR_PRESETS,
   MODES,
-  OEM_GUIDES,
   PLATFORMS,
   SETUP_STEPS,
   SOFTER_CHOICES,
   STATUS_STATES,
-  USE_CASES,
   type ModeId,
 } from "./reelBlockerContent";
 import {
@@ -163,10 +163,8 @@ export default function ReelBlockerFeaturePage() {
   const [activeMode, setActiveMode] = useState<ModeId>("block");
   const [allowed, setAllowed] = useState(1);
   const [cooldown, setCooldown] = useState(10);
-  const [activeOem, setActiveOem] = useState(OEM_GUIDES[0].id);
 
   const mode = MODES.find((m) => m.id === activeMode) ?? MODES[0];
-  const oemGuide = OEM_GUIDES.find((g) => g.id === activeOem) ?? OEM_GUIDES[0];
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-slate-950 text-white">
@@ -193,8 +191,8 @@ export default function ReelBlockerFeaturePage() {
             </div>
 
             <h1 className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
-              Stop endless
-              <span className="text-[#00BCD4]"> short-video scrolling.</span>
+              Reel Blocker for
+              <span className="text-[#00BCD4]"> Reels and Shorts.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg text-slate-300">
@@ -271,8 +269,8 @@ export default function ReelBlockerFeaturePage() {
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading
             badge="Supported Apps"
-            title="Block The Feed, Keep The App"
-            subtitle="Each app is set up on its own. YourHour only steps in on short videos, so messages, posts and regular videos stay available."
+            title="One App for Every Short Video Feed"
+            subtitle="Block Reels and Shorts or set a daily limit without deleting your social apps. Each supported feed is set up separately."
           />
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -305,31 +303,20 @@ export default function ReelBlockerFeaturePage() {
             The Focus tab shows a card for each of these apps that&apos;s
             installed on your phone.
           </p>
-        </div>
-      </section>
-
-      {/* ───────── USE CASES ───────── */}
-      <section id="use-cases" className="relative z-10 scroll-mt-24 py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading
-            badge="One App, Every Short Video Feed"
-            title="Reels Blocker, Shorts Blocker And Time Limits"
-            subtitle="Whether you want to block Reels completely or just set a time limit, YourHour handles it without deleting your social apps."
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {USE_CASES.map((item, index) => (
-              <RevealOnScroll key={item.title} delay={(index % 4) * 80}>
-                <div className="h-full rounded-3xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-[#00BCD4]/50">
-                  <h3 className="text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {item.text}
-                  </p>
-                </div>
-              </RevealOnScroll>
-            ))}
+          <div className="mt-8 text-center">
+            <a
+              href={getStoreUrl("android", "/reel-blocker")}
+              onClick={() => trackStoreClick("android", "reel_blocker_supported_apps")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-[#00BCD4] px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-[#4DD0E1]"
+            >
+              Get YourHour for Android
+            </a>
           </div>
         </div>
       </section>
+
 
       {/* ───────── MODES ───────── */}
       <section id="modes" className="relative z-10 scroll-mt-24 py-20">
@@ -881,70 +868,25 @@ export default function ReelBlockerFeaturePage() {
           </div>
 
           <RevealOnScroll>
-            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8">
-              <h3 className="text-xl font-bold">
-                Turning on Accessibility on your phone
-              </h3>
-              <p className="mt-2 text-sm text-slate-400">
-                YourHour detects your phone brand and shows the matching steps.
-                Pick yours to preview them.
-              </p>
-
-              <div
-                role="tablist"
-                aria-label="Phone brand"
-                className="mt-6 flex flex-wrap gap-2"
-              >
-                {OEM_GUIDES.map((guide) => {
-                  const active = guide.id === activeOem;
-                  return (
-                    <button
-                      key={guide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveOem(guide.id)}
-                      className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-all ${
-                        active
-                          ? "border-[#00BCD4] bg-[#00BCD4] text-slate-950"
-                          : "border-slate-700 text-slate-300 hover:border-[#00BCD4] hover:text-[#00BCD4]"
-                      }`}
-                    >
-                      {guide.label}
-                    </button>
-                  );
-                })}
+            <div className="flex flex-col gap-6 rounded-3xl border border-[#00BCD4]/40 bg-gradient-to-r from-cyan-950/70 via-slate-900 to-slate-900 p-6 shadow-[0_0_40px_rgba(0,188,212,0.1)] md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#00BCD4]/20 text-[#4DD0E1]">
+                  <BookOpen className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#4DD0E1]">Setup help</p>
+                  <h3 className="text-xl font-bold">Need help enabling Accessibility?</h3>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">
+                    Find the exact steps for your phone brand in our quick setup guide.
+                  </p>
+                </div>
               </div>
-
-              <AnimatePresence mode="wait">
-                <motion.ol
-                  key={oemGuide.id}
-                  role="tabpanel"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="noscript:opacity-100! noscript:transform-none! mt-6 space-y-3"
-                >
-                  {oemGuide.steps.map((step, index) => (
-                    <li
-                      key={step}
-                      className="flex items-start gap-4 rounded-2xl bg-slate-950/60 px-4 py-3"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#00BCD4] text-sm font-bold text-[#00BCD4]">
-                        {index + 1}
-                      </span>
-                      <span className="pt-0.5 text-slate-200">{step}</span>
-                    </li>
-                  ))}
-                </motion.ol>
-              </AnimatePresence>
-
-              <p className="mt-6 flex items-start gap-2 text-sm text-slate-400">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                Your setup is saved while you&apos;re in Settings, so the app
-                you were setting up turns on once Accessibility is allowed.
-              </p>
+              <Link
+                href="/faqs#reel-blocker-accessibility"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#00BCD4] px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-[#4DD0E1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                View setup guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </RevealOnScroll>
         </div>
