@@ -41,12 +41,12 @@ export default function Hero() {
       <div className="container w-full max-w-7xl mx-auto relative z-10 px-2">
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-16">
           <div className="flex-1 text-center lg:text-left">
-              <div className="inline-flex sm:items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-cyan-400 text-xs font-bold uppercase tracking-wide mb-4 shadow-lg shadow-cyan-900/10 hover:border-cyan-500/50 transition-all group">
+              <div className="inline-flex sm:items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-cyan-400 text-xs font-bold  tracking-wide mb-4 shadow-lg shadow-cyan-900/10 hover:border-cyan-500/50 transition-all group">
                 <Zap
                   size={14}
                   className="text-cyan-400 fill-cyan-400 group-hover:scale-110 transition-transform"
                 />
-                <span>The Ultimate Digital Wellbeing App for Android</span>
+                <span>THE ULTIMATE DIGITAL WELLBEING APP FOR ANDROID & iOS</span>
               </div>
 
               <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 leading-[1.1] tracking-tight">
@@ -123,8 +123,8 @@ export default function Hero() {
                   Reclaim My Focus
                 </a>
                 <div className="flex flex-col text-xs text-left px-6 py-3 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-sm">
-                  <span className="font-bold text-white">4.3 Rating</span>
-                  <span className="text-slate-400">76.9k+ Reviews</span>
+                  <span className="font-bold text-white">4.4  <span className="text-amber-400" aria-hidden="true">&#9733;</span> Rating</span>
+                  <span className="text-slate-400">77.1k+ Reviews</span>
                 </div>
               </div>
           </div>

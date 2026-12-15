@@ -57,7 +57,7 @@ const platformCards = [
 
 export default function PlatformSection() {
   return (
-    <section id="platforms" className="py-20 sm:py-24 bg-slate-950">
+    <section id="platforms" className="bg-slate-950 pt-10 pb-20 sm:pb-24">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <SectionHeading
