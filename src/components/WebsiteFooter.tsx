@@ -45,7 +45,7 @@ export default function WebsiteFooter() {
     },
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/company/yourhour-screen-time-control/?viewAsMember=true",
+      href: "https://www.linkedin.com/company/yourhour-screen-time-control/",
       background: "#0A66C2",
       icon: (
         <svg

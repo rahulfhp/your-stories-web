@@ -1,134 +1,40 @@
-"use client";
-
-import { Component, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { Globe } from "lucide-react";
-import RevealOnScroll from "./RevealOnScroll";
-
-const Globe3D = dynamic(() => import("./Globe3D"), { ssr: false });
-
-class GlobeErrorBoundary extends Component {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch() {
-    this.props.onStatus("unavailable");
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
-function GlobeShimmer({ unavailable }) {
-  return (
-    <div role="status" aria-live="polite" className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4">
-      <div
-        aria-hidden="true"
-        className="globe-shimmer relative aspect-square w-[min(82vw,34rem)] overflow-hidden rounded-full border border-cyan-400/20 bg-slate-900 shadow-[0_0_90px_rgba(0,188,212,0.14)]"
-      />
-      <p className="max-w-xs px-4 text-center text-sm text-slate-400">
-        {unavailable ? "Interactive globe is unavailable on this device." : "Loading interactive globe…"}
-      </p>
-      <style jsx>{`
-        .globe-shimmer::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(100deg, transparent 20%, rgba(77, 208, 225, 0.22) 50%, transparent 80%);
-          transform: translateX(-100%);
-          animation: globe-shimmer-sweep 2s ease-in-out infinite;
-        }
-        @keyframes globe-shimmer-sweep {
-          to { transform: translateX(100%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .globe-shimmer::after { animation: none; }
-        }
-      `}</style>
-    </div>
-  );
-}
 
 export default function TrustedBySection() {
-  const sectionRef = useRef(null);
-  const [status, setStatus] = useState("idle");
-
-  useEffect(() => {
-    if (!window.IntersectionObserver) {
-      const timeout = window.setTimeout(() => setStatus("loading"), 0);
-      return () => window.clearTimeout(timeout);
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect();
-        setStatus("loading");
-      }
-    }, { rootMargin: "200px" });
-    observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="pt-20 sm:pt-24 lg:pt-32 pb-12 sm:pb-14 lg:pb-16 bg-slate-950 relative">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="bg-slate-950 rounded-[3rem] text-white relative overflow-hidden text-center shadow-2xl shadow-cyan-900/10 h-[520px] sm:h-[620px] md:h-[720px] lg:h-[800px] border border-slate-900">
-          {status !== "ready" && (
-            <GlobeShimmer unavailable={status === "unavailable"} />
-          )}
-          {(status === "loading" || status === "ready") && (
-            <GlobeErrorBoundary onStatus={setStatus}>
-              <Globe3D onStatus={setStatus} />
-            </GlobeErrorBoundary>
-          )}
-
-          {/* Overlay Content */}
-          <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-between z-10 pt-2 md:pt-10 md:pb-32">
-            <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
-              <RevealOnScroll>
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900/80 rounded-full border border-cyan-600 text-cyan-400 font-bold uppercase text-xs tracking-wider mb-8 backdrop-blur-sm">
-                  <Globe size={14} />
-                  <span className="w-max">
-                    Reclaiming Digital Lives Globally
-                  </span>
-                </div>
-                <p className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight drop-shadow-xl text-white">
-                  Trusted by{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4]">
-                    5 Million+
-                  </span>{" "}
-                  Users
-                </p>
-                {status === "ready" && (
-                  <p className="text-slate-400 text-base sm:text-lg md:text-xl mb-4 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
-                    Spin the globe to explore our impact.
-                  </p>
-                )}
-              </RevealOnScroll>
+    <section aria-labelledby="trust-heading" className="bg-slate-950 px-4 pt-12 pb-4 sm:px-6 sm:pt-14">
+      <div className="mx-auto grid max-w-7xl gap-5 rounded-2xl border border-cyan-400/15 bg-slate-900/70 px-5 py-4 shadow-lg shadow-cyan-950/10 sm:px-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-8">
+        <div className="text-center lg:text-left">
+          <p className="inline-flex items-center gap-2 rounded-full border border-cyan-600/60 bg-slate-950/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+            <Globe size={13} aria-hidden="true" />
+            <span>Reclaiming Digital Lives Globally</span>
+          </p>
+          <h2 id="trust-heading" className="mt-2 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl">
+            Trusted by <span className="text-cyan-400">5 Million+</span> Users
+          </h2>
+        </div>
+        <div className="border-t border-slate-700/70 pt-5 text-center lg:border-l lg:border-t-0 lg:py-1 lg:pl-7">
+          <div className="grid grid-cols-2 gap-y-4 sm:grid-cols-5 sm:gap-y-0">
+            <div className="border-r border-slate-700/70 px-2">
+              <p className="text-2xl font-black text-white">5M+</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Downloads</p>
             </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pointer-events-auto max-w-2xl mx-auto px-6 w-full">
-              {[
-                { val: "5M+", label: "Downloads" },
-                { val: "4.3", label: "Rating" },
-                { val: "180+", label: "Countries" },
-                { val: "25+", label: "Languages" },
-              ].map((stat, i) => (
-                <RevealOnScroll key={i} delay={i * 100}>
-                  <div className="p-2 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/50 hover:bg-slate-800/80 transition-colors text-center">
-                    <div className="text-2xl md:text-3xl font-black text-white mb-1">
-                      {stat.val}
-                    </div>
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                      {stat.label}
-                    </div>
-                  </div>
-                </RevealOnScroll>
-              ))}
+            <div className="px-2 sm:border-r sm:border-slate-700/70">
+              <p className="text-2xl font-black text-white">4.4 <span className="text-amber-400" aria-hidden="true">&#9733;</span></p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Store Rating</p>
+            </div>
+            <div className="border-r border-slate-700/70 px-2">
+              <p className="text-2xl font-black text-white">180+</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Countries</p>
+            </div>
+            <div className="px-2 sm:border-r sm:border-slate-700/70">
+              <p className="text-2xl font-black text-white">25+</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Languages</p>
+            </div>
+            <div className="col-span-2 border-t border-slate-700/70 px-2 pt-4 sm:col-span-1 sm:border-t-0 sm:pt-0">
+              <p className="text-2xl font-black text-white">77.1K+</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">Reviews</p>
+              {/*<p className="mt-1 text-[10px] text-slate-500">As of Dec 2026</p>*/}
             </div>
           </div>
         </div>

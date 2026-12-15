@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 
@@ -8,6 +8,13 @@ export default function WebsiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
   const pagePath = usePathname();
+
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (pagePath === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const handleScrollToMindefy = () => {
     const target = document.getElementById("mindefy");
@@ -44,6 +51,7 @@ export default function WebsiteHeader() {
               <Link
                 href="/"
                 aria-label="YourHour home"
+                onClick={handleLogoClick}
                 rel="noopener noreferrer"
                 className="flex-shrink-0 hover:opacity-80 transition-opacity"
               >
@@ -141,6 +149,7 @@ export default function WebsiteHeader() {
             <Link
               href="/"
               aria-label="YourHour home"
+              onClick={handleLogoClick}
               rel="noopener noreferrer"
               className="flex-shrink-0 hover:opacity-80 transition-opacity"
             >
@@ -188,13 +197,6 @@ export default function WebsiteHeader() {
               <div className="flex flex-col gap-4">
                 {/* Navigation Links */}
                 <div className="flex flex-col gap-3 text-sm font-semibold text-slate-300">
-                  <button
-                    type="button"
-                    onClick={handleScrollToMindefy}
-                    className="hover:text-[#00BCD4] transition-colors py-2 text-left cursor-pointer"
-                  >
-                    About Us
-                  </button>
                   <Link
                     href="/yourhour-features"
                     className="hover:text-[#00BCD4] transition-colors py-2"
@@ -223,6 +225,13 @@ export default function WebsiteHeader() {
                   >
                     Reel Blocker
                   </Link>
+                  <button
+                    type="button"
+                    onClick={handleScrollToMindefy}
+                    className="hover:text-[#00BCD4] transition-colors py-2 text-left cursor-pointer"
+                  >
+                    About Us
+                  </button>
                   <Link
                     href="/blogs"
                     className="hover:text-[#00BCD4] transition-colors py-2"
