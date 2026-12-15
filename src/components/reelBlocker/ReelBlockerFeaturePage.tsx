@@ -205,7 +205,7 @@ export default function ReelBlockerFeaturePage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href={getStoreUrl("android", "/reel-blocker")}
+                href={getStoreUrl("android", "/reel-blocker", "reel_blocker_hero")}
                 onClick={() => trackStoreClick("android", "reel_blocker_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -305,7 +305,7 @@ export default function ReelBlockerFeaturePage() {
           </p>
           <div className="mt-8 text-center">
             <a
-              href={getStoreUrl("android", "/reel-blocker")}
+              href={getStoreUrl("android", "/reel-blocker", "reel_blocker_supported_apps")}
               onClick={() => trackStoreClick("android", "reel_blocker_supported_apps")}
               target="_blank"
               rel="noopener noreferrer"
@@ -1016,7 +1016,7 @@ export default function ReelBlockerFeaturePage() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
-            href={getStoreUrl("android", "/reel-blocker")}
+            href={getStoreUrl("android", "/reel-blocker", "reel_blocker_bottom")}
             onClick={() => trackStoreClick("android", "reel_blocker_bottom")}
             target="_blank"
             rel="noopener noreferrer"

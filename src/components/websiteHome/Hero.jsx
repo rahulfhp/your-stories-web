@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 
 const phrases = [
@@ -25,6 +26,7 @@ const phrases = [
 
 export default function Hero() {
   const [isBlocked, setIsBlocked] = useState(false);
+  const pagePath = usePathname();
 
   return (
     <section className="relative pt-24 pb-20 md:pt-32 md:pb-32 overflow-hidden text-white min-h-[90vh] flex items-center">
@@ -114,7 +116,7 @@ export default function Hero() {
 
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
                 <a
-                  href={getStoreUrl("android", "/")}
+                  href={getStoreUrl("android", pagePath, "home_hero")}
                   onClick={() => trackStoreClick("android", "home_hero")}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -236,7 +238,7 @@ export default function Hero() {
                       </div>
                     </div>
 
-                    <button className="w-full py-4 bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4] text-white rounded-xl font-bold hover:brightness-110 transition-all shadow-lg shadow-cyan-900/20">
+                    <button data-no-cta-tracking="true" className="w-full py-4 bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4] text-white rounded-xl font-bold hover:brightness-110 transition-all shadow-lg shadow-cyan-900/20">
                       Close App
                     </button>
 

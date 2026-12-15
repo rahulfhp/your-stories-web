@@ -101,7 +101,7 @@ export default function TVPlatformPage() {
             </p>
             <div className="mt-10 flex justify-center">
               <a
-                href={getStoreUrl("android", "/yourhour-tv")}
+                href={getStoreUrl("android", "/yourhour-tv", "tv_hero")}
                 onClick={() => trackStoreClick("android", "tv_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -298,7 +298,7 @@ export default function TVPlatformPage() {
                   <p className="mt-2 leading-7 text-slate-300">
                     On your Android TV, find YourHour in Google Play and install it. Open the app and use your remote to allow Usage Access, Overlay and Notifications when prompted.
                   </p>
-                  <a href={getStoreUrl("android", "/yourhour-tv")} onClick={() => trackStoreClick("android", "tv_setup")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#00F0FF] underline underline-offset-4 hover:text-white">
+                  <a href={getStoreUrl("android", "/yourhour-tv", "tv_setup")} onClick={() => trackStoreClick("android", "tv_setup")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#00F0FF] underline underline-offset-4 hover:text-white">
                     View YourHour on Google Play
                   </a>
                 </div>
