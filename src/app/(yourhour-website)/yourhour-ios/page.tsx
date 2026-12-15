@@ -14,8 +14,6 @@ import {
   Trophy,
 } from "lucide-react";
 
-const APP_STORE_URL = getStoreUrl("ios", "/yourhour-ios");
-
 const featureScreens = [
   {
     id: "dashboard",
@@ -131,7 +129,7 @@ export default function YourHourIOSFeaturesPage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href={APP_STORE_URL}
+                href={getStoreUrl("ios", "/yourhour-ios", "ios_hero")}
                 onClick={() => trackStoreClick("ios", "ios_hero")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -241,7 +239,7 @@ export default function YourHourIOSFeaturesPage() {
               <p className="mt-4 text-slate-300">{activeFeature.description}</p>
 
               <a
-                href={APP_STORE_URL}
+                href={getStoreUrl("ios", "/yourhour-ios", "ios_features")}
                 onClick={() => trackStoreClick("ios", "ios_features")}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -286,7 +284,7 @@ export default function YourHourIOSFeaturesPage() {
         </p>
 
         <a
-          href={APP_STORE_URL}
+          href={getStoreUrl("ios", "/yourhour-ios", "ios_bottom")}
           onClick={() => trackStoreClick("ios", "ios_bottom")}
           target="_blank"
           rel="noopener noreferrer"

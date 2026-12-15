@@ -1,13 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
+import { getStoreUrl, trackStoreClick, trackWebsiteCtaClick } from "@/lib/website-analytics";
 
 export default function WebsiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
   const pagePath = usePathname();
+
+  useEffect(() => {
+    const handleClick = (event: globalThis.MouseEvent) => trackWebsiteCtaClick(event.target);
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
+  }, []);
 
   const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (pagePath === "/") {
@@ -109,7 +115,7 @@ export default function WebsiteHeader() {
             {/* Right: YourStories Logo & Get App Button */}
             <div className="flex items-center justify-end gap-5">
               <a
-                href={getStoreUrl("android", pagePath)}
+                href={getStoreUrl("android", pagePath, "header_desktop")}
                 onClick={() => trackStoreClick("android", "header_desktop")}
                 aria-label="Get YourHour on Google Play"
                 target="_blank"
@@ -125,7 +131,7 @@ export default function WebsiteHeader() {
                 />
               </a>
               <a
-                href={getStoreUrl("ios", pagePath)}
+                href={getStoreUrl("ios", pagePath, "header_desktop")}
                 onClick={() => trackStoreClick("ios", "header_desktop")}
                 aria-label="Get YourHour on the App Store"
                 target="_blank"
@@ -244,7 +250,7 @@ export default function WebsiteHeader() {
                 {/* platforms Logo & Get App Button */}
                 <div className="flex flex-col gap-4 pt-3 border-t border-slate-700">
                   <a
-                    href={getStoreUrl("android", pagePath)}
+                    href={getStoreUrl("android", pagePath, "header_mobile")}
                     onClick={() => trackStoreClick("android", "header_mobile")}
                     aria-label="Get YourHour on Google Play"
                     target="_blank"
@@ -260,7 +266,7 @@ export default function WebsiteHeader() {
                     />
                   </a>
                   <a
-                    href={getStoreUrl("ios", pagePath)}
+                    href={getStoreUrl("ios", pagePath, "header_mobile")}
                     onClick={() => trackStoreClick("ios", "header_mobile")}
                     aria-label="Get YourHour on the App Store"
                     target="_blank"

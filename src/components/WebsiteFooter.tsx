@@ -133,7 +133,7 @@ export default function WebsiteFooter() {
             {/* platforms Logo & Get App Button */}
             <div className="flex flex-col md:flex-row gap-4 mt-6">
               <a
-                href={getStoreUrl("android", pagePath)}
+                href={getStoreUrl("android", pagePath, "footer")}
                 onClick={() => trackStoreClick("android", "footer")}
                 aria-label="Get YourHour on Google Play"
                 target="_blank"
@@ -149,7 +149,7 @@ export default function WebsiteFooter() {
                 />
               </a>
               <a
-                href={getStoreUrl("ios", pagePath)}
+                href={getStoreUrl("ios", pagePath, "footer")}
                 onClick={() => trackStoreClick("ios", "footer")}
                 aria-label="Get YourHour on the App Store"
                 target="_blank"

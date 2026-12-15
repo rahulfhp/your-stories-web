@@ -30,6 +30,8 @@ export const PopularPosts: React.FC = () => {
         {popularPosts.map((post) => (
           <div
             key={post.id}
+            data-cta-id={`popular_blog_${post.id}`}
+            data-cta-label={post.title}
             onClick={() => handlePostClick(post.id)}
             className="cursor-pointer group overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-slate-800 bg-slate-900 shadow-black/20"
           >

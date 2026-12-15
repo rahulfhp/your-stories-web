@@ -23,8 +23,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const PLAYSTORE_URL = getStoreUrl("android", "/yourhour-features");
-
 const featureScreens = [
   {
     id: "dashboard",
@@ -169,7 +167,7 @@ export default function YourHourFeaturesModernPage() {
 
             <div className="flex gap-4 mt-8 flex-wrap">
               <Link
-                href={PLAYSTORE_URL}
+                href={getStoreUrl("android", "/yourhour-features", "android_hero")}
                 onClick={() => trackStoreClick("android", "android_hero")}
                 target="_blank"
                 className="bg-[#00BCD4] px-4 py-2 rounded-full font-semibold flex items-center gap-2 hover:shadow-cyan-500/40 hover:scale-105 transition-all"
@@ -271,7 +269,7 @@ export default function YourHourFeaturesModernPage() {
               <p className="text-slate-300 mt-4">{activeFeature.description}</p>
 
               <a
-                href={PLAYSTORE_URL}
+                href={getStoreUrl("android", "/yourhour-features", "android_features")}
                 onClick={() => trackStoreClick("android", "android_features")}
                 target="_blank"
                 className="inline-flex mt-6 bg-[#00BCD4] font-semibold px-5 py-3 rounded-full hover:shadow-cyan-500/40 hover:scale-105 transition-all"
@@ -400,7 +398,7 @@ export default function YourHourFeaturesModernPage() {
         </p>
 
         <a
-          href={PLAYSTORE_URL}
+          href={getStoreUrl("android", "/yourhour-features", "android_bottom")}
           onClick={() => trackStoreClick("android", "android_bottom")}
           target="_blank"
           className="inline-flex mt-6 bg-[#00BCD4] px-5 py-3 font-semibold rounded-full hover:shadow-cyan-500/40 hover:scale-105 transition-all"
