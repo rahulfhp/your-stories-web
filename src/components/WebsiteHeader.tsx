@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getStoreUrl, trackStoreClick, trackWebsiteCtaClick } from "@/lib/website-analytics";
+import { trackWebsiteCtaClick } from "@/lib/website-analytics";
 
 export default function WebsiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -51,7 +51,7 @@ export default function WebsiteHeader() {
           <div className="absolute inset-0 bg-slate-500/50 backdrop-blur-xl border border-slate-800/50 rounded-2xl shadow-xl shadow-black/40"></div>
 
           {/* Desktop Layout */}
-          <div className="relative hidden lg:flex items-center justify-between gap-2">
+          <div className="relative hidden lg:flex items-center gap-2">
             {/* Left: YourHour Logo */}
             <div className="flex items-center justify-start">
               <Link
@@ -71,8 +71,7 @@ export default function WebsiteHeader() {
             </div>
 
             {/* Center: Navigation Links */}
-            <div className="flex items-center justify-center gap-6 text-base font-semibold text-slate-300">
-              
+            <div className="flex flex-1 items-center justify-center gap-4 whitespace-nowrap xl:absolute xl:top-1/2 xl:left-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:flex-none xl:gap-6 text-base font-semibold text-slate-300">
               <Link
                 href="/yourhour-features"
                 className="hover:text-[#00BCD4] transition-colors"
@@ -110,42 +109,12 @@ export default function WebsiteHeader() {
               >
                 Blogs
               </Link>
-            </div>
-
-            {/* Right: YourStories Logo & Get App Button */}
-            <div className="flex items-center justify-end gap-5">
-              <a
-                href={getStoreUrl("android", pagePath, "header_desktop")}
-                onClick={() => trackStoreClick("android", "header_desktop")}
-                aria-label="Get YourHour on Google Play"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/faqs"
+                className="hover:text-[#00BCD4] transition-colors"
               >
-                <img
-                  src="/yourhour-website-img/play-store.png"
-                  alt="Get YourHour on Google Play"
-                  loading="lazy"
-                  width={120}
-                  height={40}
-                  className="h-15 w-auto scale-110"
-                />
-              </a>
-              <a
-                href={getStoreUrl("ios", pagePath, "header_desktop")}
-                onClick={() => trackStoreClick("ios", "header_desktop")}
-                aria-label="Get YourHour on the App Store"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="/yourhour-website-img/app-store.png"
-                  alt="Get YourHour on the App Store"
-                  loading="lazy"
-                  width={120}
-                  height={40}
-                  className="h-10 w-auto scale-110"
-                />
-              </a>
+                FAQ
+              </Link>
             </div>
           </div>
 
@@ -245,42 +214,13 @@ export default function WebsiteHeader() {
                   >
                     Blogs
                   </Link>
-                </div>
-
-                {/* platforms Logo & Get App Button */}
-                <div className="flex flex-col gap-4 pt-3 border-t border-slate-700">
-                  <a
-                    href={getStoreUrl("android", pagePath, "header_mobile")}
-                    onClick={() => trackStoreClick("android", "header_mobile")}
-                    aria-label="Get YourHour on Google Play"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/faqs"
+                    className="hover:text-[#00BCD4] transition-colors py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <img
-                      src="/yourhour-website-img/play-store.png"
-                      alt="Get YourHour on Google Play"
-                      loading="lazy"
-                      width={120}
-                      height={40}
-                      className="h-14 w-auto scale-110"
-                    />
-                  </a>
-                  <a
-                    href={getStoreUrl("ios", pagePath, "header_mobile")}
-                    onClick={() => trackStoreClick("ios", "header_mobile")}
-                    aria-label="Get YourHour on the App Store"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src="/yourhour-website-img/app-store.png"
-                      alt="Get YourHour on the App Store"
-                      loading="lazy"
-                      width={120}
-                      height={40}
-                      className="ml-2.5 h-11 w-auto scale-110"
-                    />
-                  </a>
+                    FAQ
+                  </Link>
                 </div>
               </div>
             </div>

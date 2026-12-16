@@ -12,7 +12,6 @@ import Challenges from "./websiteHome/Challenges";
 import Stories from "./websiteHome/Stories";
 import MindefyPromo from "./websiteHome/MindefyPromo";
 import BlogSection from "./websiteHome/BlogSection";
-import FAQsSection from "./websiteHome/FAQsSection";
 
 const DashboardFeatures = dynamic(() => import("./websiteHome/DashboardFeatures"));
 const AIDetoxCoachSection = dynamic(() => import("./websiteHome/AIDetoxCoachSection"));
@@ -68,7 +67,6 @@ export default function WebsiteHomePage() {
       <Stories />
       <MindefyPromo />
       <BlogSection />
-      <FAQsSection />
       {/* <MindfulNestChatbot /> */}
       {/* Scroll to Top Button */}
       {isSticky && (

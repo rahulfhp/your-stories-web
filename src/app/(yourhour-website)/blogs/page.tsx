@@ -85,7 +85,7 @@ export default function BlogsPage() {
       {/* Filter Buttons */}
       <div className="container mx-auto px-4 py-4 bg-slate-950">
         <div className="flex justify-center gap-4 flex-wrap">
-          {["all", "2020", "2019", "2018"].map((filter) => (
+          {["all", "2026", "2020", "2019", "2018"].map((filter) => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}

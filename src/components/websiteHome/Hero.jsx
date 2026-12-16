@@ -115,15 +115,38 @@ export default function Hero() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                <a
-                  href={getStoreUrl("android", pagePath, "home_hero")}
-                  onClick={() => trackStoreClick("android", "home_hero")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-gradient-to-r from-[#4DD0E1] to-[#00BCD4] text-white font-bold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-105 transition-all"
-                >
-                  Reclaim My Focus
-                </a>
+                <div className="flex items-center gap-4">
+                  <a
+                    href={getStoreUrl("android", pagePath, "home_hero")}
+                    onClick={() => trackStoreClick("android", "home_hero")}
+                    aria-label="Get YourHour on Google Play"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src="/yourhour-website-img/play-store.png"
+                      alt="Get YourHour on Google Play"
+                      width={120}
+                      height={40}
+                      className="h-15 w-auto scale-110"
+                    />
+                  </a>
+                  <a
+                    href={getStoreUrl("ios", pagePath, "home_hero")}
+                    onClick={() => trackStoreClick("ios", "home_hero")}
+                    aria-label="Get YourHour on the App Store"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      src="/yourhour-website-img/app-store.png"
+                      alt="Get YourHour on the App Store"
+                      width={120}
+                      height={40}
+                      className="h-10 w-auto scale-110"
+                    />
+                  </a>
+                </div>
                 <div className="flex flex-col text-xs text-left px-6 py-3 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-sm">
                   <span className="font-bold text-white">4.4  <span className="text-amber-400" aria-hidden="true">&#9733;</span> Rating</span>
                   <span className="text-slate-400">77.1k+ Reviews</span>

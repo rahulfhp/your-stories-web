@@ -338,6 +338,14 @@ export default function WebsiteFooter() {
                 Staff Augmentation Services
               </a>
             </div>
+
+            {/* Contact
+            <div>
+              <p className="font-semibold text-base text-white mb-4 font-montserrat">
+                CONTACT
+              </p>
+              <a href="/contact" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">Contact Us</a>
+            </div>*/}
           </div>
         </div>
 
