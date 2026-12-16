@@ -32,7 +32,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
   switch (section.type) {
     case "text":
       return (
-        <p className="text-slate-400 text-base leading-relaxed mb-6 whitespace-pre-line font-montserrat">
+        <p className="text-slate-200 text-base leading-relaxed mb-6 whitespace-pre-line font-montserrat">
           {renderLinkedContent(section.content || "", section.links)}
         </p>
       );
@@ -84,7 +84,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
             loading="lazy"
           />
           {section.caption && (
-            <p className="text-sm text-slate-500 text-center mt-2 font-montserrat">
+            <p className="text-sm text-slate-300 text-center mt-2 font-montserrat">
               {section.caption}
             </p>
           )}
@@ -93,7 +93,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
 
     case "list":
       return (
-        <ul className="list-disc list-inside mb-6 space-y-2 text-slate-400">
+        <ul className="list-disc list-inside mb-6 space-y-2 text-slate-200">
           {section.items?.map((item, idx) => (
             <li key={idx} className="text-base font-semibold font-montserrat">
               {renderLinkedContent(item, section.links)}
@@ -187,11 +187,11 @@ export default function BlogDetailPage() {
           <h2 className="text-2xl text-white font-semibold mb-2">
             Blog not found
           </h2>
-          <p className="text-slate-400">We couldn't find a blog page.</p>
+          <p className="text-slate-200">We couldn't find a blog page.</p>
           <div className="mt-6">
             <button
               onClick={() => router.back()}
-              className="px-5 py-2 bg-[#00BCD4] text-white cursor-pointer rounded hover:bg-[#00BCD4]/80 font-montserrat transition-colors"
+              className="px-5 py-2 bg-[#00BCD4] text-slate-950 cursor-pointer rounded hover:bg-[#00BCD4]/80 font-montserrat transition-colors"
             >
               ← Back
             </button>
@@ -223,7 +223,7 @@ export default function BlogDetailPage() {
         {/* Author Info */}
         <div className="flex items-center mb-8">
           <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] flex items-center justify-center mr-4 shadow-lg shadow-cyan-900/20">
-            <span className="text-white font-semibold text-lg font-montserrat">
+            <span className="text-slate-950 font-semibold text-lg font-montserrat">
               {getInitials(blog.author)}
             </span>
           </div>
@@ -231,7 +231,7 @@ export default function BlogDetailPage() {
             <p className="text-base text-slate-200 font-medium font-montserrat">
               {blog.author}
             </p>
-            <p className="text-sm text-slate-500 font-montserrat">
+            <p className="text-sm text-slate-300 font-montserrat">
               {blog.date}
             </p>
           </div>
@@ -282,7 +282,7 @@ export default function BlogDetailPage() {
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
-          className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] transition-all z-[4] text-4xl border border-slate-700"
+          className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] hover:text-slate-950 transition-all z-[4] text-4xl border border-slate-700"
         >
           <span className="text-2xl">↑</span>
         </button>
