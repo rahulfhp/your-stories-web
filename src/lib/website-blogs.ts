@@ -10,6 +10,14 @@ export interface Blogs {
 
 export const blogs: Blogs[] = [
     {
+        id: 13,
+        category: "2026",
+        image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
+        author: "Yora",
+        title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
+        date: "December 16, 2026",
+    },
+    {
         id: 1,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Letter-To-Device_gap.webp",
@@ -133,12 +141,13 @@ export const popularPosts = [
 
 // Blogs detailed data
 export interface BlogSection {
-    type: 'text' | 'heading' | 'subheading' | 'quote' | 'image' | 'list';
+    type: 'text' | 'heading' | 'sectionHeading' | 'subheading' | 'minorHeading' | 'quote' | 'image' | 'list';
     content?: string;
     src?: string;
     alt?: string;
     caption?: string;
     items?: string[];
+    links?: { text: string; href: string }[];
 }
 
 export interface Blog {
@@ -148,6 +157,8 @@ export interface Blog {
     date: string;
     category: string;
     image: string;
+    description?: string;
+    keywords?: string[];
     sections: BlogSection[];
 }
 
@@ -1393,4 +1404,108 @@ export const blogData: BlogData = {
             },
         ],
     },
-}; 
+    13: {
+        id: 13,
+        title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
+        author: "Yora",
+        date: "December 16, 2026",
+        category: "2026",
+        image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
+        description: "What is digital wellbeing? Learn 5 powerful habits to stop doomscrolling, cut screen time and break free from phone addiction, one scroll at a time.",
+        keywords: ["Digital Wellbeing", "Doomscrolling", "Digital Detox", "Screen Time Tracker", "Social Media Detox", "Limit Screen Time", "Block Distracting Apps", "How to Reduce Screen Time", "How to Reduce Phone Addiction"],
+        sections: [
+            {"type":"text","content":"It’s 11:30 PM. You promised yourself one quick look at your notifications. Now it’s 1:00 AM and you are deep into a stranger’s kitchen renovation, learning what a celebrity ate for breakfast, you’ve learned three ways to fold a fitted sheet, and you’re somehow in a comment war over whether cereal counts as soup. And the worst part? You don\u0027t even remember why you unlocked your phone in the first place."},
+            {"type":"text","content":"Sound familiar? That’s exactly what digital wellbeing is about fixing."},
+            {"type":"text","content":"We\u0027ve all been there. One minute you\u0027re checking Instagram, the next you\u0027re deep into an endless stream of Reels, YouTube Shorts, memes, breaking news and random videos you never planned to watch."},
+            {"type":"text","content":"Welcome to the world of doomscrolling!"},
+            {"type":"text","content":"You don’t need to quit your phone, delete every social media app, become someone who replies to messages three business days later, move to a mountain, or hide your charger in the freezer (yes, people try). You need digital wellbeing. It’s about building a healthier relationship with technology—one where you control your digital habits instead of letting them control your day."},
+            {"type":"text","content":"So, what does digital wellbeing really mean, why is doomscrolling so difficult to stop, and what can you do about it? Let\u0027s get into it."},
+            {"type":"heading","content":"What Is Digital Wellbeing?"},
+            {"type":"text","content":"Digital wellbeing means using technology on your terms, so your phone supports your mental, physical and emotional wellbeing. It isn’t anti-technology. It’s pro-you."},
+            {"type":"text","content":"Think about it: your phone helps you study, work, stay connected, learn new things and relax. It can make life easier in countless ways. But when checking notifications becomes automatic, scrolling eats into your sleep, or you struggle to focus without reaching for your phone, your digital habits may need a little attention."},
+            {"type":"text","content":"Picture your phone as a brilliant employee who slowly started running the company. Digital wellbeing is you taking your desk back. It rests on four simple things:"},
+            {"type":"list","items":["Awareness: knowing where your hours really go.","Intention: opening an app because you chose to, not because your thumb got bored.","Boundaries: limits on the apps and moments that take more than they give.","Balance: enough offline life that your phone stays a tool, not the whole show."]},
+            {"type":"text","content":"The goal isn\u0027t to use your phone as little as possible. It\u0027s to use it more intentionally."},
+            {"type":"text","content":"For example:"},
+            {"type":"list","items":["Watching a tutorial to learn something new? That\u0027s purposeful use.","Calling a friend you haven\u0027t spoken to in months? That\u0027s a meaningful connection.","Opening Instagram for a quick break and emerging 45 minutes later without remembering what you watched? That\u0027s a habit worth examining."]},
+            {"type":"text","content":"Digital wellbeing is about finding the balance."},
+            {"type":"image","src":"/yourhour-website-img/blog/digital-wellbeing-pillars.webp","alt":"Four pillars of digital wellbeing"},
+            {"type":"heading","content":"Why You Can’t Just “Stop Scrolling” (It’s Not a Willpower Problem)"},
+            {"type":"text","content":"If you’ve ever said “okay, last video” only for another video to appear, you know exactly what I mean. There\u0027s always something new to watch, read, or react to. Before you know it, your planned five-minute break has become a full-blown scrolling session."},
+            {"type":"text","content":"This behaviour is often called doomscrolling—the habit of continuously consuming negative, distressing or overwhelming online content, even when it leaves you feeling worse."},
+            {"type":"text","content":"But why do we keep doing it?"},
+            {"type":"text","content":"Here\u0027s the plot twist: you were up against a team of very smart people whose job is to make stopping hard. Many digital platforms use personalised feeds, autoplay, and continuous scrolling. These features make it easy to move from one piece of content to the next without making a conscious decision to continue."},
+            {"type":"image","src":"/yourhour-website-img/blog/doomscrolling-loop.webp","alt":"Doomscrolling loop"},
+            {"type":"text","content":"The numbers show how big this is:"},
+            {"type":"list","items":["Indians spent about 1.23 trillion hours on their phones in 2025, up 9% on the year before, according to EY’s 2026 media and entertainment report. EY puts that at roughly 5.8 hours a day per active smartphone user, with 59% of phone time going to media and entertainment, including social media.","At that pace you’d clock more than 2,000 hours a year, which is over 83 full 24-hour days. Every year.","Checking is rarely a decision. Deloitte’s latest consumer trends study found that 82% of people check their smartphone at least 10 times a day, and more than a third check it 50 times or more, as The Irish Times reported in November 2026.","Doomscrolling is already common among students. A 2026 study of 390 Indian university students found that 87.8% showed mild doomscrolling tendencies, as reported by SA News."],"links":[{"text":"EY’s 2026 media and entertainment report","href":"https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/2026/03/ey-stories-scale-and-impact-un-locking-indias-media-and-entertainment-economy.pdf"},{"text":"The Irish Times reported in November 2026","href":"https://www.irishtimes.com/technology/consumer-tech/2026/11/19/spending-too-much-time-on-your-phone-heres-how-to-break-free-and-why-you-should/"},{"text":"as reported by SA News","href":"https://sanews.in/psychology-of-scrolling/"}]},
+            {"type":"text","content":"Then add the design. Infinite scroll has no bottom of the page. Auto-play serves the next clip before you decide to leave. And our brains tend to notice bad news first, so a feed full of alarming headlines keeps us scanning for what’s next. A 2026 review also flagged low tolerance for uncertainty as a risk factor for doomscrolling, that nagging “what if something important just happened?” feeling that makes you refresh one more time. That’s doomscrolling.","links":[{"text":"2026 review","href":"https://sanews.in/psychology-of-scrolling/"}]},
+            {"type":"text","content":"So no, it isn’t a character flaw. It’s a design problem, and the fix is also design: set things up so the healthy choice becomes the easy one. Here’s how."},
+            {"type":"sectionHeading","content":"5 Powerful Habits to Improve Your Digital Wellbeing"},
+            {"type":"text","content":"You don\u0027t need a complicated routine or a dramatic digital detox. Start by making your everyday phone habits a little more intentional."},
+            {"type":"minorHeading","content":"1. Track Your Screen Time Before Trying to Reduce It"},
+            {"type":"text","content":"Before you change anything, play a quick game. Guess your daily screen time, most-used apps and how often you pick up your device, write it down, then check it on a screen time tracker. Fair warning: the gap can be humbling. Most of us read the number and mutter something unprintable. Good screen time management starts with understanding your usage patterns. Once you know which apps consume most of your time, you can make more informed decisions about where to set limits."},
+            {"type":"text","content":"You might discover that:"},
+            {"type":"list","items":["Instagram takes up more time than you expected.","YouTube is your go-to whenever you\u0027re bored.","You check WhatsApp even when there are no new messages.","Your phone is the first thing you reach for in the morning."]},
+            {"type":"text","content":"Don\u0027t judge yourself based on the numbers. Use them as a starting point."},
+            {"type":"text","content":"Track three things for a week: your total daily time, your top three time-drainers and the hours when you scroll the most (hello, 11:30 PM). That’s the data you need for how to reduce screen time without guessing."},
+            {"type":"text","content":"Try this: screenshot your number today and again in a week. Watching it move is more motivating than any pep talk."},
+            {"type":"text","content":"Remember, time spent working, studying or creating isn\u0027t the same as mindless scrolling. Look at the purpose behind your usage, not just the total number."},
+            {"type":"minorHeading","content":"2. Make Your Phone Less Tempting"},
+            {"type":"text","content":"Here\u0027s a simple question: how many times do you unlock your phone because you genuinely need something, and how many times do you unlock it simply because it\u0027s there?"},
+            {"type":"text","content":"Small changes to your phone\u0027s appearance and settings can make a surprising difference."},
+            {"type":"text","content":"Try these:"},
+            {"type":"list","items":["Turn on grayscale: Switching your screen from bright colours to black and white takes away some of the visual reward and makes your screen less visually stimulating.","Switch off unnecessary notifications: Keep alerts for people and apps that genuinely need your attention.","Remove notification badges: Those little red circles can make you feel like something needs checking immediately.","Move distracting apps: Put social media apps away from your home screen.","Use Focus Mode: Silence distracting apps when you\u0027re studying, working or spending time with people."]},
+            {"type":"text","content":"You don\u0027t need to make your phone boring. Just make it a little less demanding."},
+            {"type":"minorHeading","content":"3. Stop Scrolling Automatically. Start Scrolling Intentionally."},
+            {"type":"text","content":"Before opening an app, pause for a moment and ask yourself:"},
+            {"type":"text","content":"\"Why am I opening this app right now?\""},
+            {"type":"text","content":"Are you checking an important message? Looking for something specific? Taking a planned break? Or are you simply bored?"},
+            {"type":"text","content":"That small pause can help you recognise automatic behaviour. Think of it as a mini social media detox. You don\u0027t have to disappear from Instagram or YouTube; just give yourself a little more control over when and why you use them."},
+            {"type":"text","content":"You can also try:"},
+            {"type":"list","items":["Setting a specific purpose before opening an app.","Using a timer for recreational scrolling.","Avoiding social media during work or study sessions.","Taking a short break before opening another video.","Leaving an app once you\u0027ve done what you originally intended."]},
+            {"type":"text","content":"And here\u0027s a useful trick: don\u0027t rely on willpower alone. If you know you tend to open Instagram whenever you get stuck on a task, keep your phone out of reach while you work."},
+            {"type":"text","content":"Make the habit harder to repeat, rather than expecting yourself to resist it every single time."},
+            {"type":"minorHeading","content":"4. Create Phone-Free Moments (How to Reduce Phone Addiction)"},
+            {"type":"text","content":"You don\u0027t need to be available to your phone every minute. Start by creating a few spaces in your day where your phone doesn\u0027t get to be the centre of attention."},
+            {"type":"text","content":"Here’s how to reduce phone addiction:"},
+            {"type":"list","items":["During meals: Enjoy your food without checking notifications between bites.","Before bedtime: Avoid scrolling just before you sleep.","After waking up: Give yourself a few minutes before reaching for your phone.","During conversations: Keep your phone aside when spending time with someone.","While studying or working: Keep your device away unless you need it for the task."]},
+            {"type":"text","content":"One particularly useful habit is charging your phone away from your bed. It makes late-night scrolling less convenient and helps you avoid starting the day with a notification marathon."},
+            {"type":"text","content":"And don\u0027t just remove the habit—replace it."},
+            {"type":"text","content":"Read a few pages, go for a walk, listen to music, stretch, or simply sit without needing to consume something. Your brain deserves a break from constant input."},
+            {"type":"minorHeading","content":"5. Limit Screen Time Without Giving Up Your Favourite Apps"},
+            {"type":"text","content":"Let\u0027s be realistic. You probably aren\u0027t going to delete Instagram, YouTube, WhatsApp, and every other app you use."},
+            {"type":"text","content":"And you don\u0027t have to. You don’t need a full social media detox to see a difference."},
+            {"type":"text","content":"The aim is to make your phone work better for you. Start by setting realistic limits on the apps that distract you most. It’s one of the simplest ways to limit screen time."},
+            {"type":"text","content":"For example:"},
+            {"type":"list","items":["Reduce recreational Instagram use gradually.","Set a daily limit for short-form video apps.","Schedule specific times to check social media.","Use app-blocking features to block distracting apps during study or work sessions.","Review your usage every week and adjust your limits."]},
+            {"type":"text","content":"If you spend three hours scrolling every evening, don\u0027t expect yourself to suddenly stop after 15 minutes. Start with a manageable reduction and build from there."},
+            {"type":"text","content":"Consistency matters more than perfection."},
+            {"type":"sectionHeading","content":"Can A Digital Wellbeing App Help With Your Digital Detox?"},
+            {"type":"text","content":"A good digital detox app can help you track usage, manage distracting apps and build healthier smartphone habits without asking you to give up technology altogether."},
+            {"type":"text","content":"Sometimes, knowing you should spend less time on your phone isn\u0027t enough. You need a little help putting that intention into practice."},
+            {"type":"text","content":"That\u0027s where screen time tracking and app How to Reduce Screen Time App Blocking screen time tracker management tools can help."},
+            {"type":"text","content":"Here are a few options worth exploring:"},
+            {"type":"minorHeading","content":"1. Digital Wellbeing (Android)"},
+            {"type":"text","content":"Android\u0027s built-in Digital Wellbeing tools help you understand how you use your phone. You can check screen time, set app timers, and use features such as Focus Mode to reduce distractions."},
+            {"type":"minorHeading","content":"2. Screen Time (Apple)"},
+            {"type":"text","content":"Apple\u0027s Screen Time gives iPhone users insights into app and website usage. You can set limits, schedule downtime and manage notifications and restrictions."},
+            {"type":"minorHeading","content":"3. StayFree"},
+            {"type":"text","content":"StayFree is a screen-time tracking app that helps you understand your phone usage, monitor app activity and set limits for distracting apps."},
+            {"type":"minorHeading","content":"4. AppBlock"},
+            {"type":"text","content":"AppBlock helps you block distracting apps and websites during particular periods. It\u0027s useful when you want fewer distractions while studying, working or following a routine."},
+            {"type":"minorHeading","content":"5. YourHour"},
+            {"type":"text","content":"If you want a more detailed understanding of your phone habits, YourHour is another option to explore. It helps you track screen time, understand app usage patterns and set limits to manage distractions. Features such as app blocking and usage insights can help you become more aware of where your time goes and take practical steps towards healthier digital habits."},
+            {"type":"text","content":"Whether you choose a screen time tracker, a focus app or a built-in feature, the best tool is the one that fits your routine."},
+            {"type":"sectionHeading","content":"Quick Digital Detox Tips: A 10-Minute Challenge"},
+            {"type":"text","content":"Want to start today? Here\u0027s a small challenge. It takes just 10 minutes to set up."},
+            {"type":"list","items":["Check your screen-time report.","Identify your three most distracting apps.","Turn off unnecessary notifications.","Move distracting apps away from your home screen.","Set a realistic limit for one app.","Decide on one phone-free moment in your day.","Keep your phone away during your next focused work or study session."]},
+            {"type":"text","content":"That\u0027s it. No complicated rules. No need to delete your favourite apps."},
+            {"type":"text","content":"Try following these habits for seven days and notice what changes. You may find that you\u0027re checking your phone less often, getting more focused time or simply feeling more in control of your day."},
+            {"type":"sectionHeading","content":"Your Phone Should Be a Tool, Not Your Routine"},
+            {"type":"text","content":"Technology isn\u0027t the enemy. Your phone can help you learn, connect, work, create and enjoy your favourite content. The problem begins when using it becomes automatic and starts taking time away from the things that matter to you."},
+            {"type":"text","content":"You don\u0027t need to disappear from the digital world to find balance. Start by noticing your habits, making a few small changes and choosing when to be online."},
+            {"type":"text","content":"Because digital wellbeing isn\u0027t about spending your life away from your screen."},
+            {"type":"text","content":"It\u0027s about making sure you don\u0027t spend your life staring at one."},
+        ],
+    },
+};

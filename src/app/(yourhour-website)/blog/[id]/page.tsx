@@ -12,12 +12,28 @@ interface SectionRendererProps {
   section: BlogSection;
 }
 
+function renderLinkedContent(content: string, links?: BlogSection["links"]) {
+  const link = links?.find(({ text }) => content.includes(text));
+  if (!link) return content;
+
+  const start = content.indexOf(link.text);
+  return (
+    <>
+      {content.slice(0, start)}
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-[#4DD0E1] underline hover:text-white">
+        {link.text}
+      </a>
+      {content.slice(start + link.text.length)}
+    </>
+  );
+}
+
 const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
   switch (section.type) {
     case "text":
       return (
         <p className="text-slate-400 text-base leading-relaxed mb-6 whitespace-pre-line font-montserrat">
-          {section.content}
+          {renderLinkedContent(section.content || "", section.links)}
         </p>
       );
 
@@ -35,6 +51,20 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
         </h3>
       );
 
+    case "sectionHeading":
+      return (
+        <h3 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4 font-montserrat">
+          {section.content}
+        </h3>
+      );
+
+    case "minorHeading":
+      return (
+        <h4 className="text-xl md:text-2xl font-semibold text-slate-200 mt-6 mb-3 font-montserrat">
+          {section.content}
+        </h4>
+      );
+
     case "quote":
       return (
         <div className="border-l-4 border-[#4DD0E1] bg-slate-900 p-6 my-8 italic rounded-r-lg">
@@ -49,7 +79,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
         <div className="my-8">
           <img
             src={section.src}
-            alt="images"
+            alt={section.alt || "images"}
             className="w-full h-auto rounded-lg shadow-md shadow-black/20"
             loading="lazy"
           />
@@ -66,7 +96,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
         <ul className="list-disc list-inside mb-6 space-y-2 text-slate-400">
           {section.items?.map((item, idx) => (
             <li key={idx} className="text-base font-semibold font-montserrat">
-              {item}
+              {renderLinkedContent(item, section.links)}
             </li>
           ))}
         </ul>
@@ -177,6 +207,7 @@ export default function BlogDetailPage() {
         "@context": "https://schema.org",
         "@type": "Article",
         headline: blog.title,
+        description: blog.description,
         author: { "@type": "Person", name: blog.author },
         datePublished: validPublishedDate(blog.date),
         image: blog.image ? new URL(blog.image, "https://www.yourhourapp.com").toString() : undefined,
@@ -211,7 +242,7 @@ export default function BlogDetailPage() {
           <div className="mb-8">
             <img
               src={blog.image}
-              alt="image"
+              alt={blog.title}
               className="w-full h-auto rounded-lg shadow-xl shadow-black/30"
               loading="lazy"
             />
