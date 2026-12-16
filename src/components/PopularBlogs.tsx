@@ -44,7 +44,7 @@ export const PopularPosts: React.FC = () => {
               />
             </div>
             <div className="p-4 bg-slate-900">
-              <p className="text-sm text-slate-400 mb-2 font-montserrat">
+              <p className="text-sm text-slate-300 mb-2 font-montserrat">
                 {post.date}
               </p>
               <h3 className="text-lg font-semibold text-slate-200 line-clamp-2 group-hover:text-[#4DD0E1] transition-colors font-montserrat">

@@ -131,7 +131,7 @@ export default function BlogsPage() {
                     </div>
                     <div className="p-6">
                       <div className="flex items-center mb-4">
-                        <div className="w-10 h-10 rounded-full bg-[#00BCD4] flex items-center justify-center mr-3 text-white">
+                        <div className="w-10 h-10 rounded-full bg-[#00BCD4] flex items-center justify-center mr-3 text-slate-950">
                           <span className="font-semibold text-base">
                             {getInitials(blog.author)}
                           </span>
@@ -144,7 +144,7 @@ export default function BlogsPage() {
                       <p className="text-lg font-semibold text-[#4DD0E1] mb-2 line-clamp-2 font-montserrat group-hover:text-white">
                         {blog.title}
                       </p>
-                      <p className="text-sm text-slate-500 font-montserrat">
+                      <p className="text-sm text-slate-300 font-montserrat">
                         {blog.date}
                       </p>
                     </div>
@@ -177,7 +177,7 @@ export default function BlogsPage() {
       {isSticky && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] transition-all z-[4] text-4xl border border-slate-700"
+          className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] hover:text-slate-950 transition-all z-[4] text-4xl border border-slate-700"
         >
           <span className="text-2xl">↑</span>
         </button>
