@@ -8,7 +8,21 @@ export interface Blogs {
     date: string;
 }
 
+export function getBlogAuthorAvatar(author: string): string | null {
+    return author.trim().toLowerCase() === "yora"
+        ? "/yourhour-website-img/blog/yora.png"
+        : null;
+}
+
 export const blogs: Blogs[] = [
+    {
+        id: 14,
+        category: "2026",
+        image: "/yourhour-website-img/blog/dopamine_detox_a_7_day_reset_plan.webp",
+        author: "Yora",
+        title: "Dopamine Detox Beginner’s Guide: A Practical 7-Day Plan",
+        date: "December 17, 2026",
+    },
     {
         id: 13,
         category: "2026",
@@ -141,12 +155,14 @@ export const popularPosts = [
 
 // Blogs detailed data
 export interface BlogSection {
-    type: 'text' | 'heading' | 'sectionHeading' | 'subheading' | 'minorHeading' | 'quote' | 'image' | 'list';
+    type: 'text' | 'heading' | 'sectionHeading' | 'subheading' | 'minorHeading' | 'quote' | 'image' | 'list' | 'orderedList' | 'table';
     content?: string;
     src?: string;
     alt?: string;
     caption?: string;
     items?: string[];
+    headers?: string[];
+    rows?: string[][];
     links?: { text: string; href: string }[];
 }
 
@@ -1506,6 +1522,113 @@ export const blogData: BlogData = {
             {"type":"text","content":"You don\u0027t need to disappear from the digital world to find balance. Start by noticing your habits, making a few small changes and choosing when to be online."},
             {"type":"text","content":"Because digital wellbeing isn\u0027t about spending your life away from your screen."},
             {"type":"text","content":"It\u0027s about making sure you don\u0027t spend your life staring at one."},
+        ],
+    },
+    14: {
+        id: 14,
+        title: "Dopamine Detox Beginner’s Guide: A Practical 7-Day Plan",
+        author: "Yora",
+        date: "December 17, 2026",
+        category: "2026",
+        image: "/yourhour-website-img/blog/dopamine_detox_a_7_day_reset_plan.webp",
+        description: "Discover what a dopamine detox really means and follow a practical 7-day plan to break unhealthy habits, reduce screen time and regain focus.",
+        keywords: ["Dopamine Detox","Digital Detox","Digital Detox Tips","Digital Wellbeing App","Focus App","Social Media Detox","How to reduce phone addiction","How to reduce screen time"],
+        sections: [
+            {"type":"text","content":"Be honest. The last time you stood in a lift, did you watch the numbers climb like a normal human, or did your phone leap into your hand for those eleven seconds?"},
+            {"type":"text","content":"If it’s the second one, welcome. You’re in a very large company. And you’ve probably already heard that the cure is a “dopamine detox,” usually demonstrated by someone who stares at a wall for three hours and calls it growth."},
+            {"type":"text","content":"You\u0027ve probably heard people talk about taking a break from instant gratification, avoiding social media or giving up their favourite activities for a few days. But is a dopamine detox really about avoiding pleasure?"},
+            {"type":"text","content":"Let\u0027s look at the science, separate the popular claims from reality, and try a practical seven-day experiment that doesn\u0027t require you to disappear from the internet or give up everything you enjoy."},
+            {"type":"heading","content":"What Is a Dopamine Detox? (And What It Isn’t)"},
+            {"type":"text","content":"A dopamine detox is a short, planned break from habits that give you instant, effortless rewards, such as scrolling, binge-watching or constant snacking, so you can get back in control of them."},
+            {"type":"text","content":"Here’s the plot twist: it doesn’t lower your dopamine. You can’t flush dopamine out of your brain like a bad smoothie."},
+            {"type":"text","content":"Dopamine is a naturally produced chemical messenger that plays an important role in motivation, learning, movement and reward processing. It isn\u0027t a toxin that accumulates in your brain because you\u0027ve watched too many reels."},
+            {"type":"text","content":"Dr. Cameron Sepah, the psychiatrist who popularised the idea and a clinical professor at UCSF, told Live Science that the goal is not to reduce dopamine or change the brain. A Harvard Health article goes further and says the original idea has very little to do with either fasting or dopamine. It was built on cognitive behavioural therapy (CBT), a method for changing habits. GoodRx’s 2025 medical review also notes there is no evidence that a dopamine detox resets your brain’s dopamine response.","links":[{"text":"Live Science","href":"https://livescience.com/is-there-science-behind-dopamine-fasting-trend.html"},{"text":"Harvard Health article","href":"https://www.health.harvard.edu/blog/dopamine-fasting-misunderstanding-science-spawns-a-maladaptive-fad-2020022618917"},{"text":"GoodRx’s 2025 medical review","href":"https://www.goodrx.com/health-topic/mental-health/dopamine-detox"}]},
+            {"type":"text","content":"A more accurate way to think about a dopamine detox is as a behavioural reset: stepping back from habits that constantly demand your attention and practising different ways of responding to rewards. Think of it as a digital detox with better branding. It’s also a practical first step in how to reduce phone addiction."},
+            {"type":"heading","content":"The Science Behind Dopamine: Why Do We Keep Wanting More?"},
+            {"type":"text","content":"Imagine opening Instagram. You don’t know exactly what you’ll see next. It could be a funny video, an interesting post, a message or absolutely nothing useful. Yet you keep scrolling. Why?"},
+            {"type":"subheading","content":"1. Dopamine is more about wanting than simply feeling pleasure"},
+            {"type":"text","content":"Research suggests that dopamine has an important role in motivation and the process of wanting something. It helps influence how strongly we are driven to pursue a reward."},
+            {"type":"text","content":"In simple terms, there\u0027s a difference between:"},
+            {"type":"list","items":["Wanting: Feeling motivated to get something.","Liking: Actually enjoying the experience when you get it."]},
+            {"type":"text","content":"Think about the last time you kept scrolling without really enjoying what you saw. That’s wanting without liking."},
+            {"type":"subheading","content":"2. Your brain learns from rewards"},
+            {"type":"text","content":"Your brain constantly learns from experiences. When an action leads to something rewarding, you may become more likely to repeat that action in similar situations."},
+            {"type":"text","content":"For example: You feel bored, open Instagram and find something entertaining, so your brain links the two. Next time you’re bored, your thumb may get there before you’ve decided anything."},
+            {"type":"text","content":"This is a simplified example of a reward-learning process."},
+            {"type":"subheading","content":"3. Unpredictable rewards can keep you engaged"},
+            {"type":"text","content":"Imagine playing a game where you know exactly what reward you\u0027ll receive every time. Now imagine another game where the next reward is unpredictable."},
+            {"type":"text","content":"The second one can create a stronger sense of anticipation."},
+            {"type":"text","content":"Digital platforms often offer unpredictable content. You don\u0027t know whether the next post will be hilarious, surprising, informative or completely irrelevant. That uncertainty can encourage you to keep checking for something interesting."},
+            {"type":"text","content":"Of course, dopamine isn’t the whole story. Design choices, emotions and routines all play a part. But understanding this cycle gives you a useful starting point for changing your behaviour."},
+            {"type":"heading","content":"5 Signs You Might Benefit from a Dopamine Detox"},
+            {"type":"text","content":"A dopamine detox isn’t something everyone needs to do. But if you recognise several of these patterns, it may be worth experimenting with a few changes."},
+            {"type":"orderedList","items":["You struggle to enjoy activities without checking your phone.","You keep chasing the next interesting thing. One video is never enough.","You procrastinate even when you know what needs to be done.","You feel restless when nothing is happening.","You open apps automatically, without remembering why."]},
+            {"type":"text","content":"Recognising these patterns doesn’t mean something is wrong with you. It simply gives you a chance to understand which habits you’d like to change."},
+            {"type":"heading","content":"3 Ground Rules Before You Start"},
+            {"type":"text","content":"A good dopamine detox is not a punishment. Before Day 1, keep these in mind:"},
+            {"type":"list","items":["Pick targets, not everything. Choose the two or three habits that eat your time, such as Reels, YouTube Shorts or late-night shopping apps. You are not quitting food, friends or music.","Keep the good stuff. Sleep, exercise, meals and real conversations stay. Anyone who tells you to avoid talking to people for a “reset” has misread the whole idea.","Go gently. Small, repeatable changes beat a dramatic weekend that ends with you crying into a 3 AM video about miniature kitchens."]},
+            {"type":"text","content":"One more thing: if your phone use feels out of control or is affecting your mood, sleep or daily life, speaking to a doctor or counsellor is a smart move, not a failure."},
+            {"type":"heading","content":"Your Practical 7-Day Dopamine Detox Plan"},
+            {"type":"text","content":"Each day introduces one manageable experiment. Some activities take just a few minutes, while others involve setting aside dedicated time. Adjust them to fit your routine."},
+            {"type":"image","src":"/yourhour-website-img/blog/seven-days-plan.webp","alt":"Seven-day dopamine detox plan"},
+            {"type":"subheading","content":"Day 1: Identify Your Reward Triggers"},
+            {"type":"text","content":"Before changing your behaviour, become a little curious about it. You might think you use your phone because you\u0027re bored. But is boredom really the reason?"},
+            {"type":"text","content":"Today, observe the moments when you automatically seek entertainment."},
+            {"type":"text","content":"Try this:"},
+            {"type":"list","items":["Notice every time you reach for an unnecessary distraction.","Write down what you were doing just before it happened.","Identify the emotion or situation that triggered it.","Pick your three most common triggers."]},
+            {"type":"text","content":"Open your screen time tracker and note your top three apps. That’s where how to reduce screen time begins."},
+            {"type":"text","content":"For example:"},
+            {"type":"table","headers":["Situation","Your automatic response"],"rows":[["Difficult work task","Open Instagram"],["Feeling bored","Watch YouTube Shorts"],["Waiting for someone","Check WhatsApp"],["Feeling stressed","Play a mobile game"],["Before sleeping","Scroll through reels"]]},
+            {"type":"subheading","content":"Day 2: Break the Automatic Reward Loop"},
+            {"type":"text","content":"Firstly, you identified what triggers your habits. Next, change something about the environment that makes those habits easy to repeat."},
+            {"type":"text","content":"The objective is to create a small pause between the urge and the action."},
+            {"type":"text","content":"Try this:"},
+            {"type":"list","items":["Move your most distracting apps away from your home screen.","Log out of one platform you tend to open automatically.","Disable notifications that don\u0027t need your immediate attention.","Add a little friction before opening your usual distraction."]},
+            {"type":"text","content":"You don\u0027t have to delete every app. Just make mindless access a little less convenient."},
+            {"type":"subheading","content":"Day 3: Practise Delayed Gratification"},
+            {"type":"text","content":"This is where things get interesting."},
+            {"type":"text","content":"You feel like checking your phone. Instead of acting immediately, wait. \nStart with a 10-minute delay."},
+            {"type":"text","content":"Try this:"},
+            {"type":"list","items":["Delay checking social media for 10 minutes when you feel an unnecessary urge.","Finish one small task before rewarding yourself with entertainment.","Complete a short work or study session before taking a recreational break.","Notice whether the urge becomes weaker, stays the same, or changes into something else."]},
+            {"type":"text","content":"And if you still want to do the activity after waiting, that\u0027s fine. The point is to make a conscious decision rather than react automatically."},
+            {"type":"subheading","content":"Day 4: Reintroduce Activities That Require Effort"},
+            {"type":"text","content":"Think about activities you\u0027ve wanted to try but keep postponing."},
+            {"type":"text","content":"Learning an instrument. Reading a book. Cooking something new. Going for a run. These activities often require more effort before you experience a sense of accomplishment."},
+            {"type":"text","content":"Today, choose one:"},
+            {"type":"list","items":["Read a book for 20 minutes.","Cook a meal instead of ordering one.","Go for a walk or try a physical activity.","Spend 30 minutes on a hobby you\u0027ve been neglecting."]},
+            {"type":"text","content":"The purpose is to experience the satisfaction of participating in something without expecting an instant reward."},
+            {"type":"subheading","content":"Day 5: Train Your Attention to Stay in One Place"},
+            {"type":"text","content":"How often do you try to do multiple things at once?"},
+            {"type":"text","content":"You study while checking messages. You eat while watching videos. You work while switching between multiple tabs."},
+            {"type":"text","content":"It might feel like you\u0027re getting more done, but constant switching can make it harder to give your attention to any one activity."},
+            {"type":"text","content":"Today, try a simple experiment:"},
+            {"type":"list","items":["Choose one task you\u0027ve been postponing.","Work on it for 30 minutes without switching activities, with your phone away.","Avoid opening unrelated tabs or checking messages.","Take a short break before starting another focused session."]},
+            {"type":"text","content":"You can use a timer or a focus app. The aim isn\u0027t to work continuously for hours. It\u0027s to practise staying with one thing long enough to make meaningful progress."},
+            {"type":"subheading","content":"Day 6: Try a Half-Day Social Media Detox"},
+            {"type":"text","content":"A half-day social media detox is the gentlest form of digital detox. Pick a four-to-six-hour window when you don\u0027t need social media for work or important communication."},
+            {"type":"text","content":"Try this:"},
+            {"type":"list","items":["Log out of your most-used social media apps.","Avoid replacing Instagram with YouTube Shorts or another scrolling platform.","Spend time on an offline activity you\u0027ve been postponing.","Keep your phone available for essential calls, messages and practical use.","At the end, note what you missed, what felt difficult and what you enjoyed."]},
+            {"type":"text","content":"These notes are some of the best digital detox tips you can follow, because they turn a vague feeling into proof you can see."},
+            {"type":"subheading","content":"Day 7: Build Your Personal Reward Routine"},
+            {"type":"text","content":"You\u0027ve spent six days observing triggers, interrupting automatic behaviours, delaying rewards and trying activities that require more attention."},
+            {"type":"text","content":"Now it\u0027s time to decide what you want to take forward."},
+            {"type":"text","content":"A seven-day challenge isn\u0027t going to transform your brain overnight. But it can help you identify patterns and discover which changes are realistic for your lifestyle."},
+            {"type":"text","content":"Try this:"},
+            {"type":"list","items":["Review the triggers you identified on Day 1.","Identify which distractions you managed to reduce.","Write down which activities you genuinely enjoyed.","Notice which experiments felt difficult and why.","Choose three habits you want to continue for the next 30 days."]},
+            {"type":"text","content":"Those three habits are your long-term answer to how to reduce phone addiction."},
+            {"type":"heading","content":"What to Expect (Yes, It Gets Weird)"},
+            {"type":"text","content":"Don’t be alarmed if you feel restless, bored or reach for your phone for no reason. Many people feel a bit twitchy at first. You may even feel phantom vibrations in your pocket. This is normal, and it’s a sign the automatic loop is being interrupted."},
+            {"type":"text","content":"If you slip, don’t treat it as a failure and quit the plan. Pick up where you left off the next day. Consistency beats perfection."},
+            {"type":"heading","content":"A Digital Wellbeing App Can Help You Stick to It"},
+            {"type":"text","content":"Good intentions fade at 11:30 PM. A digital wellbeing app, focus app or productivity app can make the plan easier to follow."},
+            {"type":"text","content":"A dopamine detox experiment starts with understanding what drives your behaviour. And sometimes, your phone usage can offer useful clues."},
+            {"type":"text","content":"YourHour, a digital wellbeing app, can help you observe these patterns through its screen-time tracking, app usage insights and app management features."},
+            {"type":"text","content":"You can use it to:"},
+            {"type":"list","items":["Understand your usage: See how much time you spend on your phone and which apps take up most of your attention.","Set boundaries: Use app limits and blocking features to manage distracting habits.","Monitor progress: Check whether your everyday usage is changing as you practise new routines."]},
+            {"type":"text","content":"It won\u0027t reset your dopamine or do the work of changing your habits for you. But it can help you understand where your attention is going, so you can make more informed choices."},
+            {"type":"heading","content":"Final Thoughts"},
+            {"type":"text","content":"Next time you’re in a lift, notice what you do. You might still reach for your phone. That’s okay. The goal isn’t to become someone who never scrolls. It’s to become someone who chooses when to."},
+            {"type":"text","content":"Start with Day 1 today and notice your first trigger. You’ll probably be surprised by how much of your day was quietly slipping away."},
         ],
     },
 };

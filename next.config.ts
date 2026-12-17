@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog/phone-timer-lock-app-phone-addiction-controller-what-is-digital-wellbeing-5-powerful-habits-stop-doomscrolling-13',
+        has: [{ type: 'host', value: '(www\\.)?yourhourapp\\.com' }],
+        destination: 'https://www.yourhourapp.com/blog/what-is-digital-wellbeing-5-powerful-habits-stop-doomscrolling-13',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'yourhourapp\\.com' }],
         destination: 'https://www.yourhourapp.com/:path*',

@@ -1,6 +1,6 @@
 "use client";
 
-import { blogs } from "@/lib/website-blogs";
+import { blogs, getBlogAuthorAvatar } from "@/lib/website-blogs";
 import { useEffect, useState } from "react";
 import {
   trackWebsiteBlogsPageVisited,
@@ -105,7 +105,9 @@ export default function BlogsPage() {
       <section className="py-8">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBlogs.map((blog) => (
+            {filteredBlogs.map((blog) => {
+              const authorAvatar = getBlogAuthorAvatar(blog.author);
+              return (
               <div
                 key={blog.id}
                 className="mb-4 transition-opacity duration-300 opacity-100"
@@ -131,10 +133,20 @@ export default function BlogsPage() {
                     </div>
                     <div className="p-6">
                       <div className="flex items-center mb-4">
-                        <div className="w-10 h-10 rounded-full bg-[#00BCD4] flex items-center justify-center mr-3 text-slate-950">
-                          <span className="font-semibold text-base">
-                            {getInitials(blog.author)}
-                          </span>
+                        <div className={`relative flex shrink-0 items-center justify-center mr-3 rounded-full ${authorAvatar ? "w-10 h-10 overflow-hidden bg-slate-900 ring-2 ring-[#4DD0E1] shadow-lg shadow-cyan-900/30" : "w-10 h-10 bg-[#00BCD4] text-slate-950"}`}>
+                          {authorAvatar ? (
+                            <img
+                              src={authorAvatar}
+                              alt={`${blog.author} avatar`}
+                              width={40}
+                              height={40}
+                              className="absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"
+                            />
+                          ) : (
+                            <span className="font-semibold text-base">
+                              {getInitials(blog.author)}
+                            </span>
+                          )}
                         </div>
                         {/* Author Name */}
                         <p className="text-sm text-slate-300 font-medium font-montserrat">
@@ -151,7 +163,8 @@ export default function BlogsPage() {
                   </div>
                 </a>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

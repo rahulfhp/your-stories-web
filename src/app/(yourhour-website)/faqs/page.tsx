@@ -209,7 +209,7 @@ export default function FAQPage() {
               aria-selected={category === item}
               aria-controls="faq-panel"
               onClick={() => setCategory(item)}
-              className={`min-h-11 rounded-lg px-2 py-2 text-xs font-bold transition-colors sm:text-sm ${category === item ? "bg-[#00BCD4] text-slate-950" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`}
+              className={`min-h-11 cursor-pointer rounded-lg px-2 py-2 text-xs font-bold transition-colors sm:text-sm ${category === item ? "bg-[#00BCD4] text-slate-950" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`}
             >
               {item}
             </button>
