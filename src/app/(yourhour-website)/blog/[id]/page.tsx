@@ -1,9 +1,9 @@
 "use client";
 import "../../content-first-paint.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { blogData, BlogSection } from "@/lib/website-blogs";
+import { blogData, BlogSection, getBlogAuthorAvatar } from "@/lib/website-blogs";
 import { PopularPosts } from "@/components/PopularBlogs";
 import { createSlugFromTitle, extractBlogIdFromSlug } from "@/lib/utils";
 
@@ -13,19 +13,36 @@ interface SectionRendererProps {
 }
 
 function renderLinkedContent(content: string, links?: BlogSection["links"]) {
-  const link = links?.find(({ text }) => content.includes(text));
-  if (!link) return content;
+  if (!links?.length) return content;
 
-  const start = content.indexOf(link.text);
-  return (
-    <>
-      {content.slice(0, start)}
-      <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-[#4DD0E1] underline hover:text-white">
-        {link.text}
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+
+  while (cursor < content.length) {
+    let nextIndex = content.length;
+    let nextLink: NonNullable<BlogSection["links"]>[number] | undefined;
+
+    for (const link of links) {
+      if (!link.text) continue;
+      const index = content.indexOf(link.text, cursor);
+      if (index !== -1 && index < nextIndex) {
+        nextIndex = index;
+        nextLink = link;
+      }
+    }
+
+    parts.push(content.slice(cursor, nextIndex));
+    if (!nextLink) break;
+
+    parts.push(
+      <a key={nextIndex} href={nextLink.href} target="_blank" rel="noopener noreferrer" className="text-[#4DD0E1] underline hover:text-white">
+        {nextLink.text}
       </a>
-      {content.slice(start + link.text.length)}
-    </>
-  );
+    );
+    cursor = nextIndex + nextLink.text.length;
+  }
+
+  return <>{parts}</>;
 }
 
 const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
@@ -102,6 +119,41 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
         </ul>
       );
 
+    case "orderedList":
+      return (
+        <ol className="list-decimal list-inside mb-6 space-y-2 text-slate-200">
+          {section.items?.map((item, idx) => (
+            <li key={idx} className="text-base font-semibold font-montserrat">
+              {renderLinkedContent(item, section.links)}
+            </li>
+          ))}
+        </ol>
+      );
+
+    case "table":
+      return (
+        <div className="mb-6 overflow-x-auto rounded-lg border border-slate-700">
+          <table className="w-full border-collapse text-left text-base text-slate-200 font-montserrat">
+            <thead className="bg-slate-900">
+              <tr>
+                {section.headers?.map((header, idx) => (
+                  <th key={idx} className="border-b border-slate-700 px-4 py-3 font-semibold text-white">{header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.rows?.map((row, rowIndex) => (
+                <tr key={rowIndex} className="border-b border-slate-800 last:border-b-0">
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="px-4 py-3">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+
     default:
       return null;
   }
@@ -133,9 +185,17 @@ function findBlogBySlug(slug: string) {
 }
 
 function validPublishedDate(value: string) {
-  const day = Number(value.match(/\b(\d{1,2}),/)?.[1]);
-  const parsed = new Date(value);
-  return Number.isFinite(parsed.getTime()) && parsed.getUTCDate() === day
+  const parts = value.match(/^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/);
+  if (!parts) return undefined;
+
+  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    .indexOf(parts[1].slice(0, 3).toLowerCase());
+  if (month === -1) return undefined;
+
+  const day = Number(parts[2]);
+  const year = Number(parts[3]);
+  const parsed = new Date(Date.UTC(year, month, day));
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month && parsed.getUTCDate() === day
     ? parsed.toISOString()
     : undefined;
 }
@@ -148,6 +208,7 @@ export default function BlogDetailPage() {
 
   const blogMatch = findBlogBySlug(slug);
   const blog = blogMatch?.blog;
+  const authorAvatar = blog ? getBlogAuthorAvatar(blog.author) : null;
   const blogId = blogMatch?.id;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -222,10 +283,20 @@ export default function BlogDetailPage() {
 
         {/* Author Info */}
         <div className="flex items-center mb-8">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] flex items-center justify-center mr-4 shadow-lg shadow-cyan-900/20">
-            <span className="text-slate-950 font-semibold text-lg font-montserrat">
-              {getInitials(blog.author)}
-            </span>
+          <div className={`relative flex shrink-0 items-center justify-center mr-4 rounded-full shadow-lg shadow-cyan-900/20 ${authorAvatar ? "w-12 h-12 overflow-hidden bg-slate-900 ring-2 ring-[#4DD0E1]" : "w-12 h-12 bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4]"}`}>
+            {authorAvatar ? (
+              <img
+                src={authorAvatar}
+                alt={`${blog.author} avatar`}
+                width={48}
+                height={48}
+                className="absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"
+              />
+            ) : (
+              <span className="text-slate-950 font-semibold text-lg font-montserrat">
+                {getInitials(blog.author)}
+              </span>
+            )}
           </div>
           <div>
             <p className="text-base text-slate-200 font-medium font-montserrat">

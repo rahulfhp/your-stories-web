@@ -35,7 +35,9 @@ function getDeterministicBlogSEOKeywords(id: number): string[] {
   return [SEO_KEYWORDS[index1], SEO_KEYWORDS[finalIndex2]];
 }
 
-// Updated function to create SEO-friendly blog slug
+// Preserve the published URLs of the first 12 blogs; newer blogs use title and ID only.
+const LAST_LEGACY_KEYWORD_PREFIX_BLOG_ID = 12;
+
 export function createBlogSlug(title: string, id: number): string {
   const slug = title
     .toLowerCase()
@@ -51,6 +53,10 @@ export function createBlogSlug(title: string, id: number): string {
     .join("-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
+
+  if (id > LAST_LEGACY_KEYWORD_PREFIX_BLOG_ID) {
+    return `${cleanSlug}-${id}`;
+  }
 
   // Get deterministic SEO keywords
   const seoKeywords = getDeterministicBlogSEOKeywords(id);
