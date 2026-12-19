@@ -222,14 +222,7 @@ export default function WebsiteFooter() {
                 <p className="font-semibold text-base text-white mb-4 font-montserrat">
                   COMPANY
                 </p>
-                <a
-                  href="https://mindefy.tech/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat"
-                >
-                  About
-                </a>
+                <a href="/about" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">About YourHour</a>
                 <a
                   href="https://mindefy.tech/customer-testimonials-reviews"
                   target="_blank"
@@ -247,6 +240,15 @@ export default function WebsiteFooter() {
                 <a href="/faqs" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mt-4 font-montserrat">YourHour FAQ</a>
                 <a href="/blogs" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mt-4 font-montserrat">Screen time blogs</a>
               </div>
+              {/*
+              <div>
+                <p className="font-semibold text-base text-white mb-4 font-montserrat">
+                  CONTACT
+                </p>
+                <a href="/about" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">About YourHour</a>
+                <a href="/contact" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors font-montserrat">Contact Us</a>
+              </div>
+              */}
             </div>
 
             {/* Portfolio */}
@@ -339,13 +341,6 @@ export default function WebsiteFooter() {
               </a>
             </div>
 
-            {/* Contact
-            <div>
-              <p className="font-semibold text-base text-white mb-4 font-montserrat">
-                CONTACT
-              </p>
-              <a href="/contact" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">Contact Us</a>
-            </div>*/}
           </div>
         </div>
 
