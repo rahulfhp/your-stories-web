@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     // Update a date when the corresponding page's substantive content changes.
     { url: `${websiteBase}/`, lastModified: '2026-12-08', changeFrequency: 'weekly', priority: 1 },
+    { url: `${websiteBase}/about`, lastModified: '2026-12-18', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${websiteBase}/blogs`, lastModified: '2026-12-08', changeFrequency: 'weekly', priority: 0.8 },
     { url: `${websiteBase}/reel-blocker`, lastModified: '2026-12-08', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${websiteBase}/faqs`, lastModified: '2026-12-08', changeFrequency: 'monthly', priority: 0.7 },

@@ -22,17 +22,6 @@ export default function WebsiteHeader() {
     }
   };
 
-  const handleScrollToMindefy = () => {
-    const target = document.getElementById("mindefy");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      setIsMobileMenuOpen(false);
-      return;
-    }
-    setIsMobileMenuOpen(false);
-    router.push("/#mindefy");
-  };
-
   const handleScrollToAIDetoxCoach = () => {
     const target = document.getElementById("ai-coach");
     if (target) {
@@ -96,13 +85,12 @@ export default function WebsiteHeader() {
               >
                 Reel Blocker
               </Link>
-              <button
-                type="button"
-                onClick={handleScrollToMindefy}
-                className="hover:text-[#00BCD4] transition-colors cursor-pointer"
+              <Link
+                href="/about"
+                className="hover:text-[#00BCD4] transition-colors"
               >
                 About Us
-              </button>
+              </Link>
               <Link
                 href="/blogs"
                 className="hover:text-[#00BCD4] transition-colors"
@@ -200,13 +188,13 @@ export default function WebsiteHeader() {
                   >
                     Reel Blocker
                   </Link>
-                  <button
-                    type="button"
-                    onClick={handleScrollToMindefy}
-                    className="hover:text-[#00BCD4] transition-colors py-2 text-left cursor-pointer"
+                  <Link
+                    href="/about"
+                    className="hover:text-[#00BCD4] transition-colors py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
                   >
                     About Us
-                  </button>
+                  </Link>
                   <Link
                     href="/blogs"
                     className="hover:text-[#00BCD4] transition-colors py-2"
