@@ -135,7 +135,7 @@ export default function YourHourIOSFeaturesPage() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-full bg-[#00BCD4] px-4 py-2 font-semibold transition-all hover:scale-105 hover:shadow-cyan-500/40"
               >
-                Download for iOS
+                Download YourHour for iOS
               </Link>
 
               <Link

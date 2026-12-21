@@ -3,7 +3,7 @@ import "../../content-first-paint.css";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { blogData, BlogSection, getBlogAuthorAvatar } from "@/lib/website-blogs";
+import { blogData, BlogSection, getBlogAuthorAvatar, getBlogAuthorProfile } from "@/lib/website-blogs";
 import { PopularPosts } from "@/components/PopularBlogs";
 import { createSlugFromTitle, extractBlogIdFromSlug } from "@/lib/utils";
 
@@ -209,6 +209,7 @@ export default function BlogDetailPage() {
   const blogMatch = findBlogBySlug(slug);
   const blog = blogMatch?.blog;
   const authorAvatar = blog ? getBlogAuthorAvatar(blog.author) : null;
+  const authorProfile = blog ? getBlogAuthorProfile(blog.author) : null;
   const blogId = blogMatch?.id;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -269,7 +270,7 @@ export default function BlogDetailPage() {
         "@type": "Article",
         headline: blog.title,
         description: blog.description,
-        author: { "@type": "Person", name: blog.author },
+        author: { "@type": "Person", name: blog.author, url: authorProfile || undefined },
         datePublished: validPublishedDate(blog.date),
         image: blog.image ? new URL(blog.image, "https://www.yourhourapp.com").toString() : undefined,
         mainEntityOfPage: `https://www.yourhourapp.com/blog/${slug}`,
@@ -290,7 +291,7 @@ export default function BlogDetailPage() {
                 alt={`${blog.author} avatar`}
                 width={48}
                 height={48}
-                className="absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"
+                className={authorProfile ? "w-full h-full object-cover" : "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"}
               />
             ) : (
               <span className="text-slate-950 font-semibold text-lg font-montserrat">
@@ -300,7 +301,11 @@ export default function BlogDetailPage() {
           </div>
           <div>
             <p className="text-base text-slate-200 font-medium font-montserrat">
-              {blog.author}
+              {authorProfile ? (
+                <a href={authorProfile} target="_blank" rel="noopener noreferrer" className="no-underline hover:no-underline hover:text-[#4DD0E1]">
+                  {blog.author}
+                </a>
+              ) : blog.author}
             </p>
             <p className="text-sm text-slate-300 font-montserrat">
               {blog.date}

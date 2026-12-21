@@ -29,6 +29,22 @@ export default function LogoTicker() {
 
   return (
     <section className="py-10 bg-slate-950 border-y border-slate-800 overflow-hidden">
+      <style>{`
+        @keyframes featured-media-scroll {
+          to { transform: translateX(-50%); }
+        }
+        .featured-media-track {
+          animation: featured-media-scroll 40s linear infinite;
+          will-change: transform;
+        }
+        .featured-media:hover .featured-media-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .featured-media { overflow-x: auto; }
+          .featured-media-track { animation: none; transform: none; will-change: auto; }
+        }
+      `}</style>
       <svg aria-hidden="true" className="absolute h-0 w-0">
         <defs>
           <symbol id="flag-in" viewBox="0 0 30 20"><path fill="#f93" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30V20H0z"/><path fill="#138808" d="M0 13.33h30V20H0z"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth=".5"/><path stroke="#000080" strokeWidth=".18" d="M15 7.4v5.2M12.4 10h5.2m-4.24-1.84 3.68 3.68m0-3.68-3.68 3.68"/></symbol>
@@ -46,12 +62,12 @@ export default function LogoTicker() {
           Featured In Global Media
         </p>
       </div>
-      <div className="relative flex group">
-        <div className="flex animate-scroll whitespace-nowrap group-hover:pause">
+      <div className="featured-media relative flex">
+        <div className="featured-media-track flex w-max whitespace-nowrap">
           {[...logos, ...logos].map((logo, index) => (
             <div
               key={`${logo.key}-${index}`}
-              className="mx-8 relative flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity duration-300"
+              className="mx-8 relative flex items-center justify-center opacity-80 hover:opacity-100 motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-in-out"
             >
               <div className="relative p-4 border border-white rounded-xl">
                 <img

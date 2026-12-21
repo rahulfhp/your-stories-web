@@ -172,7 +172,7 @@ export default function YourHourFeaturesModernPage() {
                 target="_blank"
                 className="bg-[#00BCD4] px-4 py-2 rounded-full font-semibold flex items-center gap-2 hover:shadow-cyan-500/40 hover:scale-105 transition-all"
               >
-                Download App
+                Download YourHour for Android
               </Link>
 
               <Link

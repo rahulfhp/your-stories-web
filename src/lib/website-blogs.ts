@@ -9,8 +9,16 @@ export interface Blogs {
 }
 
 export function getBlogAuthorAvatar(author: string): string | null {
-    return author.trim().toLowerCase() === "yora"
-        ? "/yourhour-website-img/blog/yora.png"
+    const normalizedAuthor = author.trim().toLowerCase();
+    if (normalizedAuthor === "rahul purswani") {
+        return "/yourhour-website-img/your-hour-team/rahul.jpg";
+    }
+    return normalizedAuthor === "yora" ? "/yourhour-website-img/blog/yora.png" : null;
+}
+
+export function getBlogAuthorProfile(author: string): string | null {
+    return author.trim().toLowerCase() === "rahul purswani"
+        ? "https://www.linkedin.com/in/rahul-purswani-5266a419/"
         : null;
 }
 
@@ -19,7 +27,7 @@ export const blogs: Blogs[] = [
         id: 15,
         category: "2026",
         image: "/yourhour-website-img/blog/how_to_block_reel.webp",
-        author: "Yora",
+        author: "Rahul Purswani",
         title: "How to Block Instagram Reels and YouTube Shorts | Android & iOS",
         date: "December 19, 2026",
     },
@@ -27,7 +35,7 @@ export const blogs: Blogs[] = [
         id: 14,
         category: "2026",
         image: "/yourhour-website-img/blog/dopamine_detox_a_7_day_reset_plan.webp",
-        author: "Yora",
+        author: "Rahul Purswani",
         title: "Dopamine Detox Beginner’s Guide: A Practical 7-Day Plan",
         date: "December 17, 2026",
     },
@@ -35,7 +43,7 @@ export const blogs: Blogs[] = [
         id: 13,
         category: "2026",
         image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
-        author: "Yora",
+        author: "Rahul Purswani",
         title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
         date: "December 16, 2026",
     },
@@ -43,7 +51,7 @@ export const blogs: Blogs[] = [
         id: 1,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Letter-To-Device_gap.webp",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         title: "A Letter To My Smartphone!",
         date: "Mar 14, 2020",
     },
@@ -52,7 +60,7 @@ export const blogs: Blogs[] = [
         category: "2020",
         image:
             "/yourhour-website-img/yourhourapp_Girl-using-charging-smartphone_gap.webp",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         title: "Phone Addiction",
         date: "April 16, 2020",
     },
@@ -60,7 +68,7 @@ export const blogs: Blogs[] = [
         id: 3,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Humanity_gap.webp",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         title: "The Great Covid Realisation",
         date: "May 18, 2020",
     },
@@ -68,7 +76,7 @@ export const blogs: Blogs[] = [
         id: 4,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_meditation_gap.webp",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         title: "Mindfulness and Productivity",
         date: "June 21, 2020",
     },
@@ -76,7 +84,7 @@ export const blogs: Blogs[] = [
         id: 5,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Nickel-Boys_gap.webp",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         title:
             "A Review of Colson Whitehead's Pulitzer Prize-winning novel 'Nickel Boys'",
         date: "July 01, 2020",
@@ -85,7 +93,7 @@ export const blogs: Blogs[] = [
         id: 6,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_looking-for-solution_gap.webp",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         title: "Procrastination and Ways to Overcome It",
         date: "June 30, 2019",
     },
@@ -93,7 +101,7 @@ export const blogs: Blogs[] = [
         id: 7,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_To-Do-List_gap.webp",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         title: "Three Ways to Manage Your Time",
         date: "May 14, 2019",
     },
@@ -101,7 +109,7 @@ export const blogs: Blogs[] = [
         id: 8,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_work-from-home-and-office_gap.webp",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         title: "The Office Away From Office",
         date: "June 16, 2019",
     },
@@ -109,7 +117,7 @@ export const blogs: Blogs[] = [
         id: 9,
         category: "2019",
         image: "/yourhour-website-img/Youhour_app_Top.webp",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         title: 'The Difference between "AVERAGE AND SUCCESS"',
         date: "July 16, 2019",
     },
@@ -117,7 +125,7 @@ export const blogs: Blogs[] = [
         id: 10,
         category: "2018",
         image: "/yourhour-website-img/yourhourapp_relationship_gap5_3.webp",
-        author: "Jamila Johar",
+        author: "Rahul Purswani",
         title: '"YOUNG V/S THE OLD!" Smart Phones Seperating Generations!',
         date: "March 16, 2018",
     },
@@ -125,7 +133,7 @@ export const blogs: Blogs[] = [
         id: 11,
         category: "2018",
         image: "/yourhour-website-img/YourHour_app_NewDrug.webp",
-        author: "Jamila Johar",
+        author: "Rahul Purswani",
         title: '"MOBILE ADDICTION" The Show Behind!',
         date: "April 16, 2018",
     },
@@ -133,7 +141,7 @@ export const blogs: Blogs[] = [
         id: 12,
         category: "2019",
         image: "/yourhour-website-img/YourHour_app_Boredom_Top.webp",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         title: '"BOREDOM = CREATIVITY" The Art Of Doing Nothing!',
         date: "June 10, 2019",
     },
@@ -194,7 +202,7 @@ export const blogData: BlogData = {
     1: {
         id: 1,
         title: "A Letter To My Smartphone!",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         date: "Mar 14, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Letter-To-Device_gap.webp",
@@ -235,7 +243,7 @@ export const blogData: BlogData = {
     2: {
         id: 2,
         title: "Phone Addiction",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         date: "April 16, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Friends-social-media_gap.webp",
@@ -306,7 +314,7 @@ export const blogData: BlogData = {
     3: {
         id: 3,
         title: "The Great Covid Realisation!",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         date: "May 18, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_The-Great-Realisation_gap.webp",
@@ -357,7 +365,7 @@ export const blogData: BlogData = {
     4: {
         id: 4,
         title: "Mindfulness and Productivity!",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         date: "June 21, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_multitude-of-options_gap.webp",
@@ -434,7 +442,7 @@ export const blogData: BlogData = {
         id: 5,
         title:
             "A Review of Colson Whitehead’s Pulitzer Prize-winning novel ‘Nickel Boys’!",
-        author: "Wesley D'Souza",
+        author: "Rahul Purswani",
         date: "July 01, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Nickel-Boys_gap.webp",
@@ -480,7 +488,7 @@ export const blogData: BlogData = {
     6: {
         id: 6,
         title: "Procrastination and Ways to Overcome It!",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         date: "June 30, 2019",
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_procastination_gap.webp",
@@ -556,7 +564,7 @@ export const blogData: BlogData = {
     7: {
         id: 7,
         title: "Three Ways to Manage Your Time",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         date: "May 14, 2019",
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_Ways-To-Manage-Your-Time_gap.webp",
@@ -648,7 +656,7 @@ export const blogData: BlogData = {
     8: {
         id: 8,
         title: "The Office Away From Office",
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         date: "June 16, 2019",
         category: "2019",
         image:
@@ -774,7 +782,7 @@ export const blogData: BlogData = {
     9: {
         id: 9,
         title: `The Difference between "AVERAGE AND SUCCESS"`,
-        author: "Daksh Haldar",
+        author: "Rahul Purswani",
         date: "June 16, 2019",
         category: "2019",
         image: "/yourhour-website-img/Youhour_app_Top.webp",
@@ -967,7 +975,7 @@ export const blogData: BlogData = {
     10: {
         id: 10,
         title: `"YOUNG V/S THE OLD!" Smart Phones Seperating Generations!`,
-        author: "Steven Smith",
+        author: "Rahul Purswani",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_relationship_gap5_3.webp",
@@ -1089,7 +1097,7 @@ export const blogData: BlogData = {
     11: {
         id: 11,
         title: `"MOBILE ADDICTION" - The Show Behind!`,
-        author: "Steven Smith",
+        author: "Rahul Purswani",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhour_app_stages_header.webp",
@@ -1227,7 +1235,7 @@ export const blogData: BlogData = {
     12: {
         id: 12,
         title: '"BOREDOM = CREATIVITY" The Art Of Doing Nothing!',
-        author: "Steven Smith",
+        author: "Rahul Purswani",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/YourHour_app_Boredom_Top.webp",
@@ -1431,7 +1439,7 @@ export const blogData: BlogData = {
     13: {
         id: 13,
         title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
-        author: "Yora",
+        author: "Rahul Purswani",
         date: "December 16, 2026",
         category: "2026",
         image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
@@ -1459,7 +1467,7 @@ export const blogData: BlogData = {
             {"type":"text","content":"This behaviour is often called doomscrolling—the habit of continuously consuming negative, distressing or overwhelming online content, even when it leaves you feeling worse."},
             {"type":"text","content":"But why do we keep doing it?"},
             {"type":"text","content":"Here\u0027s the plot twist: you were up against a team of very smart people whose job is to make stopping hard. Many digital platforms use personalised feeds, autoplay, and continuous scrolling. These features make it easy to move from one piece of content to the next without making a conscious decision to continue."},
-            {"type":"image","src":"/yourhour-website-img/blog/doomscrolling-loop.webp","alt":"Doomscrolling loop"},
+            {"type":"image","src":"/yourhour-website-img/blog/doomscrolling-loop.webp","alt":"Doomscrolling - Block Distracting Apps"},
             {"type":"text","content":"The numbers show how big this is:"},
             {"type":"list","items":["Indians spent about 1.23 trillion hours on their phones in 2025, up 9% on the year before, according to EY’s 2026 media and entertainment report. EY puts that at roughly 5.8 hours a day per active smartphone user, with 59% of phone time going to media and entertainment, including social media.","At that pace you’d clock more than 2,000 hours a year, which is over 83 full 24-hour days. Every year.","Checking is rarely a decision. Deloitte’s latest consumer trends study found that 82% of people check their smartphone at least 10 times a day, and more than a third check it 50 times or more, as The Irish Times reported in November 2026.","Doomscrolling is already common among students. A 2026 study of 390 Indian university students found that 87.8% showed mild doomscrolling tendencies, as reported by SA News."],"links":[{"text":"EY’s 2026 media and entertainment report","href":"https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/2026/03/ey-stories-scale-and-impact-un-locking-indias-media-and-entertainment-economy.pdf"},{"text":"The Irish Times reported in November 2026","href":"https://www.irishtimes.com/technology/consumer-tech/2026/11/19/spending-too-much-time-on-your-phone-heres-how-to-break-free-and-why-you-should/"},{"text":"as reported by SA News","href":"https://sanews.in/psychology-of-scrolling/"}]},
             {"type":"text","content":"Then add the design. Infinite scroll has no bottom of the page. Auto-play serves the next clip before you decide to leave. And our brains tend to notice bad news first, so a feed full of alarming headlines keeps us scanning for what’s next. A 2026 review also flagged low tolerance for uncertainty as a risk factor for doomscrolling, that nagging “what if something important just happened?” feeling that makes you refresh one more time. That’s doomscrolling.","links":[{"text":"2026 review","href":"https://sanews.in/psychology-of-scrolling/"}]},
@@ -1535,7 +1543,7 @@ export const blogData: BlogData = {
     14: {
         id: 14,
         title: "Dopamine Detox Beginner’s Guide: A Practical 7-Day Plan",
-        author: "Yora",
+        author: "Rahul Purswani",
         date: "December 17, 2026",
         category: "2026",
         image: "/yourhour-website-img/blog/dopamine_detox_a_7_day_reset_plan.webp",
@@ -1642,7 +1650,7 @@ export const blogData: BlogData = {
     15: {
         id: 15,
         title: "How to Block Instagram Reels and YouTube Shorts | Android & iOS",
-        author: "Yora",
+        author: "Rahul Purswani",
         date: "December 19, 2026",
         category: "2026",
         image: "/yourhour-website-img/blog/how_to_block_reel.webp",
