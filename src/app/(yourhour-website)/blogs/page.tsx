@@ -1,6 +1,6 @@
 "use client";
 
-import { blogs, getBlogAuthorAvatar } from "@/lib/website-blogs";
+import { blogs, getBlogAuthorAvatar, getBlogAuthorProfile } from "@/lib/website-blogs";
 import { useEffect, useState } from "react";
 import {
   trackWebsiteBlogsPageVisited,
@@ -107,32 +107,32 @@ export default function BlogsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredBlogs.map((blog) => {
               const authorAvatar = getBlogAuthorAvatar(blog.author);
+              const authorProfile = getBlogAuthorProfile(blog.author);
+              const blogHref = `/blog/${createBlogSlug(blog.title, blog.id)}`;
+              const handleBlogClick = () =>
+                trackWebsiteBlogCardClicked(blog.id, blog.title, "normal");
               return (
               <div
                 key={blog.id}
                 className="mb-4 transition-opacity duration-300 opacity-100"
               >
-                <a
-                  href={`/blog/${createBlogSlug(blog.title, blog.id)}`}
-                  onClick={() =>
-                    trackWebsiteBlogCardClicked(
-                      blog.id,
-                      blog.title,
-                      "normal"
-                    )
-                  }
-                >
                   <div className="bg-slate-900 h-[26rem] rounded-lg shadow-lg shadow-black/20 border border-slate-800 overflow-hidden transition-transform hover:-translate-y-2 hover:border-[#00BCD4]/30">
-                    <div className="overflow-hidden">
+                    <a href={blogHref} onClick={handleBlogClick} className="block overflow-hidden">
                       <img
                         src={blog.image}
                         alt={blog.title}
                         className="w-full h-60 object-cover transition-transform hover:scale-110"
                         loading="lazy"
                       />
-                    </div>
+                    </a>
                     <div className="p-6">
-                      <div className="flex items-center mb-4">
+                      <a
+                        href={authorProfile || blogHref}
+                        onClick={authorProfile ? undefined : handleBlogClick}
+                        target={authorProfile ? "_blank" : undefined}
+                        rel={authorProfile ? "noopener noreferrer" : undefined}
+                        className="flex items-center mb-4"
+                      >
                         <div className={`relative flex shrink-0 items-center justify-center mr-3 rounded-full ${authorAvatar ? "w-10 h-10 overflow-hidden bg-slate-900 ring-2 ring-[#4DD0E1] shadow-lg shadow-cyan-900/30" : "w-10 h-10 bg-[#00BCD4] text-slate-950"}`}>
                           {authorAvatar ? (
                             <img
@@ -140,7 +140,7 @@ export default function BlogsPage() {
                               alt={`${blog.author} avatar`}
                               width={40}
                               height={40}
-                              className="absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"
+                              className={authorProfile ? "w-full h-full object-cover" : "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"}
                             />
                           ) : (
                             <span className="font-semibold text-base">
@@ -152,16 +152,17 @@ export default function BlogsPage() {
                         <p className="text-sm text-slate-300 font-medium font-montserrat">
                           {blog.author}
                         </p>
-                      </div>
-                      <p className="text-lg font-semibold text-[#4DD0E1] mb-2 line-clamp-2 font-montserrat group-hover:text-white">
-                        {blog.title}
-                      </p>
-                      <p className="text-sm text-slate-300 font-montserrat">
-                        {blog.date}
-                      </p>
+                      </a>
+                      <a href={blogHref} onClick={handleBlogClick} className="block">
+                        <p className="text-lg font-semibold text-[#4DD0E1] mb-2 line-clamp-2 font-montserrat group-hover:text-white">
+                          {blog.title}
+                        </p>
+                        <p className="text-sm text-slate-300 font-montserrat">
+                          {blog.date}
+                        </p>
+                      </a>
                     </div>
                   </div>
-                </a>
               </div>
               );
             })}
