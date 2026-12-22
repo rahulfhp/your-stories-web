@@ -285,30 +285,41 @@ export default function BlogDetailPage() {
 
         {/* Author Info */}
         <div className="flex items-center mb-8">
-          <div className={`relative flex shrink-0 items-center justify-center mr-4 rounded-full ${authorAvatar ? `w-12 h-12 overflow-hidden bg-slate-900 ${showAvatarFrame ? "ring-2 ring-[#4DD0E1] shadow-lg shadow-cyan-900/20" : ""}` : "w-12 h-12 bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] shadow-lg shadow-cyan-900/20"}`}>
-            {authorAvatar ? (
-              <img
-                src={authorAvatar}
-                alt={`${blog.author} avatar`}
-                width={48}
-                height={48}
-                className={authorProfile ? "w-full h-full object-cover" : "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"}
-                style={getBlogAuthorAvatarStyle(blog.author)}
-              />
-            ) : (
-              <span className="text-slate-950 font-semibold text-lg font-montserrat">
-                {getInitials(blog.author)}
-              </span>
-            )}
+          <div className="relative mr-4 shrink-0">
+            <div className={`relative flex w-12 h-12 items-center justify-center rounded-full ${authorAvatar ? `overflow-hidden bg-slate-900 ${showAvatarFrame ? "ring-2 ring-[#4DD0E1] shadow-lg shadow-cyan-900/20" : ""}` : "bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] shadow-lg shadow-cyan-900/20"}`}>
+              {authorAvatar ? (
+                <img
+                  src={authorAvatar}
+                  alt={`${blog.author} avatar`}
+                  width={48}
+                  height={48}
+                  className={authorProfile ? "w-full h-full object-cover" : "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"}
+                  style={getBlogAuthorAvatarStyle(blog.author)}
+                />
+              ) : (
+                <span className="text-slate-950 font-semibold text-lg font-montserrat">
+                  {getInitials(blog.author)}
+                </span>
+              )}
+            </div>
           </div>
           <div>
-            <p className="text-base text-slate-200 font-medium font-montserrat">
-              {authorProfile ? (
-                <a href={authorProfile} target="_blank" rel="noopener noreferrer" className="no-underline hover:no-underline hover:text-[#4DD0E1]">
-                  {blog.author}
+            <div className="flex items-center gap-2">
+              <p className="text-base text-slate-200 font-medium font-montserrat">
+                {authorProfile ? (
+                  <a href={authorProfile} target="_blank" rel="noopener noreferrer" className="no-underline hover:no-underline hover:text-[#4DD0E1]">
+                    {blog.author}
+                  </a>
+                ) : blog.author}
+              </p>
+              {blog.id > 12 && authorProfile && (
+                <a href={authorProfile} target="_blank" rel="noopener noreferrer" aria-label={`View ${blog.author} on LinkedIn`} className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 rounded-[3px] bg-white text-[#0A66C2]" aria-hidden="true">
+                    <path d="M22.23 0H1.77C.79 0 0 .774 0 1.726v20.548C0 23.226.79 24 1.77 24h20.46C23.2 24 24 23.226 24 22.274V1.726C24 .774 23.2 0 22.23 0ZM7.08 20.452H3.56V9.033h3.52v11.419ZM5.32 7.462c-1.124 0-2.034-.915-2.034-2.041 0-1.125.91-2.04 2.034-2.04 1.125 0 2.035.915 2.035 2.04 0 1.126-.91 2.041-2.035 2.041Zm15.132 12.99h-3.52v-5.569c0-1.328-.026-3.036-1.85-3.036-1.85 0-2.134 1.445-2.134 2.938v5.667h-3.52V9.033h3.379v1.561h.049c.47-.888 1.618-1.823 3.329-1.823 3.561 0 4.219 2.346 4.219 5.396v6.285Z" />
+                  </svg>
                 </a>
-              ) : blog.author}
-            </p>
+              )}
+            </div>
             <p className="text-sm text-slate-300 font-montserrat">
               {blog.date}
             </p>

@@ -1,84 +1,291 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-import GlobalStyles from "./websiteHome/GlobalStyles";
-import Hero from "./websiteHome/Hero";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight, ArrowUpRight, BarChart3, BellRing, BookOpen, Clock3,
+  Focus, Heart, LockKeyhole, Monitor, Moon, Play, ShieldCheck,
+  Smartphone, Sparkles, Target, Timer, Tv, WandSparkles,
+} from "lucide-react";
+import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
+import TestimonialsSection from "./websiteHome/TestimonialsSection";
+import BlogSection from "./websiteHome/BlogSection";
 import LogoTicker from "./websiteHome/LogoTicker";
 import TrustedBySection from "./websiteHome/TrustedBySection";
-import PlatformSection from "./websiteHome/PlatformSection";
 import AddictionScale from "./websiteHome/AddictionScale";
-import Challenges from "./websiteHome/Challenges";
-import Stories from "./websiteHome/Stories";
-import MindefyPromo from "./websiteHome/MindefyPromo";
-import BlogSection from "./websiteHome/BlogSection";
+import "./websiteHome/home-redesign.css";
 
-const DashboardFeatures = dynamic(() => import("./websiteHome/DashboardFeatures"));
-const AIDetoxCoachSection = dynamic(() => import("./websiteHome/AIDetoxCoachSection"));
-const TestimonialsSection = dynamic(() => import("./websiteHome/TestimonialsSection"));
+const img = "/yourhour-website-img/";
+const yoraMessages = [
+  "Got a little screen-time mystery?",
+  "Don't worry. I'll help you figure it out.",
+  "But first, let's see where your time went.",
+];
+
+const problems = [
+  { icon: Play, number: "01", title: "Doomscrolling", text: "Short videos and endless feeds can keep you scrolling longer than intended.", glow: "from-cyan-500/15" },
+  { icon: BellRing, number: "02", title: "Constant distractions", text: "Frequent notifications and unnecessary phone checks interrupt your focus.", glow: "from-cyan-500/15" },
+  { icon: Clock3, number: "03", title: "Lost hours", text: "Unplanned screen time can take away moments for studying, resting, working, or connecting.", glow: "from-cyan-500/15" },
+];
+
+const pillars = [
+  { icon: BarChart3, number: "01", title: "Track", text: "See how much time you spend on your devices and spot your patterns." },
+  { icon: Focus, number: "02", title: "Manage", text: "Recognize what pulls your attention away and choose more intentionally." },
+  { icon: Timer, number: "03", title: "Limit", text: "Create practical boundaries with the controls available on your device." },
+  { icon: Heart, number: "04", title: "Improve", text: "Build healthier habits through small, steady changes." },
+];
+
+const features = [
+  { icon: Play, title: "Reels & Shorts Blocker", text: "Step out of the short-video loop with supported Android blocking tools.", badge: "Android", href: "/reel-blocker", action: "Explore Reel Blocker", art: "block-reels.webp" },
+  { icon: LockKeyhole, title: "App Limits", text: "Set boundaries around distracting apps with supported platform controls.", badge: "Android · Android TV", href: "/yourhour-features", action: "Explore App Limits", art: "phoneaddiction_dashboard.webp" },
+  { icon: BarChart3, title: "Screen Time Reports", text: "See your usage patterns in available daily, weekly, and detailed reports.", badge: "Android · iOS", href: "/yourhour-ios", action: "Explore Reports", art: "ios-report-frame.webp" },
+  { icon: Moon, title: "Focus Tools", text: "Make room for more intentional screen time with supported focus tools.", badge: "Android · iOS", href: "/yourhour-features", action: "Explore Focus Features", art: "mindful-pause.webp" },
+  { icon: ShieldCheck, title: "Android TV Parental Controls", text: "Set supported TV app limits and build healthier viewing routines together.", badge: "Android TV", href: "/yourhour-tv", action: "Explore TV Controls", art: "tv-pin.webp" },
+  { icon: Target, title: "Screen Time Tracking", text: "Understand your screen habits and monitor activity on supported devices.", badge: "Android · iOS · Android TV", href: "/yourhour-features", action: "Explore Tracking", art: "phoneaddiction_reports.webp" },
+];
+
+function StoreLink({ platform, location, children, className = "" }: { platform: "android" | "ios"; location: string; children: React.ReactNode; className?: string }) {
+  return <a href={getStoreUrl(platform, "/", location)} onClick={() => trackStoreClick(platform, location)} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+}
+
+function SectionIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+  return <div className="max-w-3xl">
+    <p className="yh-eyebrow text-cyan-400">{eyebrow}</p>
+    <h2 className="mt-4 text-4xl font-semibold leading-[1.13] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.5rem]">{title}</h2>
+    {description && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">{description}</p>}
+  </div>;
+}
 
 export default function WebsiteHomePage() {
-  const [isSticky, setIsSticky] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const [yoraMessageIndex, setYoraMessageIndex] = useState(-1);
+  const yoraSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const hash = window.location.hash;
-    if (!hash) return;
-    const id = hash.replace("#", "");
-    if (!id) return;
-
-    let attempts = 0;
-    const maxAttempts = 10;
-    const tryScroll = () => {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-      if (attempts < maxAttempts) {
-        attempts += 1;
-        requestAnimationFrame(tryScroll);
-      }
-    };
-
-    tryScroll();
+    const onScroll = () => setShowTop(window.scrollY > 900);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsSticky(window.scrollY > 100);
+    let frame = 0;
+    let stepTimer: number | undefined;
+    let visibleIndex = -1;
+    let targetIndex = -1;
+    let holdUntil = 0;
+    let lastTouchY = 0;
+
+    const stepTowardTarget = () => {
+      stepTimer = undefined;
+      if (visibleIndex === targetIndex) return;
+      visibleIndex += visibleIndex < targetIndex ? 1 : -1;
+      holdUntil = visibleIndex === 2 ? window.performance.now() + 700 : 0;
+      setYoraMessageIndex(visibleIndex);
+      stepTimer = window.setTimeout(stepTowardTarget, 520);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const holdForwardScroll = (delta: number) => {
+      const section = yoraSectionRef.current;
+      if (!section || delta <= 0 || (visibleIndex === 2 && window.performance.now() >= holdUntil)) return false;
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top >= window.innerHeight || bounds.bottom <= 0) return false;
+      const scrollDistance = Math.max(section.offsetHeight - window.innerHeight, 1);
+      const stopY = window.scrollY + bounds.top + scrollDistance * 0.78;
+      if (window.scrollY + delta < stopY) return false;
+      targetIndex = 2;
+      if (stepTimer === undefined) stepTowardTarget();
+      if (window.scrollY < stopY - 1) window.scrollTo({ top: stopY, behavior: "smooth" });
+      return true;
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.shiftKey) return;
+      const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+      if (holdForwardScroll(pixels)) event.preventDefault();
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      lastTouchY = event.touches.length === 1 ? event.touches[0].clientY : 0;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return;
+      const nextY = event.touches[0].clientY;
+      const delta = lastTouchY - nextY;
+      lastTouchY = nextY;
+      if (holdForwardScroll(delta)) event.preventDefault();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, button, a, [contenteditable='true']"))) return;
+      const delta = event.key === "End" ? Number.POSITIVE_INFINITY : event.key === "PageDown" || event.key === " " ? window.innerHeight : event.key === "ArrowDown" ? 80 : 0;
+      if (holdForwardScroll(delta)) event.preventDefault();
+    };
+
+    const updateMessage = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const section = yoraSectionRef.current;
+        if (!section) return;
+        const sectionBounds = section.getBoundingClientRect();
+        const scrollDistance = Math.max(section.offsetHeight - window.innerHeight, 1);
+        const progress = Math.min(1, Math.max(0, -sectionBounds.top / scrollDistance));
+        const nextIndex = progress < 0.1 ? -1 : progress < 0.4 ? 0 : progress < 0.7 ? 1 : 2;
+        targetIndex = nextIndex;
+        if (stepTimer === undefined) stepTowardTarget();
+      });
+    };
+    updateMessage();
+    window.addEventListener("scroll", updateMessage, { passive: true });
+    window.addEventListener("resize", updateMessage);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", updateMessage);
+      window.removeEventListener("resize", updateMessage);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
+      if (frame) window.cancelAnimationFrame(frame);
+      if (stepTimer !== undefined) window.clearTimeout(stepTimer);
+    };
   }, []);
 
-  return (
-    <main className="font-sans text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 scroll-smooth mx-auto">
-      <GlobalStyles />
-      <Hero />
-      <LogoTicker />
-      <TrustedBySection />
-      <PlatformSection />
-      <DashboardFeatures />
-      <AIDetoxCoachSection />
-      <AddictionScale />
-      <Challenges />
-      <TestimonialsSection />
-      <Stories />
-      <MindefyPromo />
-      <BlogSection />
-      {/* <MindfulNestChatbot /> */}
-      {/* Scroll to Top Button */}
-      {isSticky && (
-        <button
-          type="button"
-          aria-label="Scroll to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-2 right-2 w-10 h-10 cursor-pointer bg-slate-800 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#00BCD4] transition-all z-[99] text-4xl border border-slate-700"
-        >
-          <span className="text-2xl">↑</span>
-        </button>
-      )}
-    </main>
-  );
+  return <main className="yh-home overflow-x-clip bg-slate-950 text-white selection:bg-cyan-500/30">
+    <section id="top" className="relative isolate overflow-x-clip bg-slate-950 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:min-h-[min(900px,100svh)] lg:pb-20 lg:pt-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_77%_34%,rgba(0,188,212,.16),transparent_32%),radial-gradient(circle_at_10%_5%,rgba(74,111,173,.13),transparent_40%)]" />
+      <div className="yh-orbit pointer-events-none absolute -right-64 top-0 h-[780px] w-[780px] rounded-full border border-white/5" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-8">
+        <div className="relative z-10 min-w-0 max-w-2xl">
+          <div className="yh-eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-cyan-400"><Sparkles className="h-4 w-4" aria-hidden="true" /> Digital wellbeing for every screen</div>
+          <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take control of your <span className="text-cyan-400">screen time.</span><br />Reclaim your life.</h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Understand your screen habits, reduce distractions, and build a healthier relationship with technology. Whether you use Android, iPhone, or Android TV, make every hour more meaningful.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <StoreLink platform="android" location="home_hero" className="yh-button-primary">Download for Android <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></StoreLink>
+            <StoreLink platform="ios" location="home_hero" className="yh-button-secondary">Download for iPhone <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></StoreLink>
+            <Link href="/yourhour-tv" className="yh-button-secondary">Explore Android TV <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm text-slate-400">
+            <span className="flex items-center gap-2"><span className="flex -space-x-1 text-cyan-400"><Smartphone className="h-4 w-4" /><Monitor className="h-4 w-4" /><Tv className="h-4 w-4" /></span> Android · iPhone · Android TV</span>
+            <a href="#reviews" className="inline-flex items-center gap-1.5 text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 hover:text-white">See what users say <ArrowRight className="h-3.5 w-3.5" /></a>
+          </div>
+        </div>
+        <div className="yh-hero-art relative mx-auto h-[min(100vw,390px)] w-full max-w-[690px] sm:h-[500px] lg:h-[clamp(430px,42vw,540px)]" aria-label="YourHour on Android, iPhone, and Android TV">
+          <div className="absolute left-[8%] top-[12%] h-[73%] w-[73%] rounded-full bg-cyan-500/15 blur-[65px]" />
+          <div className="yh-art-tv absolute bottom-[4%] right-0 w-[83%] drop-shadow-[0_40px_55px_rgba(0,0,0,.65)]"><Image src={`${img}tv-hero.webp`} alt="YourHour dashboard on Android TV" width={960} height={570} className="h-auto w-full" priority /></div>
+          <div className="yh-art-ios absolute right-[2%] top-[3%] w-[30%] rotate-[9deg] drop-shadow-[0_30px_35px_rgba(0,0,0,.75)]"><Image src={`${img}ios-landing-dashboard.webp`} alt="YourHour screen time dashboard on iPhone" width={296} height={592} className="h-auto w-full" priority /></div>
+          <div className="yh-art-android absolute bottom-[1%] left-[10%] w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[3%] lg:left-[1%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} className="h-auto w-full" priority /></div>
+          <div className="absolute bottom-[3%] right-[1%] rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</div>
+        </div>
+      </div>
+    </section>
+
+    <LogoTicker />
+    <TrustedBySection />
+
+    <section id="problem" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="The digital distraction problem" title="Ever wonder where your time goes?" description="A quick scroll turns into an hour. One notification becomes another distraction. Before you know it, time meant for important things has disappeared." />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {problems.map((item) => <article key={item.title} className="group relative min-h-[310px] overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-900 p-7 shadow-xl shadow-black/10 transition-transform duration-300 hover:-translate-y-1 hover:border-cyan-500/30 sm:last:col-span-2 sm:p-8 lg:last:col-span-1">
+            <div className={`absolute inset-0 bg-gradient-to-br ${item.glow} to-transparent opacity-80`} />
+            <div className="relative flex h-full flex-col">
+              <div className="flex items-start justify-between"><span className="rounded-full bg-cyan-500/10 p-5 text-cyan-400 transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105"><item.icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" /></span><span className="text-sm font-semibold text-slate-500">{item.number} / 03</span></div>
+              <div className="mt-auto pt-16"><h3 className="text-2xl font-semibold tracking-tight text-white">{item.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{item.text}</p></div>
+            </div>
+          </article>)}
+        </div>
+        <p className="mt-14 text-center text-2xl font-medium tracking-tight text-white sm:text-3xl">Your time is valuable. <span className="text-cyan-400">It&apos;s time to take it back.</span></p>
+      </div>
+    </section>
+
+    <section id="solution" className="scroll-mt-24 relative bg-slate-900 px-5 pb-12 pt-24 sm:px-8 lg:pb-16 lg:pt-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Meet YourHour" title="A smarter way to build healthier digital habits." description="YourHour helps you understand how you spend time on your devices and gives you tools to make more intentional choices. Start with awareness and build from there." />
+        <div className="relative mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="pointer-events-none absolute left-[12%] right-[12%] top-9 hidden border-t border-dashed border-cyan-500/30 xl:block" />
+          {pillars.map((step) => <article key={step.title} className="relative rounded-[1.7rem] border border-slate-700 bg-slate-800/60 p-6 transition-colors hover:bg-slate-800">
+            <div className="mb-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400 ring-8 ring-slate-900"><step.icon className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" /></div>
+            <span className="text-xs font-bold tracking-[.2em] text-cyan-400">{step.number}</span><h3 className="mt-2 text-2xl font-semibold">{step.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{step.text}</p>
+          </article>)}
+        </div>
+        <Link href="/yourhour-features" className="mt-10 inline-flex items-center gap-2 font-semibold text-cyan-400 transition hover:gap-3 hover:text-white">Explore YourHour features <ArrowRight className="h-4 w-4" /></Link>
+      </div>
+    </section>
+
+    <section id="features" className="scroll-mt-24 bg-slate-900 px-5 pb-24 pt-12 sm:px-8 lg:pb-32 lg:pt-16">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Powerful features" title="Everything you need for better digital wellbeing." description="Explore tools to understand your screen time, manage distractions, and build healthier habits. Availability depends on your device." />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => <article key={feature.title} className="group flex flex-col overflow-hidden rounded-[1.8rem] border border-slate-700 bg-slate-800 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_20px_50px_rgba(0,0,0,.18)]">
+            <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-8 pt-6"><Image src={`${img}${feature.art}`} alt="" width={430} height={310} className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-105" /></div>
+            <div className="flex flex-1 flex-col p-6 sm:p-7"><span className="mb-4 w-fit rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400">{feature.badge}</span><div className="flex items-center gap-3"><feature.icon className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3></div><p className="mt-3 leading-relaxed text-slate-400">{feature.text}</p><Link href={feature.href} className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-cyan-400 transition hover:gap-3 hover:text-white">{feature.action} <ArrowRight className="h-4 w-4" /></Link></div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="yora" ref={yoraSectionRef} className="yh-yora-story" aria-labelledby="yora-title">
+      <div className="yh-yora-sticky">
+        <div className="yh-yora-heading">
+          <p>Well, this is awkward.</p>
+          <h2 id="yora-title">Hey, I&apos;m Yora.</h2>
+        </div>
+        <div className="yh-yora-scene">
+          <div className="yh-yora-aura" aria-hidden="true" />
+          <div className="yh-yora-character">
+            <Image src={`${img}yora-section.png`} alt="YORA, YourHour's friendly digital wellbeing character" width={462} height={501} className="yh-yora-float block h-full w-full object-contain" />
+          </div>
+          <div className="yh-yora-message-layer" aria-live="polite" aria-atomic="true">
+            {yoraMessages.map((message, index) => (
+              <p
+                key={message}
+                className={`yh-yora-message yh-yora-message-${index + 1} ${index <= yoraMessageIndex ? "is-visible" : ""}`}
+                aria-hidden={index > yoraMessageIndex}
+              >
+                {message}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AddictionScale />
+
+    <section id="use-cases" className="scroll-mt-24 bg-slate-900 px-5 py-24 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Made for real life" title="Find more time for what matters to you." description="There is no single way to use your screen more thoughtfully. Start with the moment you want back." />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[{ icon: BookOpen, title: "For study", text: "Notice the quick checks that break your concentration and protect time for learning." }, { icon: WandSparkles, title: "For focus", text: "Create a little more space between distractions and the work you care about." }, { icon: Tv, title: "For family time", text: "Set clearer boundaries for shared viewing with YourHour on Android TV." }].map((useCase) => <article key={useCase.title} className="rounded-[1.8rem] border border-slate-700 bg-slate-800 p-8 text-white transition-colors hover:border-cyan-500/40 sm:last:col-span-2 lg:last:col-span-1"><useCase.icon className="h-10 w-10 text-cyan-400" strokeWidth={1.5} aria-hidden="true" /><h3 className="mt-9 text-2xl font-semibold">{useCase.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{useCase.text}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <div id="reviews" className="scroll-mt-24"><TestimonialsSection /></div>
+
+    <section id="platforms" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Your device, your journey" title="Find the right YourHour for your screen." description="Each platform has its own set of tools. Explore the details for your device, then choose the app that fits your needs." />
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {[{ label: "Android", title: "YourHour for Android", text: "Track screen time, review reports, set limits, and explore supported distraction controls.", image: "phoneaddiction_dashboard.webp", href: "/yourhour-features", action: "Explore Android features" }, { label: "iPhone", title: "YourHour for iOS", text: "See your screen habits and explore the focus and reporting tools available for iPhone.", image: "ios-landing-dashboard.webp", href: "/yourhour-ios", action: "Explore iPhone features" }, { label: "Android TV", title: "YourHour for Android TV", text: "Manage supported TV app limits and make shared viewing more intentional.", image: "tv-hero.webp", href: "/yourhour-tv", action: "Explore TV features" }].map((platform) => <article key={platform.label} className="group flex flex-col overflow-hidden rounded-[1.8rem] border border-slate-700 bg-slate-900"><div className="flex h-52 items-end justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-7 pt-6"><Image src={`${img}${platform.image}`} alt="" width={400} height={350} className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105" /></div><div className="flex flex-1 flex-col p-7"><span className="text-xs font-bold uppercase tracking-[.2em] text-cyan-400">{platform.label}</span><h3 className="mt-3 text-2xl font-semibold">{platform.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{platform.text}</p><Link href={platform.href} className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-cyan-400 hover:text-white">{platform.action} <ArrowRight className="h-4 w-4" /></Link></div></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="download" className="scroll-mt-24 relative overflow-hidden bg-slate-900 px-5 py-24 text-center text-white sm:px-8 lg:py-32">
+      <div className="pointer-events-none absolute -bottom-56 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[90px]" />
+      <div className="relative mx-auto max-w-3xl"><p className="yh-eyebrow text-cyan-400">Make this hour yours</p><h2 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-[-.05em] sm:text-5xl lg:text-6xl">A healthier relationship with your screen starts here.</h2><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400">Choose your device and begin with one small, meaningful change.</p><div className="mt-9 flex flex-wrap items-center justify-center gap-4"><StoreLink platform="android" location="home_bottom" className="relative inline-flex h-14 w-[188px] items-center justify-center overflow-hidden rounded-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><Image src={`${img}play-store.png`} alt="Get YourHour on Google Play" width={646} height={250} className="absolute left-1/2 top-1/2 h-[83.33px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2" /></StoreLink><StoreLink platform="ios" location="home_bottom" className="inline-flex h-14 w-[188px] items-center justify-center rounded-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><Image src={`${img}app-store.png`} alt="Get YourHour on the App Store" width={498} height={167} className="h-14 w-auto" /></StoreLink><Link href="/yourhour-tv" className="yh-button-secondary">Explore Android TV <ArrowRight className="h-4 w-4" /></Link></div></div>
+    </section>
+
+    <BlogSection />
+
+    {showTop && <button type="button" aria-label="Scroll to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-white shadow-xl transition hover:bg-cyan-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><ArrowUpRight className="h-5 w-5 -rotate-45" /></button>}
+  </main>;
 }

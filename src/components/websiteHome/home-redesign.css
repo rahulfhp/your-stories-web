@@ -1,0 +1,77 @@
+.yh-home { scroll-behavior: smooth; }
+.yh-home section[id] { scroll-margin-top: 6rem; }
+.yh-home #impact > .container { max-width: 80rem; }
+.yh-eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.yh-button-primary, .yh-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.15rem; padding: .8rem 1.15rem; border-radius: 999px; font-size: .875rem; font-weight: 700; line-height: 1.2; text-align: center; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+.yh-button-primary:hover, .yh-button-secondary:hover { transform: translateY(-2px); }
+.yh-button-primary:focus-visible, .yh-button-secondary:focus-visible { outline: 2px solid #00bcd4; outline-offset: 3px; }
+.yh-button-primary { background: #00bcd4; color: #020617; }
+.yh-button-primary:hover { background: #fff; }
+.yh-button-secondary { border: 1px solid rgba(103,232,249,.35); background: rgba(255,255,255,.04); color: #f0fbfa; }
+.yh-button-secondary:hover { border-color: #00bcd4; background: rgba(255,255,255,.1); }
+.yh-yora-story { position: relative; height: 240svh; background: radial-gradient(circle at 50% 48%, rgba(8, 145, 178, .15), transparent 36%), #020617; color: #f8fafc; }
+.yh-yora-sticky { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; align-items: center; overflow: hidden; padding: clamp(6.5rem, 12vh, 8rem) clamp(1.25rem, 4vw, 4rem) clamp(1rem, 3vh, 2rem); }
+.yh-yora-heading { position: relative; z-index: 2; flex: none; text-align: center; }
+.yh-yora-heading p { color: #22d3ee; font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.yh-yora-heading h2 { margin-top: 1.35rem; color: #f8fafc; font-size: clamp(3rem, 5.8vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; }
+.yh-yora-scene { position: relative; width: min(100%, 1200px); flex: 1; min-height: 0; margin-top: 1.5rem; }
+.yh-yora-aura { position: absolute; top: 7%; left: 50%; width: 38%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: rgba(70, 210, 222, .2); filter: blur(64px); pointer-events: none; }
+.yh-yora-character { position: absolute; z-index: 2; top: 5%; left: 50%; width: min(36%, 440px); height: min(84%, 29rem); transform: translateX(-50%); filter: drop-shadow(0 20px 26px rgba(25, 157, 179, .16)); }
+.yh-yora-message-layer { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.yh-yora-message { position: absolute; width: min(28%, 340px); margin: 0; padding: 1rem 1.3rem; border: 1px solid #334155; border-radius: 1.15rem; background: rgba(30, 41, 59, .96); box-shadow: 0 22px 38px rgba(0, 0, 0, .22); color: #f1f5f9; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.5; opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .42s ease, transform .42s cubic-bezier(.2, .7, .2, 1); }
+.yh-yora-message.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.yh-yora-message-1 { top: 20%; left: 0; }
+.yh-yora-message-2 { top: 38%; right: 0; }
+.yh-yora-message-3 { right: 7%; bottom: 7%; }
+@media (max-width: 900px) {
+  .yh-yora-sticky { padding-top: max(6.5rem, 11vh); }
+  .yh-yora-heading h2 { font-size: clamp(2.7rem, 7vw, 4rem); }
+  .yh-yora-character { top: 3%; width: min(56%, 360px); }
+}
+@media (max-width: 640px) {
+  .yh-yora-story { height: 225svh; }
+  .yh-yora-sticky { padding-right: 1rem; padding-left: 1rem; }
+  .yh-yora-heading p { font-size: .65rem; }
+  .yh-yora-heading h2 { margin-top: 1rem; font-size: clamp(2.5rem, 9vw, 3.2rem); }
+  .yh-yora-scene { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; row-gap: .5rem; margin-top: 1rem; padding-bottom: clamp(2.75rem, 7svh, 3.5rem); }
+  .yh-yora-character { position: relative; top: auto; left: auto; grid-row: 2; justify-self: center; width: min(70%, 300px); height: 100%; transform: none; }
+  .yh-yora-message-layer { display: contents; }
+  .yh-yora-message { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: min(86%, 20rem); padding: .6rem .85rem; font-size: .9rem; line-height: 1.3; }
+  .yh-yora-message-1 { grid-row: 1; justify-self: start; }
+  .yh-yora-message-2 { grid-row: 3; justify-self: end; }
+  .yh-yora-message-3 { grid-row: 4; justify-self: start; }
+}
+@media (max-height: 650px) {
+  .yh-yora-sticky { padding-top: 4.75rem; padding-bottom: .75rem; }
+  .yh-yora-heading h2 { margin-top: .5rem; font-size: clamp(2rem, 5vw, 3rem); }
+  .yh-yora-scene { margin-top: .5rem; }
+}
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .yh-yora-sticky { padding-top: 3.5rem; padding-bottom: .5rem; }
+  .yh-yora-heading p { font-size: .55rem; }
+  .yh-yora-heading h2 { margin-top: .2rem; font-size: clamp(1.65rem, 5vw, 2.25rem); }
+  .yh-yora-scene { display: block; margin-top: .25rem; padding-bottom: 0; }
+  .yh-yora-character { position: absolute; top: 5%; left: 50%; width: min(30%, 200px); height: 80%; transform: translateX(-50%); }
+  .yh-yora-message-layer { position: absolute; inset: 0; display: block; padding: 0; }
+  .yh-yora-message { position: absolute; width: min(28%, 220px); padding: .45rem .6rem; font-size: .75rem; line-height: 1.25; }
+  .yh-yora-message-1 { top: 5%; right: auto; bottom: auto; left: 0; }
+  .yh-yora-message-2 { top: 20%; right: 0; bottom: auto; left: auto; }
+  .yh-yora-message-3 { top: auto; right: auto; bottom: 0; left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yh-home .animate-scroll { animation: yh-testimonials-scroll 25s linear infinite; }
+  .yh-art-android { animation: yh-android-float 7s ease-in-out infinite; }
+  .yh-art-ios { animation: yh-ios-float 8s ease-in-out infinite; }
+  .yh-art-tv { animation: yh-tv-float 9s ease-in-out infinite; }
+  .yh-yora-float { animation: yh-yora-float 6s ease-in-out infinite; }
+}
+@keyframes yh-testimonials-scroll { to { transform: translateX(-50%); } }
+@keyframes yh-android-float { 0%, 100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-12px) rotate(-7deg); } }
+@keyframes yh-ios-float { 0%, 100% { transform: translateY(0) rotate(9deg); } 50% { transform: translateY(-14px) rotate(7deg); } }
+@keyframes yh-tv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes yh-yora-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (max-width: 640px) { .yh-home .yh-hero-art { height: min(100vw, 390px); } }
+@media (prefers-reduced-motion: reduce) {
+  .yh-home .animate-scroll { animation: none; }
+  .yh-yora-message { transition: none; }
+}
