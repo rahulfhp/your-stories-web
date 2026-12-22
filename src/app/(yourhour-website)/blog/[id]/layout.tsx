@@ -27,7 +27,7 @@ export async function generateMetadata({
       description: blog.description,
       url: canonicalUrl,
       siteName: "YourHour",
-      images: [{ url: imageUrl, alt: blog.title }],
+      images: [{ url: imageUrl, alt: blog.imageAlt || blog.title }],
     },
     twitter: {
       card: "summary_large_image",

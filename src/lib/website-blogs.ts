@@ -3,6 +3,7 @@ export interface Blogs {
     id: number;
     category: string;
     image: string;
+    imageAlt?: string;
     author: string;
     title: string;
     date: string;
@@ -19,6 +20,9 @@ export function getBlogAuthorAvatar(author: string): string | null {
     if (normalizedAuthor === "shivam soni") {
         return "/yourhour-website-img/your-hour-team/shivam.jpeg";
     }
+    if (normalizedAuthor === "lakhan panwar") {
+        return "/yourhour-website-img/your-hour-team/lakhan.png";
+    }
     return normalizedAuthor === "yora" ? "/yourhour-website-img/blog/yora.png" : null;
 }
 
@@ -29,6 +33,9 @@ export function getBlogAuthorAvatarStyle(author: string) {
     }
     if (normalizedAuthor === "shivam soni") {
         return { objectPosition: "center 10%", transform: "scale(3)", transformOrigin: "51% 15%" };
+    }
+    if (normalizedAuthor === "lakhan panwar") {
+        return { objectPosition: "center", transform: "scale(1.35)", transformOrigin: "center top" };
     }
     return undefined;
 }
@@ -44,10 +51,22 @@ export function getBlogAuthorProfile(author: string): string | null {
     if (normalizedAuthor === "shivam soni") {
         return "https://www.linkedin.com/in/shivam-soni-803068118/";
     }
+    if (normalizedAuthor === "lakhan panwar") {
+        return "https://www.linkedin.com/in/lakhan-panwar-5b3138208/";
+    }
     return null;
 }
 
 export const blogs: Blogs[] = [
+    {
+        id: 16,
+        category: "2026",
+        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.png",
+        imageAlt: "5 Best App Blockers for Students",
+        author: "Lakhan Panwar",
+        title: "5 Best App Blockers for Students in 2027 to Reclaim Focus",
+        date: "December 22, 2026",
+    },
     {
         id: 15,
         category: "2026",
@@ -214,6 +233,7 @@ export interface Blog {
     date: string;
     category: string;
     image: string;
+    imageAlt?: string;
     description?: string;
     keywords?: string[];
     sections: BlogSection[];
@@ -1798,6 +1818,71 @@ export const blogData: BlogData = {
             {"type":"text","content":"Because, you might need Instagram for your friends, YouTube for learning and Facebook for staying connected. The problem isn't always the app itself. Sometimes, it's one particular feature that keeps pulling you back."},
             {"type":"text","content":"Start by identifying which short-video feed takes up most of your time. Choose a restriction that works with your phone, configure it and see how much difference it makes."},
             {"type":"text","content":"And the next time you open Instagram to reply to a message, maybe you'll actually get around to replying before the next 20 Reels find you."},
+        ],
+    },
+    16: {
+        id: 16,
+        title: "5 Best App Blockers for Students in 2027 to Reclaim Focus",
+        author: "Lakhan Panwar",
+        date: "December 22, 2026",
+        category: "2026",
+        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.png",
+        imageAlt: "5 Best App Blockers for Students",
+        description: "Compare the 5 best app blockers for students in 2027. Find tools with Strict Mode, study schedules, Reels and Shorts blocking, and screen-time reports.",
+        keywords: ["Best App Blockers for Students", "App Blockers for Students", "Short Video Blocker", "Reels blocker app"],
+        sections: [
+            {"type":"text","content":"You sit down to study at 9 AM. By 9:15, you've checked WhatsApp, watched three Instagram Reels and opened YouTube for a lecture. Somehow, an hour later, you're watching a video about someone's morning routine."},
+            {"type":"text","content":"Your books are still open. Your study session, however, has gone somewhere else."},
+            {"type":"text","content":"If you're preparing for JEE, NEET, UPSC, or any competitive examination, you already know that consistency matters more than occasional bursts of motivation. And simply switching off your phone isn't always practical. You might need WhatsApp for study groups, Instagram for updates from creators and communities, YouTube for lectures, Google for research, or Telegram for exam updates."},
+            {"type":"text","content":"That's where reels blocker app can help."},
+            {"type":"text","content":"In this guide, we'll compare the 5 best app blockers for students in 2027, looking at blocking strength, scheduling, Strict Mode, short-video restrictions, usage reports, and device compatibility. We'll also show you how to build a practical study-day setup for JEE, NEET, and UPSC preparation."},
+            {"type":"heading","content":"The 5 Best App Blockers for Students at a Glance"},
+            {"type":"table","headers":["App","Best for","Platforms","Blocks only Reels/Shorts?","Lock strength","Scheduling","Cost"],"rows":[["YourHour","Mobile reel and shorts-video control","Android","Yes","Strict Mode, Lock my settings","Up to 3 blocked windows per app","Free tracking; Pro for blocking (free trial via short ad)"],["AppBlock","Flexible locks on any phone","Android, iPhone","Yes, but Seleective","Strict Mode (PIN, charger, timer, cooldown, approval)","By time, location or Wi-Fi","Free to download"],["Opal","iPhone users","iPhone, Android, macOS","No dedicated feed-level blocking ","Deep Focus (Pro)","Scheduled sessions","Free tier; Pro $99.99/year, Team Pro available"],["Forest","A gentle, gamified nudge","iOS, Android, browser","No dedicated feed-level blocking ","None (your tree withers)","Timer sessions, Time Guard","One-time purchase, around $4 in the US"],["Freedom","Cross-device blocking ","Android, iOS, Windows, Mac, Chromebook, Linux","No dedicated feed-level blocking ","Locked Mode ","Recurring schedules with Premium ","Free & Premium Subscription"]]},
+            {"type":"heading","content":"1. YourHour: Best for Blocking Reels and Shorts Without Blocking Entire Apps","links":[{"text":"YourHour","href":"https://www.yourhourapp.com/"}]},
+            {"type":"text","content":"Most reels blocker app force a choice: block YouTube and lose your lectures, or keep it and lose your evening. YourHour’s Reel Blocker is built for that exact problem. It targets YouTube Shorts, Instagram Reels (including Instagram Lite), Snapchat Spotlight, and Facebook Reels, while regular YouTube videos and Instagram messages keep working.","links":[{"text":"Reel Blocker","href":"https://www.yourhourapp.com/reel-blocker"}]},
+            {"type":"text","content":"What stands out for exam prep:"},
+            {"type":"list","items":["Selective blocking: each supported app has its own mode: Block, Daily limit, Nudge or Just track. For Block, you choose how many short videos can play first (none, 1, 2, 3 or 5).","Scheduling: set blocked hours all day or in up to three windows per app, such as morning revision, an evening study block and bedtime.","Lock strength: Strict Mode locks an app once its daily usage limit is reached, preventing further access under the active restriction. Lock My Settings adds another layer of control by freezing your blocking rules for 1, 3 or 7 days. Any change that makes your restrictions less strict is delayed by up to 24 hours.","Reports: you can see short videos blocked and watched, time spent, a seven-day chart by app, week-on-week comparisons and estimated time saved. A weekly plan can lower your daily limit by 10% each week.","A block screen you write yourself: add a reason of up to 80 characters and an app to open instead, such as your notes or a PDF reader."]},
+            {"type":"subheading","content":"Limitations"},
+            {"type":"list","items":["The dedicated Short Video Blocker described here is an Android feature.","Students who primarily need advanced laptop and desktop website blocking may prefer a desktop-focused tool.","Some advanced blocking features require Pro access."]},
+            {"type":"text","content":"Best for: Android users preparing for JEE, NEET, UPSC or boards who need YouTube for lectures and Instagram for study groups, but not for Reels."},
+            {"type":"heading","content":"2. AppBlock: Best for Strict Study Schedules and Custom Blocking Rules","links":[{"text":"AppBlock","href":"https://appblock.app/"}]},
+            {"type":"text","content":"AppBlock is a strong option if you want your phone to follow a predefined study timetable rather than relying on you to activate restrictions manually."},
+            {"type":"text","content":"It offers several ways to decide when applications and websites should be blocked."},
+            {"type":"text","content":"What stands out:"},
+            {"type":"list","items":["Strict Mode: prevents you from editing or disabling active restrictions. Depending on the selected configuration, it can also restrict uninstalling the app or accessing certain device settings. It offers different unlocking conditions, including PIN, timer, cooldown, charger, and approval-based options.","Flexible Scheduling: you can create schedules based on specific days and time windows, daily or hourly usage limits, number of application launches, and location & Wi-Fi conditions.","Selective Content Blocking: supports blocking specific short-form content on Android, including Instagram Reels and YouTube Shorts. ","Usage Insights: helps you understand app and website usage, focus patterns, pickups, and changes in your habits over time."]},
+            {"type":"subheading","content":"Limitations"},
+            {"type":"list","items":["The number of schedules and available restrictions varies between free and Premium plans.","Some advanced Strict Mode options require Premium.","Its feature availability and blocking behaviour differ between Android and iOS."]},
+            {"type":"text","content":"Best for: Students who need structured study schedules and stronger restrictions across multiple apps and websites."},
+            {"type":"heading","content":"3. Opal: Best for iPhone Users","links":[{"text":"Opal","href":"https://opalapp.com/"}]},
+            {"type":"text","content":"If you're an iPhone user, Opal is worth considering. It focuses on helping you create distraction-free periods and build more consistent screen-time habits. It also offers scheduled blocks, daily app and website limits and a focus score."},
+            {"type":"text","content":"What stands out:"},
+            {"type":"list","items":["Focus Sessions: you can start focus sessions to restrict selected applications and websites during dedicated study periods.","Deep Focus: provides a stronger level of restriction. It is designed to prevent you from cancelling or bypassing an active focus session.","Schedules and App Limits: organise your restrictions around daily routines, set recurring focus periods, and establish limits for distracting applications.","Focus Reports: get information about screen time and focus activity, helping you understand whether your restrictions are improving your habits."]},
+            {"type":"subheading","content":"Limitations"},
+            {"type":"list","items":["Some advanced features, including stronger focus controls, are paid.","Feature availability differs between iOS and Android.","It is primarily focused on application-level restrictions rather than being a dedicated short-video blocker."]},
+            {"type":"text","content":"Best for: iPhone users who want a polished experience and a hard lock, and can afford Pro or the student discount."},
+            {"type":"heading","content":"4. Forest: Best for Gamified Focus Sessions","links":[{"text":"Forest","href":"https://www.forestapp.cc/"}]},
+            {"type":"text","content":"Forest takes a slightly different approach to productivity. Instead of simply blocking distracting apps, it turns your study sessions into a game. You plant a virtual tree when you start focusing, and it grows as long as you stay away from distracting applications. Leave your focus session to use a restricted app, and your tree withers."},
+            {"type":"text","content":"For students who struggle with motivation, this small visual reward can make sticking to a study routine more engaging."},
+            {"type":"text","content":"What stands out:"},
+            {"type":"list","items":["Gamified Focus Timer: Set a study duration and grow virtual trees as you complete your focus sessions. Over time, your sessions create a visual forest representing your productivity.","Time Guard: Schedule app-blocking windows for specific times of the day, such as coaching hours, revision sessions or bedtime.","Personalised Allowlist: Keep essential study applications accessible while restricting distracting ones. Custom allowlists and additional controls depend on the plan.","Focus Reports: Track your focus sessions through weekly, monthly and yearly statistics. You can also organise sessions using custom tags such as JEE Preparation, Revision or Mock Tests.","Plant Together: Invite friends or study partners to join a shared focus session. If someone leaves, the group's virtual tree withers."]},
+            {"type":"subheading","content":"Limitations"},
+            {"type":"list","items":["Forest is primarily designed around focus sessions and app-level restrictions, rather than selectively blocking Instagram Reels or YouTube Shorts.","Its gamified approach works best for students who respond to visual rewards and motivation.","Some advanced features, including custom allowlists and additional scheduling controls, require an upgrade."]},
+            {"type":"text","content":"Best for: Students who want to build consistent study habits through gamified focus sessions, scheduled app restrictions and group accountability."},
+            {"type":"heading","content":"5. Freedom: Best for Blocking Distractions Across Multiple Devices","links":[{"text":"Freedom","href":"https://freedom.to/"}]},
+            {"type":"text","content":"Here's a familiar situation: you block Instagram on your phone, open your laptop to study, and spend the next half hour browsing distracting websites."},
+            {"type":"text","content":"Freedom is designed for people who need their restrictions to extend beyond one device."},
+            {"type":"text","content":"What stands out:"},
+            {"type":"list","items":["Cross-Device Blocking: supports multiple platforms, including Android, iOS, Windows, Mac, and ChromeOS.","Website and App Blocking: you can block distracting websites, applications, or even internet access during a focus session.","Scheduled Sessions: with Premium, you can create recurring schedules so your restrictions begin automatically.","Locked Mode: makes it harder to end an active session or change its restrictions before the session finishes."]},
+            {"type":"subheading","content":"Limitations"},
+            {"type":"list","items":["Advanced scheduling and Locked Mode require Premium.","It focuses on blocking applications and websites rather than selectively blocking individual short-video feeds.","Students who only need mobile app restrictions may find some of its cross-device features unnecessary."]},
+            {"type":"text","content":"Best for: Students who study on both phones and laptops and frequently switch between devices."},
+            {"type":"heading","content":"Sample Study Day: A JEE/NEET Setup with YourHour (Android)"},
+            {"type":"text","content":"Here’s an example setup for an aspirant who studies on YouTube and keeps Instagram for a study group. Adjust the times to your own routine."},
+            {"type":"table","headers":["Time","What you want","YourHour setting"],"rows":[["9 AM to 12 PM","Morning revision, no Reels","Reel Blocker on Instagram and YouTube: Block mode, 0 videos allowed, blocked window 9 AM to 12 PM"],["4 PM to 7 PM","Lectures on, Shorts off, DMs open","Same Block mode with a second window. YouTube lectures and Instagram messages stay open"],["10 PM to 7 AM","Protect your sleep","A third window for bedtime, across all supported apps"],["All day","Keep Instagram from taking over","A 30-minute daily limit on Instagram with Strict Mode, so the app locks when time is up"],["Before mock tests","No weak-moment changes","Lock my settings for 7 days. Changes that make blocking easier wait up to 24 hours"],["Emergencies","A little slack","1 unlock a day of 5 minutes, after a 10-second wait"]]},
+            {"type":"text","content":"Make the block screen work for you: write a reason such as “Chapter first, scroll later” and choose your notes or PDF app to open instead. That turns a blocked moment into a nudge towards what you meant to do."},
+            {"type":"heading","content":"Final Thoughts"},
+            {"type":"text","content":"Next time you open YouTube for one lecture, imagine that it plays the lecture, and only the lecture. That’s the whole idea behind a good reels blocker app: you keep the tools you need and lose the ones that eat your evenings."},
+            {"type":"text","content":"Pick the one that fits your phone, set it up before your next study block and give it a week. Your future exam-day self will thank you."},
         ],
     },
 };
