@@ -107,7 +107,7 @@ export default function BlogsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredBlogs.map((blog) => {
               const authorAvatar = getBlogAuthorAvatar(blog.author);
-              const showAvatarFrame = blog.id < 13 || blog.id > 15;
+              const showAvatarFrame = blog.id < 13;
               const showFullCover = blog.id >= 13;
               const blogHref = `/blog/${createBlogSlug(blog.title, blog.id)}`;
               const handleBlogClick = () =>
@@ -140,14 +140,23 @@ export default function BlogsPage() {
                 key={blog.id}
                 className="mb-4 transition-opacity duration-300 opacity-100"
               >
-                  <div className={`bg-slate-900 ${showFullCover ? "h-full" : "h-[26rem]"} rounded-lg shadow-lg shadow-black/20 border border-slate-800 overflow-hidden transition-transform hover:-translate-y-2 hover:border-[#00BCD4]/30`}>
+                  <div className="bg-slate-900 h-[26rem] rounded-lg shadow-lg shadow-black/20 border border-slate-800 overflow-hidden transition-transform hover:-translate-y-2 hover:border-[#00BCD4]/30">
                     <a href={blogHref} onClick={handleBlogClick} className="block overflow-hidden">
-                      <img
-                        src={blog.image}
-                        alt={blog.title}
-                        className={showFullCover ? "block w-full h-auto object-contain transition-transform hover:scale-105" : "w-full h-60 object-cover transition-transform hover:scale-105"}
-                        loading="lazy"
-                      />
+                      {showFullCover ? (
+                        <img
+                          src={blog.image}
+                          alt={blog.imageAlt || blog.title}
+                          className="block w-full h-auto max-h-60 object-fill transition-transform hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <img
+                          src={blog.image}
+                          alt={blog.imageAlt || blog.title}
+                          className="w-full h-60 object-cover transition-transform hover:scale-105"
+                          loading="lazy"
+                        />
+                      )}
                     </a>
                     <div className="p-6">
                       <a href={blogHref} onClick={handleBlogClick} className="flex items-center mb-4">

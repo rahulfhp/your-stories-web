@@ -57,14 +57,14 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
     case "heading":
       return (
         <h2 className="text-2xl md:text-3xl font-bold text-white mt-8 mb-4 font-montserrat">
-          {section.content}
+          {renderLinkedContent(section.content || "", section.links)}
         </h2>
       );
 
     case "subheading":
       return (
         <h3 className="text-xl md:text-2xl font-semibold text-slate-200 mt-6 mb-3 font-montserrat">
-          {section.content}
+          {renderLinkedContent(section.content || "", section.links)}
         </h3>
       );
 
@@ -210,7 +210,7 @@ export default function BlogDetailPage() {
   const blog = blogMatch?.blog;
   const authorAvatar = blog ? getBlogAuthorAvatar(blog.author) : null;
   const authorProfile = blog ? getBlogAuthorProfile(blog.author) : null;
-  const showAvatarFrame = !blog || blog.id < 13 || blog.id > 15;
+  const showAvatarFrame = !blog || blog.id < 13;
   const blogId = blogMatch?.id;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -320,7 +320,7 @@ export default function BlogDetailPage() {
           <div className="mb-8">
             <img
               src={blog.image}
-              alt={blog.title}
+              alt={blog.imageAlt || blog.title}
               className="w-full h-auto rounded-lg shadow-xl shadow-black/30"
               loading="lazy"
             />
