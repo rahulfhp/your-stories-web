@@ -123,8 +123,8 @@ const teamRoles = [
   },
   {
     title: "Senior Android Developer",
-    name: "Sourabh Patil",
-    description: "Sourabh builds Android experiences for phones and TVs. He has contributed to YourHour's Android and Android TV apps.",
+    name: "Saurabh Patil",
+    description: "Saurabh builds Android experiences for phones and TVs. He has contributed to YourHour's Android and Android TV apps.",
     image: "saurabh.jpeg",
     imagePosition: "center 20%",
     linkedInUrl: "https://www.linkedin.com/in/saurabh-patil-profile/",
@@ -341,18 +341,18 @@ export default function AboutPage() {
             <article className="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/70 hover:border-cyan-500/40 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:hover:-translate-y-1">
               <div className="flex items-center gap-5 border-b border-slate-800 p-6 sm:gap-7 sm:p-9">
                 <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-white sm:h-48 sm:w-48">
-                  <Image src={leadershipImage} alt="Mr. Rahul Purswani" fill sizes="(max-width: 640px) 112px, 192px" className="object-contain transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.02]" />
+                  <Image src={leadershipImage} alt="Rahul Purswani" fill sizes="(max-width: 640px) 112px, 192px" className="object-contain transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.02]" />
                 </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">Product Owner</span>
-                  <h3 className="mt-3 text-xl font-bold sm:text-2xl">Mr. Rahul Purswani</h3>
+                  <h3 className="mt-3 text-xl font-bold sm:text-2xl">Rahul Purswani</h3>
                 </div>
               </div>
               <div className="p-7 sm:p-9">
                 <p className="leading-7 text-slate-400">YourHour was created from Rahul&apos;s vision. He brings 22 years of product development experience across the UK, Middle East, Thailand and India, blending technology and infrastructure to build applications that help people live better lives.</p>
                 <p className="mt-4 leading-7 text-slate-400">The team at Mindefy Technologies brings that vision to life through thoughtful product work and a commitment to user experience.</p>
                 <div className="mt-6 flex justify-end">
-                  <a href={leadershipLinkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Mr. Rahul Purswani on LinkedIn" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:border-cyan-500/50 hover:text-[#00BCD4] transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00BCD4]">
+                  <a href={leadershipLinkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="Rahul Purswani on LinkedIn" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-300 hover:border-cyan-500/50 hover:text-[#00BCD4] transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00BCD4]">
                     <LinkedInIcon />
                   </a>
                 </div>

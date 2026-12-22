@@ -3,7 +3,7 @@ import "../../content-first-paint.css";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { blogData, BlogSection, getBlogAuthorAvatar, getBlogAuthorProfile } from "@/lib/website-blogs";
+import { blogData, BlogSection, getBlogAuthorAvatar, getBlogAuthorAvatarStyle, getBlogAuthorProfile } from "@/lib/website-blogs";
 import { PopularPosts } from "@/components/PopularBlogs";
 import { createSlugFromTitle, extractBlogIdFromSlug } from "@/lib/utils";
 
@@ -210,6 +210,7 @@ export default function BlogDetailPage() {
   const blog = blogMatch?.blog;
   const authorAvatar = blog ? getBlogAuthorAvatar(blog.author) : null;
   const authorProfile = blog ? getBlogAuthorProfile(blog.author) : null;
+  const showAvatarFrame = !blog || blog.id < 13 || blog.id > 15;
   const blogId = blogMatch?.id;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -284,7 +285,7 @@ export default function BlogDetailPage() {
 
         {/* Author Info */}
         <div className="flex items-center mb-8">
-          <div className={`relative flex shrink-0 items-center justify-center mr-4 rounded-full shadow-lg shadow-cyan-900/20 ${authorAvatar ? "w-12 h-12 overflow-hidden bg-slate-900 ring-2 ring-[#4DD0E1]" : "w-12 h-12 bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4]"}`}>
+          <div className={`relative flex shrink-0 items-center justify-center mr-4 rounded-full ${authorAvatar ? `w-12 h-12 overflow-hidden bg-slate-900 ${showAvatarFrame ? "ring-2 ring-[#4DD0E1] shadow-lg shadow-cyan-900/20" : ""}` : "w-12 h-12 bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] shadow-lg shadow-cyan-900/20"}`}>
             {authorAvatar ? (
               <img
                 src={authorAvatar}
@@ -292,6 +293,7 @@ export default function BlogDetailPage() {
                 width={48}
                 height={48}
                 className={authorProfile ? "w-full h-full object-cover" : "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain"}
+                style={getBlogAuthorAvatarStyle(blog.author)}
               />
             ) : (
               <span className="text-slate-950 font-semibold text-lg font-montserrat">

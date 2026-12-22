@@ -13,13 +13,38 @@ export function getBlogAuthorAvatar(author: string): string | null {
     if (normalizedAuthor === "rahul purswani") {
         return "/yourhour-website-img/your-hour-team/rahul.jpg";
     }
+    if (normalizedAuthor === "nikhil chourasiya") {
+        return "/yourhour-website-img/your-hour-team/nikhil.jpeg";
+    }
+    if (normalizedAuthor === "shivam soni") {
+        return "/yourhour-website-img/your-hour-team/shivam.jpeg";
+    }
     return normalizedAuthor === "yora" ? "/yourhour-website-img/blog/yora.png" : null;
 }
 
+export function getBlogAuthorAvatarStyle(author: string) {
+    const normalizedAuthor = author.trim().toLowerCase();
+    if (normalizedAuthor === "nikhil chourasiya") {
+        return { objectPosition: "center top", transform: "scale(3)", transformOrigin: "center 40%" };
+    }
+    if (normalizedAuthor === "shivam soni") {
+        return { objectPosition: "center 10%", transform: "scale(3)", transformOrigin: "51% 15%" };
+    }
+    return undefined;
+}
+
 export function getBlogAuthorProfile(author: string): string | null {
-    return author.trim().toLowerCase() === "rahul purswani"
-        ? "https://www.linkedin.com/in/rahul-purswani-5266a419/"
-        : null;
+    const normalizedAuthor = author.trim().toLowerCase();
+    if (normalizedAuthor === "rahul purswani") {
+        return "https://www.linkedin.com/in/rahul-purswani-5266a419/";
+    }
+    if (normalizedAuthor === "nikhil chourasiya") {
+        return "https://www.linkedin.com/in/nikhil-chourasiya-a4aab926b/";
+    }
+    if (normalizedAuthor === "shivam soni") {
+        return "https://www.linkedin.com/in/shivam-soni-803068118/";
+    }
+    return null;
 }
 
 export const blogs: Blogs[] = [
@@ -27,7 +52,7 @@ export const blogs: Blogs[] = [
         id: 15,
         category: "2026",
         image: "/yourhour-website-img/blog/how_to_block_reel.webp",
-        author: "Rahul Purswani",
+        author: "Shivam Soni",
         title: "How to Block Instagram Reels and YouTube Shorts | Android & iOS",
         date: "December 19, 2026",
     },
@@ -43,7 +68,7 @@ export const blogs: Blogs[] = [
         id: 13,
         category: "2026",
         image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
-        author: "Rahul Purswani",
+        author: "Nikhil Chourasiya",
         title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
         date: "December 16, 2026",
     },
@@ -51,7 +76,7 @@ export const blogs: Blogs[] = [
         id: 1,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Letter-To-Device_gap.webp",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         title: "A Letter To My Smartphone!",
         date: "Mar 14, 2020",
     },
@@ -60,7 +85,7 @@ export const blogs: Blogs[] = [
         category: "2020",
         image:
             "/yourhour-website-img/yourhourapp_Girl-using-charging-smartphone_gap.webp",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         title: "Phone Addiction",
         date: "April 16, 2020",
     },
@@ -68,7 +93,7 @@ export const blogs: Blogs[] = [
         id: 3,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Humanity_gap.webp",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         title: "The Great Covid Realisation",
         date: "May 18, 2020",
     },
@@ -76,7 +101,7 @@ export const blogs: Blogs[] = [
         id: 4,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_meditation_gap.webp",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         title: "Mindfulness and Productivity",
         date: "June 21, 2020",
     },
@@ -84,7 +109,7 @@ export const blogs: Blogs[] = [
         id: 5,
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Nickel-Boys_gap.webp",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         title:
             "A Review of Colson Whitehead's Pulitzer Prize-winning novel 'Nickel Boys'",
         date: "July 01, 2020",
@@ -93,7 +118,7 @@ export const blogs: Blogs[] = [
         id: 6,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_looking-for-solution_gap.webp",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         title: "Procrastination and Ways to Overcome It",
         date: "June 30, 2019",
     },
@@ -101,7 +126,7 @@ export const blogs: Blogs[] = [
         id: 7,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_To-Do-List_gap.webp",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         title: "Three Ways to Manage Your Time",
         date: "May 14, 2019",
     },
@@ -109,7 +134,7 @@ export const blogs: Blogs[] = [
         id: 8,
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_work-from-home-and-office_gap.webp",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         title: "The Office Away From Office",
         date: "June 16, 2019",
     },
@@ -117,7 +142,7 @@ export const blogs: Blogs[] = [
         id: 9,
         category: "2019",
         image: "/yourhour-website-img/Youhour_app_Top.webp",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         title: 'The Difference between "AVERAGE AND SUCCESS"',
         date: "July 16, 2019",
     },
@@ -125,7 +150,7 @@ export const blogs: Blogs[] = [
         id: 10,
         category: "2018",
         image: "/yourhour-website-img/yourhourapp_relationship_gap5_3.webp",
-        author: "Rahul Purswani",
+        author: "Jamila Johar",
         title: '"YOUNG V/S THE OLD!" Smart Phones Seperating Generations!',
         date: "March 16, 2018",
     },
@@ -133,7 +158,7 @@ export const blogs: Blogs[] = [
         id: 11,
         category: "2018",
         image: "/yourhour-website-img/YourHour_app_NewDrug.webp",
-        author: "Rahul Purswani",
+        author: "Jamila Johar",
         title: '"MOBILE ADDICTION" The Show Behind!',
         date: "April 16, 2018",
     },
@@ -141,7 +166,7 @@ export const blogs: Blogs[] = [
         id: 12,
         category: "2019",
         image: "/yourhour-website-img/YourHour_app_Boredom_Top.webp",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         title: '"BOREDOM = CREATIVITY" The Art Of Doing Nothing!',
         date: "June 10, 2019",
     },
@@ -202,7 +227,7 @@ export const blogData: BlogData = {
     1: {
         id: 1,
         title: "A Letter To My Smartphone!",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         date: "Mar 14, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Letter-To-Device_gap.webp",
@@ -243,7 +268,7 @@ export const blogData: BlogData = {
     2: {
         id: 2,
         title: "Phone Addiction",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         date: "April 16, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Friends-social-media_gap.webp",
@@ -314,7 +339,7 @@ export const blogData: BlogData = {
     3: {
         id: 3,
         title: "The Great Covid Realisation!",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         date: "May 18, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_The-Great-Realisation_gap.webp",
@@ -365,7 +390,7 @@ export const blogData: BlogData = {
     4: {
         id: 4,
         title: "Mindfulness and Productivity!",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         date: "June 21, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_multitude-of-options_gap.webp",
@@ -442,7 +467,7 @@ export const blogData: BlogData = {
         id: 5,
         title:
             "A Review of Colson Whitehead’s Pulitzer Prize-winning novel ‘Nickel Boys’!",
-        author: "Rahul Purswani",
+        author: "Wesley D'Souza",
         date: "July 01, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_Nickel-Boys_gap.webp",
@@ -488,7 +513,7 @@ export const blogData: BlogData = {
     6: {
         id: 6,
         title: "Procrastination and Ways to Overcome It!",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         date: "June 30, 2019",
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_procastination_gap.webp",
@@ -564,7 +589,7 @@ export const blogData: BlogData = {
     7: {
         id: 7,
         title: "Three Ways to Manage Your Time",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         date: "May 14, 2019",
         category: "2019",
         image: "/yourhour-website-img/yourhourapp_Ways-To-Manage-Your-Time_gap.webp",
@@ -656,7 +681,7 @@ export const blogData: BlogData = {
     8: {
         id: 8,
         title: "The Office Away From Office",
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         date: "June 16, 2019",
         category: "2019",
         image:
@@ -782,7 +807,7 @@ export const blogData: BlogData = {
     9: {
         id: 9,
         title: `The Difference between "AVERAGE AND SUCCESS"`,
-        author: "Rahul Purswani",
+        author: "Daksh Haldar",
         date: "June 16, 2019",
         category: "2019",
         image: "/yourhour-website-img/Youhour_app_Top.webp",
@@ -975,7 +1000,7 @@ export const blogData: BlogData = {
     10: {
         id: 10,
         title: `"YOUNG V/S THE OLD!" Smart Phones Seperating Generations!`,
-        author: "Rahul Purswani",
+        author: "Steven Smith",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhourapp_relationship_gap5_3.webp",
@@ -1097,7 +1122,7 @@ export const blogData: BlogData = {
     11: {
         id: 11,
         title: `"MOBILE ADDICTION" - The Show Behind!`,
-        author: "Rahul Purswani",
+        author: "Steven Smith",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/yourhour_app_stages_header.webp",
@@ -1235,7 +1260,7 @@ export const blogData: BlogData = {
     12: {
         id: 12,
         title: '"BOREDOM = CREATIVITY" The Art Of Doing Nothing!',
-        author: "Rahul Purswani",
+        author: "Steven Smith",
         date: "September 31, 2020",
         category: "2020",
         image: "/yourhour-website-img/YourHour_app_Boredom_Top.webp",
@@ -1439,7 +1464,7 @@ export const blogData: BlogData = {
     13: {
         id: 13,
         title: "What Is Digital Wellbeing? 5 Powerful Habits to Stop Doomscrolling",
-        author: "Rahul Purswani",
+        author: "Nikhil Chourasiya",
         date: "December 16, 2026",
         category: "2026",
         image: "/yourhour-website-img/blog/digital_wellbeing_5_powerful_habits.webp",
@@ -1650,7 +1675,7 @@ export const blogData: BlogData = {
     15: {
         id: 15,
         title: "How to Block Instagram Reels and YouTube Shorts | Android & iOS",
-        author: "Rahul Purswani",
+        author: "Shivam Soni",
         date: "December 19, 2026",
         category: "2026",
         image: "/yourhour-website-img/blog/how_to_block_reel.webp",
