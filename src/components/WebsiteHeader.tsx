@@ -1,13 +1,22 @@
 "use client";
+
 import Link from "next/link";
-import { useEffect, useState, type MouseEvent } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { trackWebsiteCtaClick } from "@/lib/website-analytics";
 
+const products = [
+  { label: "YourHour for Android", href: "/yourhour-features" },
+  { label: "YourHour for iOS", href: "/yourhour-ios" },
+  { label: "YourHour for Android TV", href: "/yourhour-tv" },
+];
+
 export default function WebsiteHeader() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const router = useRouter();
-  const pagePath = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const home = pathname === "/" || pathname === "/website-home";
+  const anchor = (id: string) => home ? `#${id}` : `/#${id}`;
 
   useEffect(() => {
     const handleClick = (event: globalThis.MouseEvent) => trackWebsiteCtaClick(event.target);
@@ -15,206 +24,64 @@ export default function WebsiteHeader() {
     return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
-  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (pagePath === "/") {
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const handleScrollToAIDetoxCoach = () => {
-    const target = document.getElementById("ai-coach");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      setIsMobileMenuOpen(false);
-      return;
-    }
-    setIsMobileMenuOpen(false);
-    router.push("/#ai-coach");
-  };
+  const closeMenu = () => setMenuOpen(false);
+  const navClass = "rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
-      <div className="relative pt-2">
-        <nav className="relative container w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 py-3 rounded-2xl">
-          <div className="absolute inset-0 bg-slate-500/50 backdrop-blur-xl border border-slate-800/50 rounded-2xl shadow-xl shadow-black/40"></div>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5" aria-label="Website header">
+      <nav className="relative mx-auto max-w-7xl rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-2.5 shadow-xl shadow-black/20 backdrop-blur-xl sm:px-6" aria-label="Main navigation">
+        <div className="flex items-center justify-between gap-4">
+          <Link href={home ? "#top" : "/"} onClick={(event) => {
+            closeMenu();
+            if (home && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300" aria-label="YourHour home">
+            <img src="/yourhour-website-img/YourHourApp-logo.svg" alt="YourHour" className="h-10 w-auto sm:h-11" />
+          </Link>
 
-          {/* Desktop Layout */}
-          <div className="relative hidden lg:flex items-center gap-2">
-            {/* Left: YourHour Logo */}
-            <div className="flex items-center justify-start">
-              <Link
-                href="/"
-                aria-label="YourHour home"
-                onClick={handleLogoClick}
-                rel="noopener noreferrer"
-                className="flex-shrink-0 hover:opacity-80 transition-opacity"
-              >
-                <img
-                  src="/yourhour-website-img/YourHourApp-logo.svg"
-                  alt="YourHour"
-                  className="h-15 w-auto"
-                  loading="lazy"
-                />
-              </Link>
-            </div>
-
-            {/* Center: Navigation Links */}
-            <div className="flex flex-1 items-center justify-center gap-4 whitespace-nowrap xl:absolute xl:top-1/2 xl:left-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2 xl:flex-none xl:gap-6 text-base font-semibold text-slate-300">
-              <Link
-                href="/yourhour-features"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                Android App
-              </Link>
-              <Link
-                href="/yourhour-ios"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                iPhone App
-              </Link>
-              <Link
-                href="/yourhour-tv"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                Android TV
-              </Link>
-              <Link
-                href="/reel-blocker"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                Reel Blocker
-              </Link>
-              <Link
-                href="/about"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                About Us
-              </Link>
-              <Link
-                href="/blogs"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                Blogs
-              </Link>
-              <Link
-                href="/faqs"
-                className="hover:text-[#00BCD4] transition-colors"
-              >
-                FAQ
-              </Link>
-            </div>
-          </div>
-
-          {/* Mobile Layout */}
-          <div className="relative flex lg:hidden items-center justify-between">
-            {/* YourHour Logo */}
-            <Link
-              href="/"
-              aria-label="YourHour home"
-              onClick={handleLogoClick}
-              rel="noopener noreferrer"
-              className="flex-shrink-0 hover:opacity-80 transition-opacity"
-            >
-              <img
-                src="/yourhour-website-img/YourHourApp-logo.svg"
-                alt="YourHour"
-                className="h-10 w-auto scale-110 ml-2"
-              />
-            </Link>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-slate-300 cursor-pointer hover:text-[#00BCD4] transition-colors"
-              aria-label="Toggle menu"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                {isMobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-
-          {/* Mobile Menu Dropdown */}
-          {isMobileMenuOpen && (
-            <div className="relative lg:hidden mt-2 border-t border-slate-700">
-              <div className="flex flex-col gap-4">
-                {/* Navigation Links */}
-                <div className="flex flex-col gap-3 text-sm font-semibold text-slate-300">
-                  <Link
-                    href="/yourhour-features"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Android App
-                  </Link>
-                  <Link
-                    href="/yourhour-ios"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    iPhone App
-                  </Link>
-                  <Link
-                    href="/yourhour-tv"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Android TV
-                  </Link>
-                  <Link
-                    href="/reel-blocker"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Reel Blocker
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    About Us
-                  </Link>
-                  <Link
-                    href="/blogs"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Blogs
-                  </Link>
-                  <Link
-                    href="/faqs"
-                    className="hover:text-[#00BCD4] transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    FAQ
-                  </Link>
+          <div className="hidden items-center gap-0.5 lg:flex">
+            <Link href="/" className={navClass}>Home</Link>
+            <div className="group relative">
+              <button type="button" aria-haspopup="true" onPointerDown={(event) => { if (event.pointerType === "mouse") event.preventDefault(); }} className={`${navClass} flex items-center gap-1`}>
+                Products <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+              </button>
+              <div className="pointer-events-none invisible absolute left-0 top-full z-10 w-max translate-y-1 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="min-w-60 rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl shadow-black/40">
+                  {products.map((item) => <Link key={item.href} href={item.href} className={`${navClass} block whitespace-nowrap`}>{item.label}</Link>)}
                 </div>
               </div>
             </div>
-          )}
-        </nav>
-      </div>
+            <Link href={anchor("features")} className={navClass}>Features</Link>
+            <Link href="/about" className={navClass}>About Us</Link>
+            <Link href="/blogs" className={navClass}>Blogs</Link>
+            <Link href="/faqs" className={navClass}>FAQs</Link>
+          </div>
+
+          <Link href={anchor("download")} className="hidden shrink-0 items-center gap-2 rounded-full bg-[#00BCD4] px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 lg:inline-flex">
+            Get YourHour <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="website-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="rounded-lg p-2 text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-300 lg:hidden">
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+
+        {menuOpen && <div id="website-mobile-menu" className="mt-3 max-h-[calc(100vh-6rem)] overflow-y-auto border-t border-white/10 py-3 lg:hidden">
+          <div className="flex flex-col">
+            <Link onClick={closeMenu} href="/" className={navClass}>Home</Link>
+            <details className="group">
+              <summary className={`${navClass} flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden`}>Products <ChevronDown className="h-4 w-4 group-open:rotate-180" /></summary>
+              <div className="ml-3 flex flex-col border-l border-white/15 pl-3">{products.map((item) => <Link onClick={closeMenu} key={item.href} href={item.href} className={navClass}>{item.label}</Link>)}</div>
+            </details>
+            <Link onClick={closeMenu} href={anchor("features")} className={navClass}>Features</Link>
+            <Link onClick={closeMenu} href="/about" className={navClass}>About Us</Link>
+            <Link onClick={closeMenu} href="/blogs" className={navClass}>Blogs</Link>
+            <Link onClick={closeMenu} href="/faqs" className={navClass}>FAQs</Link>
+            <Link onClick={closeMenu} href={anchor("download")} className="mt-3 rounded-xl bg-[#00BCD4] px-4 py-3 text-center text-sm font-bold text-slate-950">Get YourHour</Link>
+          </div>
+        </div>}
+      </nav>
     </header>
   );
 }
