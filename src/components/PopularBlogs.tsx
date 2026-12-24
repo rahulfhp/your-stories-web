@@ -1,14 +1,18 @@
-import { popularPosts, blogData } from "@/lib/website-blogs";
+import { blogs, blogData } from "@/lib/website-blogs";
 import { useRouter } from "next/navigation";
 import { trackWebsiteBlogCardClicked } from "@/lib/website-analytics";
 import { createBlogSlug } from "@/lib/utils";
 
 /*    Popular Blogs Component it is used on the website blog detail page */
-export const PopularPosts: React.FC = () => {
+export const PopularPosts: React.FC<{ currentBlogId: number }> = ({ currentBlogId }) => {
   const router = useRouter();
+  const recentPosts = [...blogs]
+    .filter((post) => post.id !== currentBlogId && blogData[post.id])
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || b.id - a.id)
+    .slice(0, 3);
 
   const handlePostClick = (id: number) => {
-    const post = popularPosts.find((p) => p.id === id);
+    const post = recentPosts.find((p) => p.id === id);
     if (post) {
       trackWebsiteBlogCardClicked(post.id, post.title, "popular");
     }
@@ -27,7 +31,7 @@ export const PopularPosts: React.FC = () => {
         Popular Posts
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {popularPosts.map((post) => (
+        {recentPosts.map((post) => (
           <div
             key={post.id}
             data-cta-id={`popular_blog_${post.id}`}

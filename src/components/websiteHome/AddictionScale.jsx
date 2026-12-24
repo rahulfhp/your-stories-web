@@ -13,31 +13,31 @@ export default function AddictionScale() {
     {
       label: "Achiever",
       color: "bg-emerald-500",
-      range: "1-2h",
+      range: "1-2.5h",
       desc: "Disciplined focus.",
     },
     {
       label: "Habitual",
       color: "bg-yellow-500",
-      range: "2-3.5h",
+      range: "2.5-3.5h",
       desc: "Usage is becoming unconscious.",
     },
     {
       label: "Dependent",
       color: "bg-orange-500",
-      range: "3.5-5h",
+      range: "3.5-4.5h",
       desc: "Struggling to function without checks.",
     },
     {
       label: "Obsessed",
       color: "bg-red-500",
-      range: "5.5-8h",
+      range: "4.5-5.5h",
       desc: "High distraction and mental clutter.",
     },
     {
       label: "Addicted",
       color: "bg-rose-600",
-      range: "> 8h",
+      range: ">5.5h",
       desc: "Immediate detox required.",
     },
   ];

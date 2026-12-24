@@ -10,7 +10,7 @@ import {
 } from "@/components/reelBlocker/ReelScreenMock";
 import {
   BarChart3,
-  Gauge,
+  Timer,
   MoonStar,
   ShieldCheck,
   Sparkles,
@@ -20,15 +20,6 @@ import {
 } from "lucide-react";
 
 const featureScreens = [
-  {
-    id: "dashboard",
-    title: "The Dashboard",
-    subtitle: "Your Daily Usage Summary",
-    description:
-      "See today's screen time, unlock count, usage goals, and your most used and most visited apps together on the dashboard.",
-    image: "/yourhour-website-img/phoneaddiction_dashboard.webp",
-    icon: Gauge,
-  },
   {
     id: "addiction-level-meter",
     title: "Addiction Level Meter",
@@ -50,14 +41,14 @@ const featureScreens = [
 
 const showcaseFeatures = [
   {
-    id: "android-multiple-reports",
-    href: "/android-multiple-reports",
-    title: "Multiple Reports",
-    headline: <>Understand your <span className="text-[#00BCD4]">usage over time</span></>,
-    description: "Explore daily, weekly, and monthly views of your screen time and unlocks, with app usage and trends that help you spot patterns.",
-    highlights: ["Daily usage and top apps", "Weekly usage and unlocks", "Monthly trends"],
-    image: "/yourhour-website-img/phoneaddiction_multiple_reports.webp",
-    icon: BarChart3,
+    id: "android-mindful-pause",
+    href: "/android-mindful-pause",
+    title: "Mindful Pause",
+    headline: <>Pause before you <span className="text-[#00BCD4]">open an app</span></>,
+    description: "Add a gentle pause before selected apps open. See your recent open attempts, then choose whether to continue or step away.",
+    highlights: ["Choose which apps to pause", "See recent open attempts", "Continue or step away"],
+    image: "/yourhour-website-img/mindful-pause.webp",
+    icon: ShieldCheck,
   },
   {
     id: "android-curated-challenges",
@@ -70,14 +61,25 @@ const showcaseFeatures = [
     icon: Trophy,
   },
   {
-    id: "android-mindful-pause",
-    href: "/android-mindful-pause",
-    title: "Mindful Pause",
-    headline: <>Pause before you <span className="text-[#00BCD4]">open an app</span></>,
-    description: "Add a gentle pause before selected apps open. See your recent open attempts, then choose whether to continue or step away.",
-    highlights: ["Choose which apps to pause", "See recent open attempts", "Continue or step away"],
-    image: "/yourhour-website-img/mindful-pause.webp",
-    icon: ShieldCheck,
+    id: "android-floating-time",
+    href: "/android-floating-time",
+    title: "Floating Time",
+    headline: <>See app time <span className="text-[#00BCD4]">while you use it</span></>,
+    description: "Keep a small floating timer over the app you are using. Its color changes as you approach or pass that app’s usage limit.",
+    highlights: ["Current app usage", "Green, amber, and red status", "Optional timer settings"],
+    image: "/yourhour-website-img/phoneaddiction_dashboard.webp",
+    icon: Timer,
+    floatingIllustration: true,
+  },
+  {
+    id: "android-multiple-reports",
+    href: "/android-multiple-reports",
+    title: "Multiple Reports",
+    headline: <>Understand your <span className="text-[#00BCD4]">usage over time</span></>,
+    description: "Explore daily, weekly, and monthly views of your screen time and unlocks, with app usage and trends that help you spot patterns.",
+    highlights: ["Daily usage and top apps", "Weekly usage and unlocks", "Monthly trends"],
+    image: "/yourhour-website-img/phoneaddiction_multiple_reports.webp",
+    icon: BarChart3,
   },
 ];
 
@@ -137,54 +139,24 @@ export default function YourHourFeaturesModernPage() {
       </section>
 
       {/* EXPLORE FEATURES */}
-      <section id="explore-features" className="container mx-auto max-w-7xl px-4 pb-24 scroll-mt-24">
-        <div className="text-center mb-10">
+      <section id="explore-features" className="scroll-mt-24">
+        <div className="container mx-auto max-w-7xl px-4 pb-12">
+          <div className="text-center">
           <h2 className="text-3xl md:text-4xl font-bold">
             Explore YourHour Features
           </h2>
           <p className="text-slate-400 mt-3">
             See the tools that help you understand your phone habits.
           </p>
+          </div>
         </div>
-
-        <div className="space-y-12">
-          {featureScreens.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <div key={feature.id} id={feature.id} className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-6 lg:grid-cols-2">
-                <div className={`flex min-w-0 justify-center ${feature.id === "addiction-level-meter" ? "lg:order-2" : ""}`}>
-                  <img src={feature.image} alt={`YourHour ${feature.title} screen`} className="w-80 max-w-full shadow-2xl" loading="lazy" />
-                </div>
-                <div className={`min-w-0 rounded-3xl border border-slate-700 bg-slate-900 p-6 ${feature.id === "addiction-level-meter" ? "lg:order-1" : ""}`}>
-                  <h3 className="flex items-center gap-2 text-2xl font-bold"><Icon className="h-6 w-6 shrink-0 text-cyan-400" />{feature.title}</h3>
-                  <p className="mt-2 text-cyan-400">{feature.subtitle}</p>
-                  <p className="mt-4 text-slate-300">{feature.description}</p>
-                  <a
-                    href={getStoreUrl("android", "/yourhour-features", "android_features")}
-                    onClick={() => trackStoreClick("android", "android_features")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex max-w-full rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all hover:scale-105 hover:shadow-cyan-500/40"
-                  >
-                    Try This Feature
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
 
       {/* SHORT VIDEO BLOCKER HIGHLIGHT */}
       <section
         id="reel-blocker"
         className="container mx-auto max-w-7xl px-4 pb-24"
       >
-        <Link
-          href="/reel-blocker"
-          aria-label="Open Short Video Blocker feature details"
-          className="group block rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 transition-all hover:border-[#00BCD4] hover:shadow-2xl hover:shadow-cyan-500/20"
-        >
+        <div className="rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -232,10 +204,10 @@ export default function YourHourFeaturesModernPage() {
                 <li>• Your data stays on your device</li>
               </ul>
 
-              <span className="inline-flex items-center gap-2 mt-8 bg-[#00BCD4] font-semibold px-5 py-3 rounded-full transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/40">
+              <Link href="/reel-blocker" className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/40">
                 View Feature Details
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </span>
+              </Link>
             </div>
 
             <div className="flex justify-center gap-4">
@@ -257,7 +229,7 @@ export default function YourHourFeaturesModernPage() {
               </PhoneFrame>
             </div>
           </div>
-        </Link>
+        </div>
       </section>
 
       {/* ANDROID FEATURE SHOWCASES */}
@@ -265,11 +237,7 @@ export default function YourHourFeaturesModernPage() {
         const Icon = feature.icon;
         return (
           <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl px-4 pb-24">
-            <Link
-              href={feature.href}
-              aria-label={`Open ${feature.title} feature details`}
-              className="group block rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 transition-all hover:border-[#00BCD4] hover:shadow-2xl hover:shadow-cyan-500/20"
-            >
+            <div className="rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10">
               <div className="grid items-center gap-10 lg:grid-cols-2">
                 <div>
                   <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00BCD4] px-4 py-2 font-semibold text-[#00BCD4]">
@@ -284,19 +252,46 @@ export default function YourHourFeaturesModernPage() {
                       </span>
                     ))}
                   </div>
-                  <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/40">
+                  <Link href={feature.href} className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#00BCD4] px-5 py-3 font-semibold transition-all hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/40">
                     View Feature Details
                     <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  </Link>
                 </div>
-                <div className="flex justify-center">
-                  <img src={feature.image} alt={`YourHour ${feature.title} app screen`} className="w-80 max-w-full drop-shadow-2xl" loading="lazy" />
+                <div className="flex min-w-0 justify-center">
+                  {feature.floatingIllustration ? (
+                    <figure className="relative w-80 max-w-full">
+                      <img src={feature.image} alt="YourHour Android dashboard reference screen" className="w-full drop-shadow-2xl" loading="lazy" />
+                      <div aria-label="Illustration of the floating usage timer" className="absolute right-4 top-1/3 rounded-md bg-[#00B062] px-2 py-1 text-sm font-semibold text-white shadow-xl">00:27</div>
+                      <figcaption className="mt-2 text-center text-xs text-slate-400">Timer overlay illustration based on the Android app</figcaption>
+                    </figure>
+                  ) : (
+                    <img src={feature.image} alt={`YourHour ${feature.title} app screen`} className="w-80 max-w-full drop-shadow-2xl" loading="lazy" />
+                  )}
                 </div>
               </div>
-            </Link>
+            </div>
           </section>
         );
       })}
+
+      {featureScreens.map((feature) => {
+        const Icon = feature.icon;
+        return (
+          <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl scroll-mt-24 px-4 pb-24">
+            <div className="grid min-w-0 items-center gap-10 rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 lg:grid-cols-2">
+              <div className={`flex min-w-0 justify-center ${feature.id === "addiction-level-meter" ? "lg:order-2" : ""}`}>
+                <img src={feature.image} alt={`YourHour ${feature.title} screen`} className="w-80 max-w-full drop-shadow-2xl" loading="lazy" />
+              </div>
+              <div className={`min-w-0 ${feature.id === "addiction-level-meter" ? "lg:order-1" : ""}`}>
+                <h2 className="flex items-center gap-2 text-3xl font-bold md:text-4xl"><Icon className="h-7 w-7 shrink-0 text-cyan-400" />{feature.title}</h2>
+                <p className="mt-3 text-cyan-400">{feature.subtitle}</p>
+                <p className="mt-4 text-lg text-slate-300">{feature.description}</p>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+      </section>
 
       {/* CTA */}
       <section className="container mx-auto max-w-4xl px-4 pb-8 text-center">

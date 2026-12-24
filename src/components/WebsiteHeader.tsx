@@ -15,6 +15,9 @@ const products = [
 export default function WebsiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [productsMenu, setProductsMenu] = useState({ path: "", open: false, dismissed: false });
+  const productsOpen = productsMenu.path === pathname && productsMenu.open;
+  const productsDismissed = productsMenu.path === pathname && productsMenu.dismissed;
   const home = pathname === "/" || pathname === "/website-home";
   const anchor = (id: string) => home ? `#${id}` : `/#${id}`;
 
@@ -43,13 +46,13 @@ export default function WebsiteHeader() {
 
           <div className="hidden items-center gap-0.5 lg:flex">
             <Link href="/" className={navClass}>Home</Link>
-            <div className="group relative">
-              <button type="button" aria-haspopup="true" onPointerDown={(event) => { if (event.pointerType === "mouse") event.preventDefault(); }} className={`${navClass} flex items-center gap-1`}>
-                Products <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+            <div className="relative" onMouseEnter={() => { if (!productsDismissed) setProductsMenu({ path: pathname, open: true, dismissed: false }); }} onMouseLeave={() => setProductsMenu({ path: pathname, open: false, dismissed: false })} onFocus={() => { if (!productsDismissed) setProductsMenu({ path: pathname, open: true, dismissed: false }); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setProductsMenu({ path: pathname, open: false, dismissed: false }); }}>
+              <button type="button" aria-haspopup="true" aria-expanded={productsOpen} onPointerDown={(event) => { if (event.pointerType === "mouse") event.preventDefault(); }} className={`${navClass} flex items-center gap-1`}>
+                Products <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
-              <div className="pointer-events-none invisible absolute left-0 top-full z-10 w-max translate-y-1 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className={`absolute left-0 top-full z-10 w-max pt-3 transition duration-200 ${productsOpen ? "visible pointer-events-auto translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-1 opacity-0"}`}>
                 <div className="min-w-60 rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl shadow-black/40">
-                  {products.map((item) => <Link key={item.href} href={item.href} className={`${navClass} block whitespace-nowrap`}>{item.label}</Link>)}
+                  {products.map((item) => <Link key={item.href} href={item.href} onClick={() => setProductsMenu({ path: pathname, open: false, dismissed: true })} className={`${navClass} block whitespace-nowrap`}>{item.label}</Link>)}
                 </div>
               </div>
             </div>

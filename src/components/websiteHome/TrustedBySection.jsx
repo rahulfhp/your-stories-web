@@ -2,9 +2,9 @@ import { Globe } from "lucide-react";
 
 export default function TrustedBySection() {
   return (
-    <section aria-labelledby="trust-heading" className="bg-slate-950 px-4 pt-12 pb-4 sm:px-6 sm:pt-14">
-      <div className="mx-auto grid max-w-7xl gap-5 rounded-2xl border border-cyan-400/15 bg-slate-900/70 px-5 py-4 shadow-lg shadow-cyan-950/10 sm:px-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-8">
-        <div className="text-center lg:text-left">
+    <section aria-labelledby="trust-heading" className="bg-slate-950 px-5 pt-12 pb-4 sm:px-8 sm:pt-14">
+      <div className="mx-auto grid max-w-7xl gap-6 rounded-2xl border border-cyan-400/15 bg-slate-900/70 px-5 py-6 text-center shadow-lg shadow-cyan-950/10 sm:px-7 sm:py-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-8">
+        <div className="lg:text-left">
           <p className="inline-flex items-center gap-2 rounded-full border border-cyan-600/60 bg-slate-950/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
             <Globe size={13} aria-hidden="true" />
             <span>Reclaiming Digital Lives Globally</span>
@@ -13,7 +13,7 @@ export default function TrustedBySection() {
             Trusted by <span className="text-cyan-400">5 Million+</span> Users
           </h2>
         </div>
-        <div className="border-t border-slate-700/70 pt-5 text-center lg:border-l lg:border-t-0 lg:py-1 lg:pl-7">
+        <div className="w-full border-t border-slate-700/70 pt-5 lg:border-l lg:border-t-0 lg:py-1 lg:pl-7">
           <div className="grid grid-cols-2 gap-y-4 sm:grid-cols-5 sm:gap-y-0">
             <div className="border-r border-slate-700/70 px-2">
               <p className="text-2xl font-black text-white">5M+</p>

@@ -200,27 +200,11 @@ export const blogs: Blogs[] = [
     },
 ];
 
-// Popular posts data
-export const popularPosts = [
-    {
-        id: 12,
-        title: '"BOREDOM = CREATIVITY" The Art Of Doing Nothing!',
-        date: "June 10, 2019",
-        image: "/yourhour-website-img/YourHour_app_Boredom_Top.webp",
-    },
-    {
-        id: 4,
-        title: "Mindfulness and Productivity!",
-        date: "June 21, 2019",
-        image: "/yourhour-website-img/yourhourapp_meditation_gap.webp",
-    },
-    {
-        id: 6,
-        title: "Procrastination and Ways to Overcome It",
-        date: "June 30, 2019",
-        image: "/yourhour-website-img/yourhourapp_looking-for-solution_gap.webp"
-    },
-];
+// Shared latest-post selection for the homepage and blog detail page.
+export const popularPosts = [...blogs]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || b.id - a.id)
+    .slice(0, 3)
+    .map(({ id, title, date, image }) => ({ id, title, date, image }));
 
 // Blogs detailed data
 export interface BlogSection {
