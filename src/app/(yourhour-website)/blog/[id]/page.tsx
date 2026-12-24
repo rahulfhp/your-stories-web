@@ -10,6 +10,8 @@ import { createSlugFromTitle, extractBlogIdFromSlug } from "@/lib/utils";
 /* Section Renderer Component */
 interface SectionRendererProps {
   section: BlogSection;
+  stackTable?: boolean;
+  comparisonTable?: boolean;
 }
 
 function renderLinkedContent(content: string, links?: BlogSection["links"]) {
@@ -45,7 +47,7 @@ function renderLinkedContent(content: string, links?: BlogSection["links"]) {
   return <>{parts}</>;
 }
 
-const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
+const SectionRenderer: React.FC<SectionRendererProps> = ({ section, stackTable = false, comparisonTable = false }) => {
   switch (section.type) {
     case "text":
       return (
@@ -130,22 +132,26 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
         </ol>
       );
 
-    case "table":
+    case "table": {
+      const responsiveTable = stackTable || comparisonTable;
       return (
-        <div className="mb-6 overflow-x-auto rounded-lg border border-slate-700">
-          <table className="w-full border-collapse text-left text-base text-slate-200 font-montserrat">
-            <thead className="bg-slate-900">
+        <div className={`mb-6 rounded-lg border border-slate-700 ${responsiveTable ? "max-w-full" : "overflow-x-auto"}`}>
+          <table className={`w-full border-collapse text-left text-slate-200 font-montserrat ${comparisonTable ? "text-base lg:text-sm" : "text-base"} ${responsiveTable ? "block lg:table lg:table-fixed" : ""}`}>
+            <thead className={`bg-slate-900 ${responsiveTable ? "hidden lg:table-header-group" : ""}`}>
               <tr>
                 {section.headers?.map((header, idx) => (
-                  <th key={idx} className="border-b border-slate-700 px-4 py-3 font-semibold text-white">{header}</th>
+                  <th key={idx} className={`border-b border-slate-700 px-4 py-3 font-semibold text-white ${comparisonTable ? `lg:px-2 ${["lg:w-[15%]", "lg:w-[14%]", "lg:w-[12%]", "lg:w-[15%]", "lg:w-[15%]", "lg:w-[14%]", "lg:w-[15%]"][idx]}` : stackTable ? (idx === 0 ? "lg:w-1/5" : "lg:w-2/5") : ""}`}>{header}</th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className={responsiveTable ? "block lg:table-row-group" : ""}>
               {section.rows?.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-slate-800 last:border-b-0">
+                <tr key={rowIndex} className={`border-b border-slate-800 last:border-b-0 ${responsiveTable ? "block lg:table-row" : ""}`}>
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="px-4 py-3">{cell}</td>
+                    <td key={cellIndex} className={`px-4 py-3 ${responsiveTable ? "block w-full min-w-0 break-words whitespace-normal lg:table-cell lg:w-auto" : ""} ${comparisonTable ? "lg:px-2" : ""} ${comparisonTable && cellIndex === 0 ? "lg:whitespace-nowrap lg:font-semibold" : ""}`}>
+                      {responsiveTable && <span className="mb-1 block text-sm font-semibold text-white lg:hidden">{section.headers?.[cellIndex]}</span>}
+                      {cell}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -153,6 +159,7 @@ const SectionRenderer: React.FC<SectionRendererProps> = ({ section }) => {
           </table>
         </div>
       );
+    }
 
     default:
       return null;
@@ -342,7 +349,12 @@ export default function BlogDetailPage() {
       {/* Blog Content */}
       <article className="max-w-4xl mx-auto px-4 pb-16">
         {blog.sections.map((section: any, index: number) => (
-          <SectionRenderer key={index} section={section} />
+          <SectionRenderer
+            key={index}
+            section={section}
+            comparisonTable={blog.id === 16 && section.type === "table" && section.headers?.[0] === "App"}
+            stackTable={blog.id === 16 && section.type === "table" && section.headers?.[0] !== "App"}
+          />
         ))}
       </article>
 
