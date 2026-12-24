@@ -12,7 +12,7 @@ export default function BlogSection() {
         <SectionHeading
           badge="Blog"
           title="Insights From Our Experts"
-          subtitle="Read popular posts on mindfulness, productivity, and reducing screen time."
+          subtitle="Read our latest posts on mindfulness, productivity, and reducing screen time."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {popularPosts.slice(0, 3).map((post, index) => (
@@ -22,11 +22,11 @@ export default function BlogSection() {
                 onClick={() => trackWebsiteBlogCardClicked(post.id, post.title, "popular")}
                 className="block h-full cursor-pointer group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-cyan-900/10"
               >
-                <div className="h-48 overflow-hidden relative">
+                <div className="relative w-full overflow-hidden bg-slate-800">
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="block h-auto w-full transition-[filter] duration-300 group-hover:brightness-110"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors"></div>

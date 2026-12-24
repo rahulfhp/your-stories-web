@@ -18,45 +18,27 @@ export default function TestimonialsSection() {
       rating: 5,
       date: "9 December 2026",
       platform: "Google Play",
-      sourceUrl: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe&hl=en_US",
+      sourceUrl: "https://play.google.com/store/apps/details?id=com.mindefy.phoneaddiction.mobilepe",
       review:
-        "usually I don't use to rate any app but this time bcoz of introducing the reel short block feature, I'm rating 5 star…",
+        "The new Reels and Shorts blocker prompted a five-star rating from someone who rarely reviews apps. Watching fewer short videos feels encouraging, and the reviewer hopes YourHour keeps adding more blocking options.",
     },
     {
-      name: "RealBESR",
+      name: "Abhishek_Dubey",
       rating: 5,
-      date: "3 October 2026",
+      date: "15 July 2026",
       platform: "App Store",
-      sourceUrl: "https://apps.apple.com/us/app/yourhour-screen-time-control/id6784166547",
+      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547?see-all=reviews",
       review:
-        "Greatest app ever for saving your time and life🙏",
-    },
-    {
-      name: "Niayesh-777",
-      rating: 5,
-      date: "30 August 2026",
-      platform: "App Store",
-      sourceUrl: "https://apps.apple.com/us/app/yourhour-screen-time-control/id6784166547",
-      review:
-        "It is a very good app and it shows the exact screen time.…",
+        "After two weeks with YourHour, the reviewer found its clean interface and clear reports helpful for understanding phone habits. The insights felt useful without being overwhelming, and they recommended it for building healthier digital routines.",
     },
     {
       name: "Pandeyhxrsh",
       rating: 5,
       date: "20 August 2026",
       platform: "App Store",
-      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547",
+      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547?see-all=reviews",
       review:
-        "YourHour has helped me pay more attention to how often I use my phone.",
-    },
-    {
-      name: "shii640",
-      rating: 5,
-      date: "23 July 2026",
-      platform: "App Store",
-      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547",
-      review:
-        "Finally got this APP in iOS, waiting for long period…",
+        "YourHour helped the reviewer notice how often they checked their phone. They found limits for distracting apps useful, while progress information made it easier to see how their habits were improving over time.",
     },
   ];
 
@@ -79,12 +61,12 @@ export default function TestimonialsSection() {
         <SectionHeading
           badge="Testimonials"
           title="Rated by Our Users"
-          subtitle="Real reviews from people improving their digital habits."
+          subtitle="Summaries of five-star reviews from Google Play and the App Store."
         />
-        <div className="overflow-x-auto md:overflow-hidden">
-          <div className="flex flex-row gap-6 w-max snap-x snap-mandatory animate-scroll md:snap-none">
+        <div className="overflow-x-auto py-4 md:overflow-hidden">
+          <div className="flex flex-row gap-6 w-max snap-x snap-mandatory animate-scroll hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] md:snap-none">
             {marqueeTestimonials.map((t, i) => {
-              const canExpandReview = t.review.length > 120 && !t.review.endsWith("…");
+              const canExpandReview = t.review.length > 120;
 
               return (
                 <div
@@ -110,7 +92,7 @@ export default function TestimonialsSection() {
                   </div>
 
                   <p className="text-slate-300 leading-relaxed text-sm sm:text-base mb-3 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:5] [-webkit-box-orient:vertical]">
-                    "{t.review}"
+                    {t.review}
                   </p>
 
                   {canExpandReview && (
@@ -151,7 +133,7 @@ export default function TestimonialsSection() {
             <div className="flex max-h-[85vh] flex-col">
               <DialogHeader className="border-b border-slate-800 px-5 sm:px-7 py-5 text-left">
                 <DialogTitle className="text-lg sm:text-xl text-white">
-                  User Review
+                  Review Summary
                 </DialogTitle>
               </DialogHeader>
 
@@ -175,7 +157,7 @@ export default function TestimonialsSection() {
                 </div>
 
                 <p className="text-slate-200 leading-relaxed text-sm sm:text-base whitespace-pre-line">
-                  "{selectedTestimonial.review}"
+                  {selectedTestimonial.review}
                 </p>
 
                 <div className="flex items-center gap-3 mt-7 pt-5 border-t border-slate-800">

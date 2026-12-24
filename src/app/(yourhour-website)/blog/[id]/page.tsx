@@ -359,7 +359,7 @@ export default function BlogDetailPage() {
       </article>
 
       {/* Popular Posts Section */}
-      <PopularPosts />
+      <PopularPosts currentBlogId={blogId ?? blog.id} />
 
       {/* WhatsApp Floating Button */}
       <a

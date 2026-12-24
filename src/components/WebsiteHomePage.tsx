@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, BarChart3, BellRing, BookOpen, Clock3,
-  Focus, Heart, LockKeyhole, Monitor, Moon, Play, ShieldCheck,
-  Smartphone, Sparkles, Target, Timer, Tv, WandSparkles,
+  Focus, Heart, LockKeyhole, Moon, Play, ShieldCheck,
+  Sparkles, Target, Timer, Tv, WandSparkles,
 } from "lucide-react";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import TestimonialsSection from "./websiteHome/TestimonialsSection";
@@ -17,16 +17,19 @@ import AddictionScale from "./websiteHome/AddictionScale";
 import "./websiteHome/home-redesign.css";
 
 const img = "/yourhour-website-img/";
+// Android (CC BY 3.0) and Apple marks: https://github.com/simple-icons/simple-icons/tree/develop/icons
+const androidMarkPath = "M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z";
+const appleMarkPath = "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
 const yoraMessages = [
-  "Got a little screen-time mystery?",
-  "Don't worry. I'll help you figure it out.",
-  "But first, let's see where your time went.",
+  "Where does your screen time go?",
+  "Are those daily checks becoming a habit?",
+  "Ready to find out your addiction level?",
 ];
 
 const problems = [
-  { icon: Play, number: "01", title: "Doomscrolling", text: "Short videos and endless feeds can keep you scrolling longer than intended.", glow: "from-cyan-500/15" },
-  { icon: BellRing, number: "02", title: "Constant distractions", text: "Frequent notifications and unnecessary phone checks interrupt your focus.", glow: "from-cyan-500/15" },
-  { icon: Clock3, number: "03", title: "Lost hours", text: "Unplanned screen time can take away moments for studying, resting, working, or connecting.", glow: "from-cyan-500/15" },
+  { icon: Play, title: "Doomscrolling", text: "Short videos and endless feeds can keep you scrolling longer than intended.", glow: "from-cyan-500/15" },
+  { icon: BellRing, title: "Constant distractions", text: "Frequent notifications and unnecessary phone checks interrupt your focus.", glow: "from-cyan-500/15" },
+  { icon: Clock3, title: "Lost hours", text: "Unplanned screen time can take away moments for studying, resting, working, or connecting.", glow: "from-cyan-500/15" },
 ];
 
 const pillars = [
@@ -161,7 +164,7 @@ export default function WebsiteHomePage() {
     <section id="top" className="relative isolate overflow-x-clip bg-slate-950 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:min-h-[min(900px,100svh)] lg:pb-20 lg:pt-32">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_77%_34%,rgba(0,188,212,.16),transparent_32%),radial-gradient(circle_at_10%_5%,rgba(74,111,173,.13),transparent_40%)]" />
       <div className="yh-orbit pointer-events-none absolute -right-64 top-0 h-[780px] w-[780px] rounded-full border border-white/5" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-12">
         <div className="relative z-10 min-w-0 max-w-2xl">
           <div className="yh-eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-cyan-400"><Sparkles className="h-4 w-4" aria-hidden="true" /> Digital wellbeing for every screen</div>
           <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take control of your <span className="text-cyan-400">screen time.</span><br />Reclaim your life.</h1>
@@ -172,15 +175,22 @@ export default function WebsiteHomePage() {
             <Link href="/yourhour-tv" className="yh-button-secondary">Explore Android TV <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm text-slate-400">
-            <span className="flex items-center gap-2"><span className="flex -space-x-1 text-cyan-400"><Smartphone className="h-4 w-4" /><Monitor className="h-4 w-4" /><Tv className="h-4 w-4" /></span> Android · iPhone · Android TV</span>
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="flex items-center gap-1.5 text-cyan-400" aria-hidden="true">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-cyan-500/10"><svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d={androidMarkPath} /></svg></span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-cyan-500/10"><svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4"><path d={appleMarkPath} /></svg></span>
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-cyan-500/10"><Tv className="h-4 w-4" /></span>
+              </span>
+              Android · iPhone · Android TV
+            </span>
             <a href="#reviews" className="inline-flex items-center gap-1.5 text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 hover:text-white">See what users say <ArrowRight className="h-3.5 w-3.5" /></a>
           </div>
         </div>
-        <div className="yh-hero-art relative mx-auto h-[min(100vw,390px)] w-full max-w-[690px] sm:h-[500px] lg:h-[clamp(430px,42vw,540px)]" aria-label="YourHour on Android, iPhone, and Android TV">
+        <div className="yh-hero-art relative z-0 mx-auto h-[min(100vw,390px)] w-full min-w-0 max-w-[690px] sm:h-[500px] lg:h-[clamp(430px,42vw,540px)]" aria-label="YourHour on Android, iPhone, and Android TV">
           <div className="absolute left-[8%] top-[12%] h-[73%] w-[73%] rounded-full bg-cyan-500/15 blur-[65px]" />
           <div className="yh-art-tv absolute bottom-[4%] right-0 w-[83%] drop-shadow-[0_40px_55px_rgba(0,0,0,.65)]"><Image src={`${img}tv-hero.webp`} alt="YourHour dashboard on Android TV" width={960} height={570} className="h-auto w-full" priority /></div>
           <div className="yh-art-ios absolute right-[2%] top-[3%] w-[30%] rotate-[9deg] drop-shadow-[0_30px_35px_rgba(0,0,0,.75)]"><Image src={`${img}ios-landing-dashboard.webp`} alt="YourHour screen time dashboard on iPhone" width={296} height={592} className="h-auto w-full" priority /></div>
-          <div className="yh-art-android absolute bottom-[1%] left-[10%] w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[3%] lg:left-[1%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} className="h-auto w-full" priority /></div>
+          <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} className="h-auto w-full" priority /></div>
           <div className="absolute bottom-[3%] right-[1%] rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</div>
         </div>
       </div>
@@ -196,7 +206,7 @@ export default function WebsiteHomePage() {
           {problems.map((item) => <article key={item.title} className="group relative min-h-[310px] overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-900 p-7 shadow-xl shadow-black/10 transition-transform duration-300 hover:-translate-y-1 hover:border-cyan-500/30 sm:last:col-span-2 sm:p-8 lg:last:col-span-1">
             <div className={`absolute inset-0 bg-gradient-to-br ${item.glow} to-transparent opacity-80`} />
             <div className="relative flex h-full flex-col">
-              <div className="flex items-start justify-between"><span className="rounded-full bg-cyan-500/10 p-5 text-cyan-400 transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105"><item.icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" /></span><span className="text-sm font-semibold text-slate-500">{item.number} / 03</span></div>
+              <div><span className="inline-flex rounded-full bg-cyan-500/10 p-5 text-cyan-400 transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105"><item.icon className="h-9 w-9" strokeWidth={1.6} aria-hidden="true" /></span></div>
               <div className="mt-auto pt-16"><h3 className="text-2xl font-semibold tracking-tight text-white">{item.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{item.text}</p></div>
             </div>
           </article>)}
@@ -209,7 +219,6 @@ export default function WebsiteHomePage() {
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Meet YourHour" title="A smarter way to build healthier digital habits." description="YourHour helps you understand how you spend time on your devices and gives you tools to make more intentional choices. Start with awareness and build from there." />
         <div className="relative mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="pointer-events-none absolute left-[12%] right-[12%] top-9 hidden border-t border-dashed border-cyan-500/30 xl:block" />
           {pillars.map((step) => <article key={step.title} className="relative rounded-[1.7rem] border border-slate-700 bg-slate-800/60 p-6 transition-colors hover:bg-slate-800">
             <div className="mb-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400 ring-8 ring-slate-900"><step.icon className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" /></div>
             <span className="text-xs font-bold tracking-[.2em] text-cyan-400">{step.number}</span><h3 className="mt-2 text-2xl font-semibold">{step.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{step.text}</p>
@@ -281,7 +290,20 @@ export default function WebsiteHomePage() {
 
     <section id="download" className="scroll-mt-24 relative overflow-hidden bg-slate-900 px-5 py-24 text-center text-white sm:px-8 lg:py-32">
       <div className="pointer-events-none absolute -bottom-56 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[90px]" />
-      <div className="relative mx-auto max-w-3xl"><p className="yh-eyebrow text-cyan-400">Make this hour yours</p><h2 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-[-.05em] sm:text-5xl lg:text-6xl">A healthier relationship with your screen starts here.</h2><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400">Choose your device and begin with one small, meaningful change.</p><div className="mt-9 flex flex-wrap items-center justify-center gap-4"><StoreLink platform="android" location="home_bottom" className="relative inline-flex h-14 w-[188px] items-center justify-center overflow-hidden rounded-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><Image src={`${img}play-store.png`} alt="Get YourHour on Google Play" width={646} height={250} className="absolute left-1/2 top-1/2 h-[83.33px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2" /></StoreLink><StoreLink platform="ios" location="home_bottom" className="inline-flex h-14 w-[188px] items-center justify-center rounded-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><Image src={`${img}app-store.png`} alt="Get YourHour on the App Store" width={498} height={167} className="h-14 w-auto" /></StoreLink><Link href="/yourhour-tv" className="yh-button-secondary">Explore Android TV <ArrowRight className="h-4 w-4" /></Link></div></div>
+      <div className="relative mx-auto max-w-3xl">
+        <p className="yh-eyebrow text-cyan-400">Make this hour yours</p>
+        <h2 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-[-.05em] sm:text-5xl lg:text-6xl">A healthier relationship with your screen starts here.</h2>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400">Choose your device and begin with one small, meaningful change.</p>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <StoreLink platform="android" location="home_bottom" className="relative inline-flex h-[58px] w-[190px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-600 bg-black transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+            <Image src={`${img}play-store.png`} alt="Get YourHour on Google Play" width={646} height={250} className="absolute left-1/2 top-1/2 h-[83.33px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2" />
+          </StoreLink>
+          <StoreLink platform="ios" location="home_bottom" className="inline-flex h-[58px] w-[190px] shrink-0 items-center justify-center rounded-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+            <Image src={`${img}app-store.png`} alt="Get YourHour on the App Store" width={498} height={167} className="h-14 w-auto" />
+          </StoreLink>
+          <Link href="/yourhour-tv" className="yh-button-secondary h-[58px] w-[190px] shrink-0 !px-3 whitespace-nowrap"><span className="text-[13px]">Explore Android TV</span><ArrowRight className="h-4 w-4 shrink-0" /></Link>
+        </div>
+      </div>
     </section>
 
     <BlogSection />
