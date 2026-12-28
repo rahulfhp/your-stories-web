@@ -6,5 +6,6 @@
 @source "../../components/WebsiteHeader.tsx";
 @source "../../components/WebsiteFooter.tsx";
 @source "../../components/WebsiteHomePage.tsx";
+@source "../../components/reelBlocker/ReelScreenMock.tsx";
 /* The server-rendered sections need their layout even before hydration. */
 @source "../../components/websiteHome";
