@@ -1,17 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import SectionHeading from "./SectionHeading";
 
 export default function TestimonialsSection() {
-  const [selectedTestimonial, setSelectedTestimonial] = useState(null);
   const testimonials = [
     {
       name: "Nikunj Ojha",
@@ -40,144 +29,71 @@ export default function TestimonialsSection() {
       review:
         "YourHour helped the reviewer notice how often they checked their phone. They found limits for distracting apps useful, while progress information made it easier to see how their habits were improving over time.",
     },
+    {
+      name: "Doug Kelsey",
+      rating: 5,
+      date: "7 October 2026",
+      platform: "Google Play",
+      sourceUrl: "https://play.google.com/store/apps/details?hl=en_US&id=com.mindefy.phoneaddiction.mobilepe",
+      review:
+        "After six years with YourHour, Doug says his daily phone use fell from about five hours to under two. He values seeing each app's usage, the daily total, reports, and insight messages.",
+    },
+    {
+      name: "Niayesh-777",
+      rating: 5,
+      date: "30 August 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/us/app/yourhour-screen-time-control/id6784166547?see-all=reviews",
+      review:
+        "Niayesh calls YourHour a very good app and appreciates its accurate screen-time tracking. They also suggest adding a widget for seeing screen time at a glance.",
+    },
+    {
+      name: "shii640",
+      rating: 5,
+      date: "23 July 2026",
+      platform: "App Store",
+      sourceUrl: "https://apps.apple.com/in/app/yourhour-screen-time-control/id6784166547?see-all=reviews",
+      review:
+        "After waiting for YourHour to arrive on iPhone, this reviewer was happy to see the iOS app finally available.",
+    },
   ];
 
-  const marqueeTestimonials = [...testimonials, ...testimonials];
-  const isModalOpen = Boolean(selectedTestimonial);
-
-  const handleOpenReview = (testimonial) => {
-    setSelectedTestimonial(testimonial);
-  };
-
-  const handleModalOpenChange = (open) => {
-    if (!open) {
-      setSelectedTestimonial(null);
-    }
-  };
-
   return (
-    <section className="py-24 bg-slate-950 relative border-t border-slate-900 overflow-hidden">
+    <section className="overflow-hidden border-t border-slate-900 bg-slate-950 py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           badge="Testimonials"
           title="Rated by Our Users"
           subtitle="Summaries of five-star reviews from Google Play and the App Store."
         />
-        <div className="overflow-x-auto py-4 md:overflow-hidden">
-          <div className="flex flex-row gap-6 w-max snap-x snap-mandatory animate-scroll hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] md:snap-none">
-            {marqueeTestimonials.map((t, i) => {
-              const canExpandReview = t.review.length > 120;
-
-              return (
-                <div
-                  key={`${t.name}-${i}`}
-                  className="p-6 sm:p-8 min-w-[260px] sm:min-w-[320px] md:min-w-[360px] max-w-xs sm:max-w-sm md:max-w-md rounded-3xl border bg-slate-900 shadow-lg shadow-black/20 border-slate-800 hover:border-cyan-500/30 transition-all hover:-translate-y-1 snap-start flex flex-col min-h-[330px] sm:min-h-[360px]"
-                >
-                  <div className="flex items-baseline justify-between mb-6">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: 5 }).map((_, idx) => (
-                        <span
-                          key={idx}
-                          className={`text-yellow-400 text-lg ${
-                            idx < t.rating ? "" : "opacity-30"
-                          }`}
-                        >
-                          ★
-                        </span>
-                      ))}
+      </div>
+      <div className="mt-8 w-full overflow-hidden py-5 motion-reduce:overflow-x-auto">
+        <div className="animate-scroll flex w-max items-stretch hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+          {[0, 1].map((groupIndex) => (
+            <div key={groupIndex} className="flex shrink-0 gap-6 pr-6">
+              {Array.from({ length: 2 }, (_, repeatIndex) => testimonials.map((t) => {
+                const duplicate = groupIndex !== 0 || repeatIndex !== 0;
+                return (
+                  <article key={`${repeatIndex}-${t.name}`} aria-hidden={duplicate} className="flex w-[280px] shrink-0 flex-col rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20 transition-colors hover:border-cyan-500/30 sm:w-[340px] sm:p-7 lg:w-[380px] lg:p-8">
+                    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <div className="flex items-center gap-1">
+                        <span className="sr-only">{t.rating} out of 5 stars</span>
+                        {Array.from({ length: 5 }).map((_, idx) => <span key={idx} className={`text-lg text-yellow-400 ${idx < t.rating ? "" : "opacity-30"}`} aria-hidden="true">★</span>)}
+                      </div>
+                      <span className="text-xs text-slate-400 sm:text-sm">{t.platform} · {t.date}</span>
                     </div>
-                    <span className="text-slate-400 text-xs sm:text-sm">
-                      {t.platform} · {t.date}
-                    </span>
-                  </div>
-
-                  <p className="text-slate-300 leading-relaxed text-sm sm:text-base mb-3 overflow-hidden [display:-webkit-box] [-webkit-line-clamp:5] [-webkit-box-orient:vertical]">
-                    {t.review}
-                  </p>
-
-                  {canExpandReview && (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenReview(t)}
-                      className="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 text-sm font-medium mb-6 w-fit transition-colors cursor-pointer"
-                    >
-                      Read More
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </button>
-                  )}
-
-                  {!canExpandReview && <div className="mb-6" />}
-
-                  <div className="flex items-center gap-3 mt-auto">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] flex items-center justify-center text-white font-bold text-sm">
-                      {t.name.charAt(0)}
+                    <p className="mb-7 text-sm leading-relaxed text-slate-300 sm:text-base">{t.review}</p>
+                    <div className="mt-auto flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] text-sm font-bold text-white">{t.name.charAt(0)}</div>
+                      <div className="min-w-0"><div className="truncate font-bold text-white">{t.name}</div><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" tabIndex={duplicate ? -1 : undefined} className="text-xs text-cyan-300 underline">View on {t.platform}</a></div>
                     </div>
-                    <div>
-                      <div className="text-white font-bold">{t.name}</div>
-                      <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-300 underline">View on {t.platform}</a>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  </article>
+                );
+              }))}
+            </div>
+          ))}
         </div>
       </div>
-
-      <Dialog open={isModalOpen} onOpenChange={handleModalOpenChange}>
-        <DialogContent
-          overlayClassName="bg-slate-950/70 backdrop-blur-[2px]"
-          className="w-[calc(100%-1.5rem)] sm:w-full max-w-2xl border border-slate-700 bg-gradient-to-br from-slate-900/95 to-slate-950/95 text-slate-100 rounded-2xl p-0 overflow-hidden shadow-2xl shadow-black/40 [&>[data-slot='dialog-close']]:top-4 [&>[data-slot='dialog-close']]:right-4 [&>[data-slot='dialog-close']]:rounded-full [&>[data-slot='dialog-close']]:bg-slate-800/90 [&>[data-slot='dialog-close']]:p-1.5 [&>[data-slot='dialog-close']]:cursor-pointer [&>[data-slot='dialog-close']]:text-slate-200 [&>[data-slot='dialog-close']]:hover:bg-slate-700 [&>[data-slot='dialog-close']]:opacity-100"
-        >
-          {selectedTestimonial && (
-            <div className="flex max-h-[85vh] flex-col">
-              <DialogHeader className="border-b border-slate-800 px-5 sm:px-7 py-5 text-left">
-                <DialogTitle className="text-lg sm:text-xl text-white">
-                  Review Summary
-                </DialogTitle>
-              </DialogHeader>
-
-              <div className="overflow-y-auto px-5 sm:px-7 py-5 sm:py-6">
-                <div className="flex items-center justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`text-yellow-400 text-lg ${
-                          idx < selectedTestimonial.rating ? "" : "opacity-30"
-                        }`}
-                      >
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                  <span className="text-slate-400 text-xs sm:text-sm">
-                    {selectedTestimonial.platform} · {selectedTestimonial.date}
-                  </span>
-                </div>
-
-                <p className="text-slate-200 leading-relaxed text-sm sm:text-base whitespace-pre-line">
-                  {selectedTestimonial.review}
-                </p>
-
-                <div className="flex items-center gap-3 mt-7 pt-5 border-t border-slate-800">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] flex items-center justify-center text-white font-bold text-sm">
-                    {selectedTestimonial.name.charAt(0)}
-                  </div>
-                  <div>
-                    <div className="text-white font-bold">
-                      {selectedTestimonial.name}
-                    </div>
-                    <p className="text-slate-400 text-xs sm:text-sm">
-                      {selectedTestimonial.platform} · {selectedTestimonial.date}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }

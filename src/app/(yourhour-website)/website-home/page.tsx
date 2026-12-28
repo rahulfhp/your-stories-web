@@ -2,9 +2,10 @@ import "../first-paint.css";
 import WebsiteHomePage from "@/components/WebsiteHomePage";
 
 export const metadata = {
-  title: { absolute: "YourHour App: Screen Time Tracker & Digital Wellbeing App" },
+  title: { absolute: "YourHour: Screen Time Tracker, App Blocker & Parental Controls" },
   description:
-    "YourHour is a screen time tracker and digital wellbeing app. Set app limits, block Reels & Shorts, and use focus tools on Android, iPhone and Android TV.",
+    "Track screen time and app usage on Android and iPhone, block Reels and Shorts on Android, and explore Android TV parental controls with YourHour.",
+  keywords: ["YourHour", "screen time tracker", "screen time app", "app blocker for Android", "Reels blocker", "YouTube Shorts blocker", "Android TV parental controls", "digital wellbeing app", "app usage reports", "mindful phone habits"],
   alternates: { canonical: "/" },
 };
 

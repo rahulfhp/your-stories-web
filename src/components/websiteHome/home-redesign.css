@@ -59,7 +59,7 @@
   .yh-yora-message-3 { top: auto; right: auto; bottom: 0; left: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .yh-home .animate-scroll { animation: yh-testimonials-scroll 25s linear infinite; }
+  .yh-home .animate-scroll { animation: yh-testimonials-scroll 75s linear infinite; }
   .yh-art-android { animation: yh-android-float 7s ease-in-out infinite; }
   .yh-art-ios { animation: yh-ios-float 8s ease-in-out infinite; }
   .yh-art-tv { animation: yh-tv-float 9s ease-in-out infinite; }
