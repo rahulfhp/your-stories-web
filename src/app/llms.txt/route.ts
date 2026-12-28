@@ -88,7 +88,7 @@ This file provides a concise map of the most important pages and resources for t
 
   return new NextResponse(content, {
     headers: {
-      'Content-Type': 'text/plain',
+      'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=3600, s-maxage=3600',
     },
   });
