@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ArrowUpRight, BarChart3, BellRing, BookOpen, Clock3,
-  Focus, Heart, LockKeyhole, Moon, Play, ShieldCheck,
-  Sparkles, Target, Timer, Tv, WandSparkles,
+  ArrowRight, ArrowUpRight, BarChart3, BellRing, BookOpen, Check, Clock3,
+  Download, Focus, Heart, LockKeyhole, Minus, Moon, Play, Plus, ShieldCheck,
+  Sparkles, Target, Timer, Tv, WandSparkles, X,
 } from "lucide-react";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import TestimonialsSection from "./websiteHome/TestimonialsSection";
@@ -14,6 +14,7 @@ import BlogSection from "./websiteHome/BlogSection";
 import LogoTicker from "./websiteHome/LogoTicker";
 import TrustedBySection from "./websiteHome/TrustedBySection";
 import AddictionScale from "./websiteHome/AddictionScale";
+import { BlockScreenMock, PhoneFrame } from "./reelBlocker/ReelScreenMock";
 import "./websiteHome/home-redesign.css";
 
 const img = "/yourhour-website-img/";
@@ -40,12 +41,42 @@ const pillars = [
 ];
 
 const features = [
-  { icon: Play, title: "Reels & Shorts Blocker", text: "Step out of the short-video loop with supported Android blocking tools.", badge: "Android", href: "/reel-blocker", action: "Explore Reel Blocker", art: "block-reels.webp" },
-  { icon: LockKeyhole, title: "App Limits", text: "Set boundaries around distracting apps with supported platform controls.", badge: "Android · Android TV", href: "/yourhour-features", action: "Explore App Limits", art: "phoneaddiction_dashboard.webp" },
-  { icon: BarChart3, title: "Screen Time Reports", text: "See your usage patterns in available daily, weekly, and detailed reports.", badge: "Android · iOS", href: "/yourhour-ios", action: "Explore Reports", art: "ios-report-frame.webp" },
-  { icon: Moon, title: "Focus Tools", text: "Make room for more intentional screen time with supported focus tools.", badge: "Android · iOS", href: "/yourhour-features", action: "Explore Focus Features", art: "mindful-pause.webp" },
-  { icon: ShieldCheck, title: "Android TV Parental Controls", text: "Set supported TV app limits and build healthier viewing routines together.", badge: "Android TV", href: "/yourhour-tv", action: "Explore TV Controls", art: "tv-pin.webp" },
-  { icon: Target, title: "Screen Time Tracking", text: "Understand your screen habits and monitor activity on supported devices.", badge: "Android · iOS · Android TV", href: "/yourhour-features", action: "Explore Tracking", art: "phoneaddiction_reports.webp" },
+  { icon: Play, title: "Reels & Shorts Blocker", text: "Block or limit supported short-video feeds on Android while the rest of each app stays available.", badge: "Android", art: "block-reels.webp", links: [{ label: "Explore Reel Blocker", href: "/reel-blocker" }] },
+  { icon: ShieldCheck, title: "Mindful Pause", text: "Add a moment to reflect before opening selected apps, with setup tailored to each phone.", badge: "Android & iOS", art: "mindful-pause.webp", links: [{ label: "Android", href: "/android-mindful-pause" }, { label: "iOS", href: "/ios-mindful-pause" }] },
+  { icon: Target, title: "Curated Challenges", text: "Choose a No Phone, app fasting, or usage goal to put healthier habits into practice.", badge: "Android & iOS", art: "phoneaddiction_challenges.webp", links: [{ label: "Android", href: "/android-curated-challenges" }, { label: "iOS", href: "/ios-curated-challenges" }] },
+  { icon: BarChart3, title: "Multiple Reports", text: "Review daily, weekly, and monthly usage patterns on your phone.", badge: "Android & iOS", art: "ios-report-frame.webp", links: [{ label: "Android", href: "/android-multiple-reports" }, { label: "iOS", href: "/ios-multiple-reports" }] },
+  { icon: Timer, title: "Floating Time", text: "Keep an Android app-usage timer in view while you use other apps.", badge: "Android", art: "phoneaddiction_dashboard.webp", links: [{ label: "Explore Floating Time", href: "/android-floating-time" }] },
+  { icon: LockKeyhole, title: "App Limits", text: "Set daily app limits on Android and iOS, with supported app limits on Android TV.", badge: "Android · iOS · Android TV", art: "ios-dashboard-frame.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
+  { icon: Focus, title: "Addiction Level Meter", text: "See your usage level and use that awareness to guide your next step.", badge: "Android & iOS", art: "phoneaddiction_level.webp", links: [{ label: "Android", href: "/yourhour-features#addiction-level-meter" }, { label: "iOS", href: "/yourhour-ios#addiction-level-meter" }] },
+  { icon: Moon, title: "Dark & Light Mode", text: "Choose a comfortable appearance or let the app follow your phone's setting.", badge: "Android & iOS", art: "dark-light.webp", links: [{ label: "Android", href: "/yourhour-features#dark-mode" }, { label: "iOS", href: "/yourhour-ios#dark-mode" }] },
+  { icon: BarChart3, title: "Screen Time Tracking", text: "Understand screen time and activity across the devices you use.", badge: "Android · iOS · Android TV", art: "phoneaddiction_reports.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
+  { icon: ShieldCheck, title: "Parental Controls", text: "Set TV app limits and manage supported family viewing controls.", badge: "Android TV", art: "tv-pin.webp", links: [{ label: "Explore Android TV", href: "/yourhour-tv" }] },
+];
+
+const howItWorks = [
+  { icon: Download, title: "Install YourHour", text: "Download the app for your device and complete the permissions and setup it requests." },
+  { icon: BarChart3, title: "Understand Your Habits", text: "Review usage, unlock frequency, reports, and the distractions that keep pulling you back." },
+  { icon: Target, title: "Build Better Habits", text: "Set supported limits, use the tools available on your device, and check your progress." },
+];
+
+const comparison = [
+  { feature: "Screen time tracking", android: true, ios: true, tv: true },
+  { feature: "Daily & weekly reports", android: true, ios: true, tv: true },
+  { feature: "Monthly reports", android: true, ios: true, tv: false },
+  { feature: "Reels & Shorts Blocker", android: true, ios: false, tv: false },
+  { feature: "Mindful Pause", android: true, ios: true, tv: false },
+  { feature: "Curated Challenges", android: true, ios: true, tv: false },
+  { feature: "Floating Time", android: true, ios: false, tv: false },
+  { feature: "App limits", android: true, ios: true, tv: true },
+  { feature: "Addiction Level Meter", android: true, ios: true, tv: false },
+  { feature: "Dark & Light Mode", android: true, ios: true, tv: true },
+  { feature: "Parental Controls", android: false, ios: false, tv: true },
+];
+
+const faqPreview = [
+  { question: "Can I use YourHour without internet?", answer: "Core Android and iOS screen-time tools can work offline after setup. Android TV pairing, phone controls, and cloud sync need an internet connection." },
+  { question: "Is the Reels & Shorts Blocker on iPhone?", answer: "The dedicated Reel Blocker is for Android. On iPhone, YourHour offers Mindful Pause, challenges, and reports." },
+  { question: "How is my screen-time data handled?", answer: "Android usage data is processed locally. Android TV stores usage data locally and may sync it when Premium cloud sync is enabled. Some optional features ask for account details." },
 ];
 
 function StoreLink({ platform, location, children, className = "" }: { platform: "android" | "ios"; location: string; children: React.ReactNode; className?: string }) {
@@ -167,8 +198,8 @@ export default function WebsiteHomePage() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-12">
         <div className="relative z-10 min-w-0 max-w-2xl">
           <div className="yh-eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-cyan-400"><Sparkles className="h-4 w-4" aria-hidden="true" /> Digital wellbeing for every screen</div>
-          <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take control of your <span className="text-cyan-400">screen time.</span><br />Reclaim your life.</h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Understand your screen habits, reduce distractions, and build a healthier relationship with technology. Whether you use Android, iPhone, or Android TV, make every hour more meaningful.</p>
+          <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take Back Control of Your <span className="text-cyan-400">Screen Time.</span></h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Track your habits, block distractions, and build a healthier digital lifestyle with YourHour.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <StoreLink platform="android" location="home_hero" className="yh-button-primary">Download for Android <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></StoreLink>
             <StoreLink platform="ios" location="home_hero" className="yh-button-secondary">Download for iPhone <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></StoreLink>
@@ -193,6 +224,18 @@ export default function WebsiteHomePage() {
           <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} className="h-auto w-full" priority /></div>
           <div className="absolute bottom-[3%] right-[1%] rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</div>
         </div>
+      </div>
+      <div className="relative mx-auto mt-8 grid max-w-7xl gap-3 sm:grid-cols-2 lg:mt-5">
+        <Link href="/reel-blocker" className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 transition-colors hover:border-cyan-500/50 sm:p-4">
+          <Image src={`${img}block-reels.webp`} alt="YourHour Reel Blocker demonstration" width={809} height={1716} className="h-24 w-16 shrink-0 object-contain" />
+          <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-cyan-400">Reel Blocker preview</span><span className="mt-1 block text-sm leading-snug text-slate-200">See how YourHour pauses short-video scrolling on Android.</span></span>
+          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-cyan-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+        <Link href="/android-multiple-reports" className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 transition-colors hover:border-cyan-500/50 sm:p-4">
+          <Image src={`${img}phoneaddiction_reports.webp`} alt="YourHour app usage report" width={807} height={1703} className="h-24 w-16 shrink-0 object-contain" />
+          <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-cyan-400">Screen time dashboard & reports</span><span className="mt-1 block text-sm leading-snug text-slate-200">Explore usage patterns and detailed Android reports.</span></span>
+          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-cyan-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
       </div>
     </section>
 
@@ -234,8 +277,29 @@ export default function WebsiteHomePage() {
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => <article key={feature.title} className="group flex flex-col overflow-hidden rounded-[1.8rem] border border-slate-700 bg-slate-800 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-[0_20px_50px_rgba(0,0,0,.18)]">
             <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-8 pt-6"><Image src={`${img}${feature.art}`} alt="" width={430} height={310} className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-105" /></div>
-            <div className="flex flex-1 flex-col p-6 sm:p-7"><span className="mb-4 w-fit rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400">{feature.badge}</span><div className="flex items-center gap-3"><feature.icon className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3></div><p className="mt-3 leading-relaxed text-slate-400">{feature.text}</p><Link href={feature.href} className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-cyan-400 transition hover:gap-3 hover:text-white">{feature.action} <ArrowRight className="h-4 w-4" /></Link></div>
+            <div className="flex flex-1 flex-col p-6 sm:p-7"><span className="mb-4 w-fit rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400">{feature.badge}</span><div className="flex items-center gap-3"><feature.icon className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3></div><p className="mt-3 leading-relaxed text-slate-400">{feature.text}</p><div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-7">{feature.links.map((link) => <Link key={link.href} href={link.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-white">{link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}</div></div>
           </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="reel-blocker-spotlight" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 rounded-[2rem] border border-cyan-500/20 bg-slate-900 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:px-14">
+        <div className="min-w-0">
+          <SectionIntro eyebrow="Reel Blocker spotlight" title="Keep the rest of your apps. Pause the endless videos." description="On Android, YourHour can block or limit YouTube Shorts, Instagram Reels, Snapchat Spotlight, and Facebook Reels while regular videos, messages, and feeds stay available." />
+          <div className="mt-7 flex flex-wrap gap-2 text-sm text-slate-200">{["Block", "Daily limit", "Nudge", "Just track"].map((mode) => <span key={mode} className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5">{mode}</span>)}</div>
+          <p className="mt-6 max-w-xl leading-relaxed text-slate-400">Choose a mode for each supported app. YourHour asks for Android Accessibility permission to detect short-video screens; counts and watch time stay on your phone.</p>
+          <Link href="/reel-blocker" className="yh-button-primary mt-8">Explore Reel Blocker <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+        <div className="flex min-w-0 justify-center"><PhoneFrame label="YourHour Reel Blocker demonstration for YouTube Shorts" className="w-64 max-w-full"><BlockScreenMock surfaceName="YouTube Shorts" appName="YouTube" /></PhoneFrame></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" className="scroll-mt-24 bg-slate-900 px-5 py-24 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="How it works" title="Start with one small change." description="Install YourHour, understand your screen habits, and use the controls supported by your device." />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {howItWorks.map((step, index) => <article key={step.title} className="rounded-[1.8rem] border border-slate-700 bg-slate-800 p-7"><div className="flex items-center justify-between"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400"><step.icon className="h-7 w-7" aria-hidden="true" /></span><span className="text-xs font-bold tracking-[.2em] text-cyan-400">0{index + 1}</span></div><h3 className="mt-8 text-2xl font-semibold">{step.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{step.text}</p></article>)}
         </div>
       </div>
     </section>
@@ -268,12 +332,39 @@ export default function WebsiteHomePage() {
 
     <AddictionScale />
 
+    <section id="privacy" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Privacy & data security" title="Your screen habits deserve careful handling." description="YourHour on Android, iOS, and Android TV does not sniff, harvest, or phish your data. It asks for permissions tied to the tools you choose, with different handling on each platform." />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <article className="rounded-[1.8rem] border border-slate-700 bg-slate-900 p-7"><h3 className="text-xl font-semibold text-cyan-400">Android</h3><p className="mt-4 leading-relaxed text-slate-300">Usage access supports on-device screen-time tracking. Reel Blocker uses Accessibility to detect supported short-video screens. Some optional features may request account details.</p></article>
+          <article className="rounded-[1.8rem] border border-slate-700 bg-slate-900 p-7"><h3 className="text-xl font-semibold text-cyan-400">iOS</h3><p className="mt-4 leading-relaxed text-slate-300">Follow the iPhone permission prompts for the features you enable. Mindful Pause uses a personal Shortcuts automation; the Android Accessibility permission is not used on iPhone.</p></article>
+          <article className="rounded-[1.8rem] border border-slate-700 bg-slate-900 p-7"><h3 className="text-xl font-semibold text-cyan-400">Android TV</h3><p className="mt-4 leading-relaxed text-slate-300">Usage, overlay, and notification permissions support tracking, limits, and alerts. TV usage data is stored locally; Premium cloud sync can also transfer it securely when enabled.</p></article>
+        </div>
+        <Link href="/privacy-policy" className="mt-8 inline-flex items-center gap-2 font-semibold text-cyan-400 hover:text-white">Read the Privacy Policy <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+      </div>
+    </section>
+
     <section id="use-cases" className="scroll-mt-24 bg-slate-900 px-5 py-24 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Made for real life" title="Find more time for what matters to you." description="There is no single way to use your screen more thoughtfully. Start with the moment you want back." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[{ icon: BookOpen, title: "For study", text: "Notice the quick checks that break your concentration and protect time for learning." }, { icon: WandSparkles, title: "For focus", text: "Create a little more space between distractions and the work you care about." }, { icon: Tv, title: "For family time", text: "Set clearer boundaries for shared viewing with YourHour on Android TV." }].map((useCase) => <article key={useCase.title} className="rounded-[1.8rem] border border-slate-700 bg-slate-800 p-8 text-white transition-colors hover:border-cyan-500/40 sm:last:col-span-2 lg:last:col-span-1"><useCase.icon className="h-10 w-10 text-cyan-400" strokeWidth={1.5} aria-hidden="true" /><h3 className="mt-9 text-2xl font-semibold">{useCase.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{useCase.text}</p></article>)}
         </div>
+      </div>
+    </section>
+
+    <section id="platform-comparison" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Compare platforms" title="Find the tools available on your screen." description="YourHour offers different tools on Android phones, iPhone, and Android TV. Compare the supported features before you choose a device." />
+        <p className="mt-8 rounded-2xl border border-cyan-500/25 bg-cyan-500/10 px-5 py-4 leading-relaxed text-slate-200"><strong className="text-cyan-300">Offline support:</strong> Core Android and iOS screen-time tools work offline after setup. Android TV connected parental controls do not work offline; pairing, phone approvals, and cloud sync require internet.</p>
+        <p className="mt-5 text-sm text-slate-400 sm:hidden">Swipe sideways to compare all three platforms.</p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-700 bg-slate-900 sm:mt-10">
+          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+            <thead className="bg-slate-800 text-white"><tr><th scope="col" className="w-[40%] px-4 py-4 font-semibold sm:px-6">Feature</th><th scope="col" className="px-3 py-4 text-center font-semibold">Android</th><th scope="col" className="px-3 py-4 text-center font-semibold">iOS</th><th scope="col" className="px-3 py-4 text-center font-semibold">Android TV</th></tr></thead>
+            <tbody>{comparison.map((row) => <tr key={row.feature} className="border-t border-slate-700/70"><th scope="row" className="px-4 py-4 font-medium text-slate-200 sm:px-6">{row.feature}</th>{(["android", "ios", "tv"] as const).map((platform) => <td key={platform} className="px-3 py-4 text-center"><span className={`inline-flex items-center justify-center gap-1.5 ${row[platform] ? "text-cyan-300" : "text-slate-500"}`}>{row[platform] ? <Check className="h-4 w-4" aria-hidden="true" /> : <Minus className="h-4 w-4" aria-hidden="true" />}{row[platform] ? "Yes" : "—"}</span></td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p className="mt-5 text-sm leading-relaxed text-slate-400">Some features require setup, permissions, or a paid plan. <Link href="/yourhour-features" className="text-cyan-400 hover:text-white">Android details</Link> · <Link href="/yourhour-ios" className="text-cyan-400 hover:text-white">iOS details</Link> · <Link href="/yourhour-tv" className="text-cyan-400 hover:text-white">Android TV details</Link></p>
       </div>
     </section>
 
@@ -285,6 +376,16 @@ export default function WebsiteHomePage() {
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {[{ label: "Android", title: "YourHour for Android", text: "Track screen time, review reports, set limits, and explore supported distraction controls.", image: "phoneaddiction_dashboard.webp", href: "/yourhour-features", action: "Explore Android features" }, { label: "iPhone", title: "YourHour for iOS", text: "See your screen habits and explore the focus and reporting tools available for iPhone.", image: "ios-landing-dashboard.webp", href: "/yourhour-ios", action: "Explore iPhone features" }, { label: "Android TV", title: "YourHour for Android TV", text: "Manage supported TV app limits and make shared viewing more intentional.", image: "tv-hero.webp", href: "/yourhour-tv", action: "Explore TV features" }].map((platform) => <article key={platform.label} className="group flex flex-col overflow-hidden rounded-[1.8rem] border border-slate-700 bg-slate-900"><div className="flex h-52 items-end justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-7 pt-6"><Image src={`${img}${platform.image}`} alt="" width={400} height={350} className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105" /></div><div className="flex flex-1 flex-col p-7"><span className="text-xs font-bold uppercase tracking-[.2em] text-cyan-400">{platform.label}</span><h3 className="mt-3 text-2xl font-semibold">{platform.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{platform.text}</p><Link href={platform.href} className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-cyan-400 hover:text-white">{platform.action} <ArrowRight className="h-4 w-4" /></Link></div></article>)}
         </div>
+      </div>
+    </section>
+
+    <section id="faq-preview" className="scroll-mt-24 bg-slate-950 px-5 pb-24 sm:px-8 lg:pb-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionIntro eyebrow="Questions, answered" title="A few things to know before you begin." />
+        <div className="mx-auto mt-10 max-w-5xl space-y-3">
+          {faqPreview.map((item, index) => <details key={item.question} name="home-faq-preview" open={index === 0} className="group rounded-2xl border border-slate-700 bg-slate-900 px-5 py-5 sm:px-6 sm:py-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left text-lg font-semibold leading-snug text-white marker:hidden sm:text-xl [&::-webkit-details-marker]:hidden"><span>{item.question}</span><Plus className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400 group-open:hidden" aria-hidden="true" /><X className="mt-0.5 hidden h-5 w-5 shrink-0 text-cyan-400 group-open:block" aria-hidden="true" /></summary><p className="mt-5 max-w-4xl text-base leading-relaxed text-slate-400 sm:text-lg">{item.answer}</p></details>)}
+        </div>
+        <div className="mx-auto mt-7 max-w-5xl"><Link href="/faqs" className="inline-flex items-center gap-2 font-semibold text-cyan-400 hover:text-white">See all FAQs <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
       </div>
     </section>
 

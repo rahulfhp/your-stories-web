@@ -10,7 +10,7 @@ export default function TrustedBySection() {
             <span>Reclaiming Digital Lives Globally</span>
           </p>
           <h2 id="trust-heading" className="mt-2 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl">
-            Trusted by <span className="text-cyan-400">5 Million+</span> Users
+            <span className="text-cyan-400">5 Million+ Downloads</span> Worldwide
           </h2>
         </div>
         <div className="w-full border-t border-slate-700/70 pt-5 lg:border-l lg:border-t-0 lg:py-1 lg:pl-7">
