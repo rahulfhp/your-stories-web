@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import RevealOnScroll from "./RevealOnScroll";
 import SectionHeading from "./SectionHeading";
 import { createBlogSlug } from "@/lib/utils";
@@ -23,9 +24,12 @@ export default function BlogSection() {
                 className="block h-full cursor-pointer group rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all shadow-lg shadow-black/20 hover:shadow-2xl hover:shadow-cyan-900/10"
               >
                 <div className="relative w-full overflow-hidden bg-slate-800">
-                  <img
+                  <Image
                     src={post.image}
                     alt={post.title}
+                    width={post.imageWidth ?? 1200}
+                    height={post.imageHeight ?? 630}
+                    sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 32px), 400px"
                     className="block h-auto w-full transition-[filter] duration-300 group-hover:brightness-110"
                     loading="lazy"
                   />

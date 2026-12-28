@@ -121,7 +121,7 @@ export default function BlogsPage() {
                         alt={`${blog.author} avatar`}
                         width={40}
                         height={40}
-                        className={authorAvatar === "/yourhour-website-img/blog/yora.png" ? "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain" : "w-full h-full object-cover"}
+                        className={authorAvatar === "/yourhour-website-img/blog/yora.webp" ? "absolute left-[-18%] top-[-10%] w-[170%] h-[170%] max-w-none object-contain" : "w-full h-full object-cover"}
                         style={getBlogAuthorAvatarStyle(blog.author)}
                       />
                     ) : (

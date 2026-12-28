@@ -217,12 +217,16 @@ export default function WebsiteHomePage() {
             <a href="#reviews" className="inline-flex items-center gap-1.5 text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 hover:text-white">See what users say <ArrowRight className="h-3.5 w-3.5" /></a>
           </div>
         </div>
-        <div className="yh-hero-art relative z-0 mx-auto h-[min(100vw,390px)] w-full min-w-0 max-w-[690px] sm:h-[500px] lg:h-[clamp(430px,42vw,540px)]" aria-label="YourHour on Android, iPhone, and Android TV">
-          <div className="absolute left-[8%] top-[12%] h-[73%] w-[73%] rounded-full bg-cyan-500/15 blur-[65px]" />
-          <div className="yh-art-tv absolute bottom-[4%] right-0 w-[83%] drop-shadow-[0_40px_55px_rgba(0,0,0,.65)]"><Image src={`${img}tv-hero.webp`} alt="YourHour dashboard on Android TV" width={960} height={570} className="h-auto w-full" priority /></div>
-          <div className="yh-art-ios absolute right-[2%] top-[3%] w-[30%] rotate-[9deg] drop-shadow-[0_30px_35px_rgba(0,0,0,.75)]"><Image src={`${img}ios-landing-dashboard.webp`} alt="YourHour screen time dashboard on iPhone" width={296} height={592} className="h-auto w-full" priority /></div>
-          <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} className="h-auto w-full" priority /></div>
-          <div className="absolute bottom-[3%] right-[1%] rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</div>
+        <div className="mx-auto w-full min-w-0 max-w-[690px]">
+          <div className="yh-hero-art relative z-0 h-[min(100vw,390px)] w-full sm:h-[500px] lg:h-[clamp(430px,42vw,540px)]" aria-label="YourHour on Android, iPhone, and Android TV">
+            <div className="absolute left-[8%] top-[12%] h-[73%] w-[73%] rounded-full bg-cyan-500/15 blur-[65px]" />
+            <div className="yh-art-tv absolute bottom-[4%] right-0 w-[83%] drop-shadow-[0_40px_55px_rgba(0,0,0,.65)]"><Image src={`${img}tv-hero.webp`} alt="YourHour dashboard on Android TV" width={960} height={570} sizes="(max-width: 640px) 83vw, 575px" className="h-auto w-full" priority /></div>
+            <div className="yh-art-ios absolute right-[2%] top-[3%] w-[30%] rotate-[9deg] drop-shadow-[0_30px_35px_rgba(0,0,0,.75)]"><Image src={`${img}ios-landing-dashboard.webp`} alt="YourHour screen time dashboard on iPhone" width={296} height={592} sizes="(max-width: 640px) 30vw, 207px" className="h-auto w-full" priority /></div>
+            <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]"><Image src={`${img}phoneaddiction_dashboard.webp`} alt="YourHour screen time dashboard on Android" width={296} height={608} sizes="(max-width: 640px) 36vw, 250px" className="h-auto w-full" priority /></div>
+          </div>
+          <div className="relative z-30 mt-8 flex justify-center sm:justify-end">
+            <span className="rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</span>
+          </div>
         </div>
       </div>
       <div className="relative mx-auto mt-8 grid max-w-7xl gap-3 sm:grid-cols-2 lg:mt-5">
