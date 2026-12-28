@@ -8,7 +8,7 @@ import StoryTimeline from "./StoryTimeline";
 import { getStoreUrl } from "@/lib/website-analytics";
 
 const aboutUrl = "https://www.yourhourapp.com/about";
-const leadershipImage = "/yourhour-website-img/your-hour-team/rahul.jpg";
+const leadershipImage = "/yourhour-website-img/your-hour-team/rahul.webp";
 const teamImageBase = "/yourhour-website-img/your-hour-team";
 const leadershipLinkedInUrl = "https://www.linkedin.com/in/rahul-purswani-5266a419/";
 const title = "About YourHour: Screen Time & Digital Wellbeing App";
@@ -100,7 +100,7 @@ const teamRoles = [
     title: "Product Manager",
     name: "Shivam Soni",
     description: "Shivam brings product ideas and user needs into focus. At YourHour, he helps plan features and guide the app's direction.",
-    image: "shivam.jpeg",
+    image: "shivam.webp",
     imagePosition: "center 10%",
     linkedInUrl: "https://www.linkedin.com/in/shivam-soni-803068118/",
   },
@@ -108,7 +108,7 @@ const teamRoles = [
     title: "Senior Mobile App Developer",
     name: "Abhishek Dubey",
     description: "Abhishek develops mobile experiences across platforms. His work on YourHour spans the Android, iOS and Android TV apps.",
-    image: "abhishek.jpg",
+    image: "abhishek.webp",
     imagePosition: "center 5%",
     linkedInUrl: "https://www.linkedin.com/in/abhishekdubey20/",
   },
@@ -116,7 +116,7 @@ const teamRoles = [
     title: "Senior Mobile App Developer",
     name: "Lakhan Panwar",
     description: "Lakhan builds YourHour's iOS experience and supports Android app development to make screen time tools easier to use.",
-    image: "lakhan.png",
+    image: "lakhan.webp",
     imagePosition: "center center",
     imageFit: "contain",
     linkedInUrl: "https://www.linkedin.com/in/lakhan-panwar-5b3138208/",
@@ -125,7 +125,7 @@ const teamRoles = [
     title: "Senior Android Developer",
     name: "Saurabh Patil",
     description: "Saurabh builds Android experiences for phones and TVs. He has contributed to YourHour's Android and Android TV apps.",
-    image: "saurabh.jpeg",
+    image: "saurabh.webp",
     imagePosition: "center 20%",
     linkedInUrl: "https://www.linkedin.com/in/saurabh-patil-profile/",
   },
@@ -133,7 +133,7 @@ const teamRoles = [
     title: "Senior Social Media & HR",
     name: "Damini Rawat",
     description: "Damini connects YourHour with its community and supports the people behind it. Her work spans social media and HR.",
-    image: "damini.jpeg",
+    image: "damini.webp",
     imagePosition: "center 50%",
     linkedInUrl: "https://www.linkedin.com/in/damini-rawat-b45014269/",
   },
@@ -141,7 +141,7 @@ const teamRoles = [
     title: "Senior Digital Marketing Specialist",
     name: "Aman Nayak",
     description: "Aman focuses on digital marketing strategy for YourHour. He helps more people discover the app and its digital wellbeing mission.",
-    image: "aman.jpeg",
+    image: "aman.webp",
     imagePosition: "center top",
     linkedInUrl: "https://www.linkedin.com/in/aman-nayak-640790220/",
   },
@@ -157,7 +157,7 @@ const teamRoles = [
     title: "UI/UX Designer",
     name: "Archi Agrawal",
     description: "Archi shapes how YourHour looks and feels. She has designed user experiences across the Android, iOS and Android TV apps.",
-    image: "archi.jpeg",
+    image: "archi.webp",
     imagePosition: "center 75%",
     linkedInUrl: "https://www.linkedin.com/in/archi-agrawal-9a3a90327/",
   },
@@ -165,7 +165,7 @@ const teamRoles = [
     title: "Website Developer",
     name: "Nikhil Chourasiya",
     description: "Nikhil works on YourHour's web experience. He has contributed to the existing website, helping visitors learn about the app.",
-    image: "nikhil.jpeg",
+    image: "nikhil.webp",
     imagePosition: "center 50%",
     linkedInUrl: "https://www.linkedin.com/in/nikhil-chourasiya-a4aab926b/",
   },
@@ -251,7 +251,7 @@ export default function AboutPage() {
           </div>
           <div className="group relative mx-auto w-full max-w-sm motion-safe:animate-[yora-entrance_700ms_ease-out_both]">
             <div className="pointer-events-none absolute inset-x-12 bottom-4 h-1/2 rounded-full bg-cyan-500/15 opacity-60 blur-3xl transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:opacity-100" aria-hidden="true" />
-            <Image src="/yourhour-website-img/blog/yora.png" alt="Yora, the YourHour digital wellbeing companion" width={488} height={458} priority className="relative h-auto w-full object-contain transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-1 motion-safe:group-hover:scale-[1.03]" />
+            <Image src="/yourhour-website-img/blog/yora.webp" alt="Yora, the YourHour digital wellbeing companion" width={488} height={458} priority className="relative h-auto w-full object-contain transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-1 motion-safe:group-hover:scale-[1.03]" />
           </div>
         </div>
       </section>

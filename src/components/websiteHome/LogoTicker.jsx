@@ -73,8 +73,10 @@ export default function LogoTicker() {
                 <img
                   src={`/yourhour-website-img/yourhour_${logo.label}.webp`}
                   alt={logo.label}
-                  className="h-20 md:h-32 max-w-fit object-contain brightness-0 invert"
-                  loading="lazy"
+                  width={512}
+                  height={512}
+                  className="h-20 w-auto md:h-32 max-w-fit object-contain brightness-0 invert"
+                  loading={index < 8 ? "eager" : "lazy"}
                 />
               </div>
               <span className="absolute bottom-1 -right-4.5 shadow-sm rounded-full flex items-center justify-center p-1">

@@ -133,7 +133,7 @@ export default function StoryTimeline({ milestones }: { milestones: Milestone[] 
         className="pointer-events-none absolute -left-4 top-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/40 bg-slate-950/90 p-1 shadow-[0_0_20px_rgba(0,188,212,0.3)] will-change-transform sm:-left-6 sm:h-14 sm:w-14 lg:-left-7"
         aria-hidden="true"
       >
-        <Image src="/yourhour-website-img/blog/yora.png" alt="" width={56} height={56} className="h-full w-full object-contain" />
+        <Image src="/yourhour-website-img/blog/yora.webp" alt="" width={56} height={56} className="h-full w-full object-contain" />
       </span>
       <div className="space-y-6 sm:space-y-8">
         {milestones.map((milestone, index) => (

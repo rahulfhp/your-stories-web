@@ -4,6 +4,8 @@ export interface Blogs {
     category: string;
     image: string;
     imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
     author: string;
     title: string;
     date: string;
@@ -12,18 +14,18 @@ export interface Blogs {
 export function getBlogAuthorAvatar(author: string): string | null {
     const normalizedAuthor = author.trim().toLowerCase();
     if (normalizedAuthor === "rahul purswani") {
-        return "/yourhour-website-img/your-hour-team/rahul.jpg";
+        return "/yourhour-website-img/your-hour-team/rahul.webp";
     }
     if (normalizedAuthor === "nikhil chourasiya") {
-        return "/yourhour-website-img/your-hour-team/nikhil.jpeg";
+        return "/yourhour-website-img/your-hour-team/nikhil.webp";
     }
     if (normalizedAuthor === "shivam soni") {
-        return "/yourhour-website-img/your-hour-team/shivam.jpeg";
+        return "/yourhour-website-img/your-hour-team/shivam.webp";
     }
     if (normalizedAuthor === "lakhan panwar") {
-        return "/yourhour-website-img/your-hour-team/lakhan.png";
+        return "/yourhour-website-img/your-hour-team/lakhan.webp";
     }
-    return normalizedAuthor === "yora" ? "/yourhour-website-img/blog/yora.png" : null;
+    return normalizedAuthor === "yora" ? "/yourhour-website-img/blog/yora.webp" : null;
 }
 
 export function getBlogAuthorAvatarStyle(author: string) {
@@ -62,6 +64,8 @@ export const blogs: Blogs[] = [
         id: 17,
         category: "2026",
         image: "/yourhour-website-img/blog/digital-detox-2027-cover.webp",
+        imageWidth: 1200,
+        imageHeight: 630,
         imageAlt: "2027 Digital Detox Challenge: Reclaim Your First 7 Days",
         author: "Rahul Purswani",
         title: "2027 Digital Detox Challenge: Reclaim Your First 7 Days",
@@ -70,7 +74,9 @@ export const blogs: Blogs[] = [
     {
         id: 16,
         category: "2026",
-        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.png",
+        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.webp",
+        imageWidth: 1774,
+        imageHeight: 887,
         imageAlt: "5 Best App Blockers for Students",
         author: "Lakhan Panwar",
         title: "5 Best App Blockers for Students in 2027 to Reclaim Focus",
@@ -80,6 +86,8 @@ export const blogs: Blogs[] = [
         id: 15,
         category: "2026",
         image: "/yourhour-website-img/blog/how_to_block_reel.webp",
+        imageWidth: 1200,
+        imageHeight: 630,
         author: "Shivam Soni",
         title: "How to Block Instagram Reels and YouTube Shorts | Android & iOS",
         date: "December 19, 2026",
@@ -204,7 +212,7 @@ export const blogs: Blogs[] = [
 export const popularPosts = [...blogs]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || b.id - a.id)
     .slice(0, 3)
-    .map(({ id, title, date, image }) => ({ id, title, date, image }));
+    .map(({ id, title, date, image, imageWidth, imageHeight }) => ({ id, title, date, image, imageWidth, imageHeight }));
 
 // Blogs detailed data
 export interface BlogSection {
@@ -1819,7 +1827,7 @@ export const blogData: BlogData = {
         author: "Lakhan Panwar",
         date: "December 22, 2026",
         category: "2026",
-        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.png",
+        image: "/yourhour-website-img/blog/5_best_app_blockers_for_students.webp",
         imageAlt: "5 Best App Blockers for Students",
         description: "Compare the 5 best app blockers for students in 2027. Find tools with Strict Mode, study schedules, Reels and Shorts blocking, and screen-time reports.",
         keywords: ["Best App Blockers for Students", "App Blockers for Students", "Short Video Blocker", "Reels blocker app"],
