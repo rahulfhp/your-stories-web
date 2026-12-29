@@ -1,0 +1,7 @@
+import WebsiteComparisonPage, { getComparisonMetadata } from "@/components/WebsiteComparisonPage";
+
+export const metadata = getComparisonMetadata("regain");
+
+export default function YourHourVsRegainPage() {
+  return <WebsiteComparisonPage competitor="regain" />;
+}

@@ -20,7 +20,7 @@ export function getBlogAuthorAvatar(author: string): string | null {
         return "/yourhour-website-img/your-hour-team/nikhil.webp";
     }
     if (normalizedAuthor === "shivam soni") {
-        return "/yourhour-website-img/your-hour-team/shivam.webp";
+        return "/yourhour-website-img/your-hour-team/shivam_soni.webp";
     }
     if (normalizedAuthor === "lakhan panwar") {
         return "/yourhour-website-img/your-hour-team/lakhan.webp";
@@ -34,7 +34,7 @@ export function getBlogAuthorAvatarStyle(author: string) {
         return { objectPosition: "center top", transform: "scale(3)", transformOrigin: "center 40%" };
     }
     if (normalizedAuthor === "shivam soni") {
-        return { objectPosition: "center 10%", transform: "scale(3)", transformOrigin: "51% 15%" };
+        return { objectPosition: "center", transform: "scale(2.8)", transformOrigin: "51% 8%" };
     }
     if (normalizedAuthor === "lakhan panwar") {
         return { objectPosition: "center", transform: "scale(1.35)", transformOrigin: "center top" };
@@ -60,6 +60,17 @@ export function getBlogAuthorProfile(author: string): string | null {
 }
 
 export const blogs: Blogs[] = [
+    {
+        id: 19,
+        category: "2026",
+        image: "/yourhour-website-img/blog/screen-time-cover.webp",
+        imageWidth: 1200,
+        imageHeight: 630,
+        imageAlt: "How to Reduce Screen Time | Screen Time in Android | Limit Screen Time | Screen Time Tracker App",
+        author: "Lakhan Panwar",
+        title: "How to Reduce Screen Time Without Deleting Your Favourite Apps?",
+        date: "December 29, 2026",
+    },
     {
         id: 18,
         category: "2026",
@@ -2078,6 +2089,86 @@ export const blogData: BlogData = {
             {"type":"text","content":"YourHour, StayFree, AppBlock, Opal and Regain each approach the problem differently. There's no single app that's perfect for everyone."},
             {"type":"text","content":"Start by identifying your biggest distraction, choose the tool that addresses it and give yourself time to build a routine around it."},
             {"type":"text","content":"Because the goal isn't to spend more time managing your time. It's to spend less time fighting distractions and more time doing what matters."},
+        ],
+    },
+    19: {
+        id: 19,
+        title: "How to Reduce Screen Time Without Deleting Your Favourite Apps?",
+        author: "Lakhan Panwar",
+        date: "December 29, 2026",
+        category: "2026",
+        image: "/yourhour-website-img/blog/screen-time-cover.webp",
+        imageAlt: "How to Reduce Screen Time | Screen Time in Android | Limit Screen Time | Screen Time Tracker App",
+        description: "Learn how to reduce screen time without deleting your favourite apps. 7 steps for Android and iPhone: limits, focus mode, notifications and more.",
+        keywords: ["limit screen time", "screen time tracker app", "app to limit phone use", "screen time in Android", "focus app", "productivity app"],
+        sections: [
+            {"type":"text","content":"Imagine a restaurant that puts the dessert counter at the front door, at eye level, with free samples on a loop. Then it hands you a diet plan."},
+            {"type":"text","content":"That\u2019s your phone\u2019s home screen. Brightly coloured, endlessly rewarding and designed to be opened without thinking. So when we say \u201cjust use your phone less,\u201d it\u2019s no wonder it doesn\u2019t stick."},
+            {"type":"text","content":"The usual fix is drastic: delete Instagram, delete YouTube, delete everything fun and become a monk. It lasts until you need to send a friend a meme, check a lecture or look up a recipe. Then the apps are back, and so is the guilt."},
+            {"type":"text","content":"There\u2019s a better way. This guide shows you how to reduce screen time without deleting a single app, by changing your setup instead of your personality. It works on Android and iPhone, and you can finish the basics in 15 minutes."},
+            {"type":"heading","content":"Why Deleting Apps Rarely Works (and What to Do Instead)"},
+            {"type":"text","content":"Your apps aren\u2019t the enemy. YouTube is where you learn, WhatsApp is where your family lives and Instagram is where your friends share the good stuff. Deleting them removes the useful parts along with the time-wasters, and most people reinstall within days."},
+            {"type":"text","content":"The real problem is the setup around those apps: frictionless access, constant notifications and no boundaries. Fix those, and you keep what you love and lose the mindless hours."},
+            {"type":"text","content":"You\u2019re also not alone in wanting to. According to a Pew Research Center survey from 2026, more than half of US adults say they spend too much time on their phones.","links":[{"text":"Pew Research Center survey from 2026","href":"https://theprint.in/feature/over-half-of-americans-polled-say-they-are-spending-too-much-time-on-their-phones-pew-finds/3031508/"}]},
+            {"type":"heading","content":"Step 1: Find Your Top 3 Time-Drainers"},
+            {"type":"text","content":"Before you change anything, find out where your time actually goes. Chances are, most of it comes from just two to four apps, usually a short-video app, a social feed or a game."},
+            {"type":"text","content":"Check your screen time in Android: open Settings, tap Digital Wellbeing & parental controls and open the dashboard. You\u2019ll see your daily usage, notifications and how often you unlock your phone."},
+            {"type":"text","content":"On iPhone: open Settings, then Screen Time, and look at the last seven days."},
+            {"type":"text","content":"If you want more detail, such as trends over time or per-app breakdowns, a screen time tracker app can do it more clearly than the built-in tools."},
+            {"type":"text","content":"Try this: write down your top three apps and a guess for how much time you spend on each. Then compare. The gap is usually humbling, and it\u2019s your best motivation."},
+            {"type":"heading","content":"Step 2: Silence the Algorithm, Keep the Humans"},
+            {"type":"text","content":"Notifications are the biggest reason you pick up your phone when you didn\u2019t plan to. So keep alerts for real people, such as calls, messages from family and calendar reminders, and switch off alerts from algorithms: likes, follower updates, trending videos, shopping promos, and news banners."},
+            {"type":"text","content":"As one Android user found when cutting down screen time without giving up favourite apps, muting likes, comments, group chats, and promotional alerts stopped a lot of mindless pickups. Every buzz you remove is one less invitation to open an app."},
+            {"type":"heading","content":"Step 3: Rearrange Your Home Screen (Make the Good Stuff Easy)"},
+            {"type":"text","content":"Your home screen decides what you open without thinking. So put your tools first and your time-drainers a few swipes away."},
+            {"type":"list","items":["Front and centre: messages, calendar, maps, email and your favourite productivity app, such as notes or a to-do list.","Second or third page, inside a folder: the apps from your top-three list."]},
+            {"type":"text","content":"That extra swipe and tap is a tiny bit of friction, but it\u2019s often enough to make you ask, \u201cDo I actually want this?\u201d A Medium writer who cut their screen time by more than half in two weeks described this as the first change that worked, and also made their phone visually duller with a plain wallpaper.","links":[{"text":"cut their screen time by more than half in two weeks","href":"https://medium.com/@tanushwrites/how-i-cut-my-phone-screen-time-in-half-without-deleting-any-apps-e87b4584a1a5"}]},
+            {"type":"heading","content":"Step 4: Limit Screen Time With Rules That Fight Back"},
+            {"type":"text","content":"This is where most people give up, because phone limits are easy to ignore. The trick is to set limits that are realistic and a little hard to dismiss."},
+            {"type":"text","content":"Set a goal and limits together. A daily total goal, such as \u201cunder three hours\u201d, is a score to beat. Then add limits only for your top-three apps, so you don\u2019t drown in rules. Check your number each night and write it down. It feels more like a game than a punishment."},
+            {"type":"text","content":"Set the timers:"},
+            {"type":"list","items":["Android: in Digital Wellbeing, tap the hourglass next to an app and set a daily timer. When time is up, the app is paused until the next day.","iPhone: go to Settings, then Screen Time, then App Limits, and add a limit for the app."]},
+            {"type":"text","content":"Make it harder to skip. On iPhone, the Ignore Limit button lets you override a limit with one tap, so turn on Block at End of Limit and set a Screen Time passcode that someone else chooses. On Android, ask yourself honestly whether you override the timer every time. If you do, a stricter app (see below) might serve you better."},
+            {"type":"text","content":"Start gently. Set your first limit a little below your current usage, then trim it each week. Cutting from three hours to thirty minutes overnight is how limits get abandoned by Wednesday."},
+            {"type":"heading","content":"Step 5: Protect Your Best Hours With a Focus Schedule"},
+            {"type":"text","content":"A daily cap says how much you can use. A focus schedule says when. For most people, unwanted screen time happens in a few predictable windows: the middle of a work or study block, the couch after dinner and the last hour before sleep."},
+            {"type":"text","content":"So protect those windows instead of micro-managing your willpower all day:"},
+            {"type":"list","items":["Morning or afternoon work and study block: pause your distracting apps for 60 to 90 minutes.","Dinner and family time: keep the phone out of reach.","Bedtime: set an automatic wind-down for the final hour."]},
+            {"type":"text","content":"On Android, use Focus mode in Digital Wellbeing: choose the apps to pause, then set a schedule. Your work apps, calls and messages stay available. On iPhone, use Focus modes or Downtime with a set schedule."},
+            {"type":"text","content":"If you want a stronger version, a dedicated focus app can pause or block chosen apps on a schedule and make it harder to switch the block off."},
+            {"type":"heading","content":"Step 6: Replace the Scroll, Don\u2019t Just Remove It"},
+            {"type":"text","content":"If you take away a habit without replacing it, your thumb will find its way back. Pick one scroll habit and give it a better home."},
+            {"type":"list","items":["Morning in bed? Swap Instagram for a five-minute podcast or a few pages of a book.","Boredom in a queue? Use a notes app to jot down one thing you\u2019re grateful for, or just look around.","Couch after dinner? Put a puzzle, a guitar or a sketchbook within reach."]},
+            {"type":"text","content":"The goal isn\u2019t to be productive every second. It\u2019s to make the first thing your hand does an intentional choice."},
+            {"type":"heading","content":"Step 7: Create Screen-Free Zones"},
+            {"type":"text","content":"At some point, the best way to use your phone less is to be physically away from it. Pick two or three screen-free zones:"},
+            {"type":"list","items":["The first 30 minutes after waking up.","Meals.","Bed. Charge your phone outside the bedroom and use a basic alarm clock."]},
+            {"type":"text","content":"It\u2019s a simple change, but it can help you sleep better and start your day without a notification pile-up."},
+            {"type":"heading","content":"Android vs iOS: A Quick Cheat Sheet"},
+            {"type":"table","headers":["Task","Android","iOS"],"rows":[["See your usage","Settings, Digital Wellbeing & parental controls, Dashboard","Settings, Screen Time"],["Limit an app","Tap the hourglass next to the app and set a timer","Screen Time, App Limits, Add Limit"],["Make limits harder to skip","Use a stricter app with a lock mode","Turn on Block at End of Limit and add a passcode"],["Pause distractions on a schedule","Focus mode, set a schedule","Focus modes or Downtime"],["Wind down before bed","Bedtime mode","Sleep Focus"]]},
+            {"type":"text","content":"Menu names differ slightly between phone makers and software versions, so use the search bar in Settings if you can\u2019t find an option."},
+            {"type":"heading","content":"Do You Need an App to Limit Phone Use?"},
+            {"type":"text","content":"Start with what\u2019s already on your phone. If the built-in tools work for you, you\u2019re done. But if you keep tapping \u201cignore limit\u201d, or you want a clearer picture of your habits, an app to limit phone use can add the missing feedback and friction."},
+            {"type":"text","content":"A screen time tracker app can make this process easier by showing your daily usage, app-wise breakdowns and weekly trends in one place."},
+            {"type":"text","content":"For example, YourHour app helps you understand your phone habits through screen-time reports and usage insights. You can review how much time you spend on different apps, identify patterns and gradually work towards more intentional phone use. Feature availability varies by platform, so here\u2019s what you get on each.","links":[{"text":"YourHour app","href":"https://www.yourhourapp.com/"}]},
+            {"type":"subheading","content":"YourHour on Android"},
+            {"type":"text","content":"On Android, YourHour goes beyond tracking and helps you act on what you find:","links":[{"text":"Android","href":"https://www.yourhourapp.com/yourhour-features"}]},
+            {"type":"list","items":["Usage reports and insights: see how much time you spend on each app and spot patterns over time.","App usage limits: set daily limits on your biggest time-drainers.","Strict Mode: locks an app once its daily limit is reached.","Short Video Blocker: helps manage time spent watching Reels and Shorts without blocking the entire social media app."]},
+            {"type":"text","content":"Best for: people who want stronger friction, not just reminders."},
+            {"type":"text","content":"Good to know: Strict Mode and the Short Video Blocker are currently Android only."},
+            {"type":"subheading","content":"YourHour on iPhone"},
+            {"type":"text","content":"On iPhone, YourHour focuses on awareness and mindful habits. It\u2019s free to download, and it offers:","links":[{"text":"iPhone","href":"https://www.yourhourapp.com/yourhour-ios"}]},
+            {"type":"list","items":["Usage reports and insights: daily, weekly and monthly reports of your screen time and pickups, with charts and the apps behind your usage.","Addiction Level Meter: based on your average daily usage over the past seven days, it shows one of six levels, from Champion to Addicted.","Mindful Pause: set up a pause for a chosen app with a personal automation in Apple\u2019s Shortcuts app.","Curated challenges: pick a No Phone break, fast from an app or set an App Diet limit to use a chosen app more intentionally."]},
+            {"type":"text","content":"Best for: people who want to understand and change their habits without hard locks."},
+            {"type":"text","content":"Good to know: for firmer limits on iPhone, add Screen Time\u2019s App Limits with Block at End of Limit (see Step 4)."},
+            {"type":"text","content":"The important thing is to use tracking as feedback, not as a reason to feel guilty about a particular day\u2019s numbers. If your screen time hasn\u2019t changed much, look at which habit is still getting in the way and adjust one thing at a time."},
+            {"type":"heading","content":"Your 15-Minute Setup Checklist"},
+            {"type":"orderedList","items":["Open your screen time dashboard and note your top three apps.","Turn off notifications from algorithms, and keep alerts from people.","Move your top-three apps to a folder on the second or third page.","Set a limit on one app, a little below your current usage.","Switch on a focus schedule for your most important block of the day.","Pick one screen-free zone, such as the bedroom.","Write down tonight\u2019s total screen time. Repeat tomorrow."]},
+            {"type":"heading","content":"Common Mistakes to Avoid"},
+            {"type":"list","items":["Setting too many limits at once. Start with your top three apps, not twenty.","Setting limits you\u2019ll obviously ignore. If you aim for 20 minutes and you use 3 hours, you\u2019ll quit. Step down gradually.","Treating the number as the goal. Time spent studying, working or creating is not the same as mindless scrolling. Look at what you\u2019re doing, not just how long.","Relying on willpower. Make the healthy choice the easy one, with friction, schedules and locks.","Going all-or-nothing. One slip doesn\u2019t cancel your progress. Pick up again tomorrow."]},
+            {"type":"heading","content":"Final Thoughts"},
+            {"type":"text","content":"You don\u2019t have to break up with your favourite apps. You just have to stop letting them run the restaurant. Move the dessert counter to the back, put a lock on the freezer and keep the good stuff close."},
+            {"type":"text","content":"Pick two steps from this guide today, such as notifications and one limit, and try them for a week. Then add more. Small changes beat dramatic purges every time."},
         ],
     },
 };

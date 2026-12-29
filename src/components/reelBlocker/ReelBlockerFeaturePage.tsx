@@ -48,8 +48,8 @@ import {
 } from "./reelBlockerContent";
 import {
   BlockScreenMock,
+  DeviceAssetFrame,
   NudgeScreenMock,
-  PhoneFrame,
   TrackScreenMock,
 } from "./ReelScreenMock";
 
@@ -248,14 +248,9 @@ export default function ReelBlockerFeaturePage() {
               className="noscript:opacity-100! noscript:transform-none! relative"
             >
               <div className="absolute inset-0 -z-10 rounded-[3rem] bg-[#00BCD4]/20 blur-3xl" />
-              <PhoneFrame label="YourHour block screen for YouTube Shorts with the reason: I want more time for reading">
-                <BlockScreenMock
-                  surfaceName="YouTube Shorts"
-                  appName="YouTube"
-                  reason="I want more time for reading"
-                  attemptsToday={3}
-                />
-              </PhoneFrame>
+              <DeviceAssetFrame label="YourHour Instagram Reels blocked screen on Android">
+                <Image src="/yourhour-website-img/reel_blocker.webp" alt="" fill sizes="(max-width: 640px) 70vw, 288px" className="object-cover" />
+              </DeviceAssetFrame>
             </motion.div>
           </div>
         </div>
@@ -388,9 +383,9 @@ export default function ReelBlockerFeaturePage() {
               <div className="flex justify-center">
                 <div className="relative">
                   <div className="absolute inset-0 -z-10 rounded-[3rem] bg-[#00BCD4]/20 blur-3xl" />
-                  <PhoneFrame label={MODE_SCREEN_LABEL[mode.id]}>
-                    <ModeScreen mode={mode.id} />
-                  </PhoneFrame>
+                  <DeviceAssetFrame label={MODE_SCREEN_LABEL[mode.id]}>
+                    {mode.id === "block" ? <Image src="/yourhour-website-img/youtube_short_blocked.webp" alt="" fill sizes="(max-width: 640px) 70vw, 288px" className="object-cover" /> : <ModeScreen mode={mode.id} />}
+                  </DeviceAssetFrame>
                 </div>
               </div>
             </motion.div>
@@ -653,7 +648,7 @@ export default function ReelBlockerFeaturePage() {
             <RevealOnScroll delay={150} className="flex justify-center">
               <div className="relative">
                 <div className="absolute inset-0 -z-10 rounded-[3rem] bg-[#00BCD4]/25 blur-3xl" />
-                <PhoneFrame label="YourHour block screen for Instagram Reels during blocked hours, with a reason, an app to open instead and an unlock button">
+                <DeviceAssetFrame label="YourHour block screen for Instagram Reels during blocked hours, with a reason, an app to open instead and an unlock button">
                   <BlockScreenMock
                     surfaceName="Instagram Reels"
                     appName="Instagram"
@@ -664,7 +659,7 @@ export default function ReelBlockerFeaturePage() {
                     alternativeApp="Kindle"
                     unlock={{ minutes: 5, left: 2 }}
                   />
-                </PhoneFrame>
+                </DeviceAssetFrame>
               </div>
             </RevealOnScroll>
           </div>

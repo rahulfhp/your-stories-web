@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
 import { motion } from "framer-motion";
 import {
-  BlockScreenMock,
-  NudgeScreenMock,
-  PhoneFrame,
+  DeviceAssetFrame,
 } from "@/components/reelBlocker/ReelScreenMock";
 import {
   BarChart3,
@@ -154,7 +153,7 @@ export default function YourHourFeaturesModernPage() {
       {/* SHORT VIDEO BLOCKER HIGHLIGHT */}
       <section
         id="reel-blocker"
-        className="container mx-auto max-w-7xl px-4 pb-24"
+        className="mx-auto w-full max-w-[calc(80rem+1.5rem)] px-3 pb-24 sm:max-w-[calc(80rem+2.5rem)] sm:px-5"
       >
         <div className="rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
@@ -210,23 +209,13 @@ export default function YourHourFeaturesModernPage() {
               </Link>
             </div>
 
-            <div className="flex justify-center gap-4">
-              <PhoneFrame
-                label="YourHour block screen: YouTube Shorts, Blocked. The rest of YouTube still works."
-                className="w-56"
+            <div className="flex min-w-0 justify-center">
+              <DeviceAssetFrame
+                label="YourHour Instagram Reels blocked screen on Android"
+                className="w-48 max-w-full sm:w-56 lg:w-64"
               >
-                <BlockScreenMock surfaceName="YouTube Shorts" appName="YouTube" />
-              </PhoneFrame>
-              <PhoneFrame
-                label="YourHour nudge screen: Time for a pause?"
-                className="hidden sm:block w-56 mt-10"
-              >
-                <NudgeScreenMock
-                  surfaceName="Instagram Reels"
-                  reels={10}
-                  time="6 Minutes"
-                />
-              </PhoneFrame>
+                <Image src="/yourhour-website-img/reel_blocker.webp" alt="" fill sizes="(max-width: 640px) 70vw, 256px" className="object-cover" />
+              </DeviceAssetFrame>
             </div>
           </div>
         </div>
@@ -236,7 +225,7 @@ export default function YourHourFeaturesModernPage() {
       {showcaseFeatures.map((feature) => {
         const Icon = feature.icon;
         return (
-          <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl px-4 pb-24">
+          <section key={feature.id} id={feature.id} className="mx-auto w-full max-w-[calc(80rem+1.5rem)] px-3 pb-24 sm:max-w-[calc(80rem+2.5rem)] sm:px-5">
             <div className="rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10">
               <div className="grid items-center gap-10 lg:grid-cols-2">
                 <div>
@@ -277,7 +266,7 @@ export default function YourHourFeaturesModernPage() {
       {featureScreens.map((feature) => {
         const Icon = feature.icon;
         return (
-          <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl scroll-mt-24 px-4 pb-24">
+          <section key={feature.id} id={feature.id} className="mx-auto w-full max-w-[calc(80rem+1.5rem)] scroll-mt-24 px-3 pb-24 sm:max-w-[calc(80rem+2.5rem)] sm:px-5">
             <div className="grid min-w-0 items-center gap-10 rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 lg:grid-cols-2">
               <div className={`flex min-w-0 justify-center ${feature.id === "addiction-level-meter" ? "lg:order-2" : ""}`}>
                 <img src={feature.image} alt={`YourHour ${feature.title} screen`} className="w-80 max-w-full drop-shadow-2xl" loading="lazy" />
