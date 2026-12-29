@@ -139,7 +139,7 @@ export default function YourHourIOSFeaturesPage() {
       {showcaseFeatures.map((feature) => {
         const Icon = feature.icon;
         return (
-          <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl px-4 pb-24">
+          <section key={feature.id} id={feature.id} className="mx-auto w-full max-w-[calc(80rem+1.5rem)] px-3 pb-24 sm:max-w-[calc(80rem+2.5rem)] sm:px-5">
             <div className="rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10">
               <div className="grid items-center gap-10 lg:grid-cols-2">
                 <div>
@@ -172,7 +172,7 @@ export default function YourHourIOSFeaturesPage() {
       {featureScreens.map((feature) => {
         const Icon = feature.icon;
         return (
-          <section key={feature.id} id={feature.id} className="container mx-auto max-w-7xl scroll-mt-24 px-4 pb-24">
+          <section key={feature.id} id={feature.id} className="mx-auto w-full max-w-[calc(80rem+1.5rem)] scroll-mt-24 px-3 pb-24 sm:max-w-[calc(80rem+2.5rem)] sm:px-5">
             <div className="grid min-w-0 items-center gap-10 rounded-3xl border border-slate-700 bg-slate-900 p-6 md:p-10 lg:grid-cols-2">
               <div className={`flex min-w-0 justify-center ${feature.id === "addiction-level-meter" ? "lg:order-2" : ""}`}>
                 <img src={feature.image} alt={`YourHour ${feature.title} iOS screen`} className="w-80 max-w-full drop-shadow-2xl" loading="lazy" />

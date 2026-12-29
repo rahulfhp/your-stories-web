@@ -51,6 +51,12 @@ This file lists the public YourHour website pages. Follow each link for the full
 ## Android TV
 - [YourHour for Android TV](https://www.yourhourapp.com/yourhour-tv): Android TV app and parental controls.
 
+## Comparisons
+- [YourHour vs Regain](https://www.yourhourapp.com/yourhour-vs-regain): YourHour phone and Android TV workflows not listed in Regain's public feature guides.
+- [YourHour vs Opal](https://www.yourhourapp.com/yourhour-vs-opal): YourHour phone and Android TV workflows not listed in Opal's public feature guides.
+- [YourHour vs StayFree](https://www.yourhourapp.com/yourhour-vs-stayfree): YourHour phone and Android TV workflows not listed in StayFree's public feature guides.
+- [YourHour vs AppBlock](https://www.yourhourapp.com/yourhour-vs-appblock): YourHour phone and Android TV workflows not listed in AppBlock's public feature guides.
+
 ## Blog Articles
 ${blogLinks}
 

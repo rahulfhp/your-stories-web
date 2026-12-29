@@ -100,8 +100,8 @@ const teamRoles = [
     title: "Product Manager",
     name: "Shivam Soni",
     description: "Shivam brings product ideas and user needs into focus. At YourHour, he helps plan features and guide the app's direction.",
-    image: "shivam.webp",
-    imagePosition: "center 10%",
+    image: "shivam_soni.webp",
+    imagePosition: "center top",
     linkedInUrl: "https://www.linkedin.com/in/shivam-soni-803068118/",
   },
   {

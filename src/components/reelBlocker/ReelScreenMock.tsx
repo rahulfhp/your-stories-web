@@ -5,6 +5,7 @@
  */
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 /** The block screen's shield-and-hand icon (res/drawable/ic_reel_blocked.xml), drawn in white. */
 export function ReelBlockedIcon({ className = "h-20 w-20" }: { className?: string }) {
@@ -37,6 +38,38 @@ export function PhoneFrame({
     >
       <div className="absolute left-1/2 top-3 z-10 h-4 w-4 -translate-x-1/2 rounded-full bg-slate-950" />
       <div className="h-full w-full overflow-hidden rounded-[2rem]">{children}</div>
+    </div>
+  );
+}
+
+/** Places an app screen inside the existing Android or iPhone device artwork. */
+export function DeviceAssetFrame({
+  children,
+  label,
+  device = "android",
+  className = "w-56 max-w-full sm:w-64 md:w-72",
+}: {
+  children: ReactNode;
+  label: string;
+  device?: "android" | "ios";
+  className?: string;
+}) {
+  const isIos = device === "ios";
+  return (
+    <div role="img" aria-label={label} className={`${className} relative shrink-0 ${isIos ? "aspect-[1346/2680]" : "aspect-[807/1709]"}`}>
+      <Image
+        src={isIos ? "/yourhour-website-img/ios-dashboard-frame.webp" : "/yourhour-website-img/dashboard-hero.webp"}
+        alt=""
+        aria-hidden="true"
+        width={isIos ? 1346 : 807}
+        height={isIos ? 2680 : 1709}
+        sizes="(max-width: 640px) 70vw, 288px"
+        className="absolute inset-0 h-full w-full object-fill"
+      />
+      <div className={`absolute overflow-hidden ${isIos ? "inset-x-[5%] inset-y-[2.8%] rounded-[9%] bg-slate-950" : "inset-x-[3.6%] inset-y-[2.25%] bg-[#00838F]"}`} style={isIos ? undefined : { borderRadius: "4.2% / 2%" }}>
+        {children}
+      </div>
+      <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 z-10 aspect-square h-[2.6%] -translate-x-1/2 rounded-full bg-slate-950 ${isIos ? "top-[5.4%]" : "top-[4.8%]"}`} />
     </div>
   );
 }
