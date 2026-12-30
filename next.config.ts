@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Website routes import first-paint CSS. The shared full sheet stays in a dynamic chunk.
   experimental: { inlineCss: true },
   compress: true,

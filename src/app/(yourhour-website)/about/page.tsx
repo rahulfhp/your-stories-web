@@ -100,7 +100,7 @@ const teamRoles = [
     title: "Product Manager",
     name: "Shivam Soni",
     description: "Shivam brings product ideas and user needs into focus. At YourHour, he helps plan features and guide the app's direction.",
-    image: "shivam_soni.webp",
+    image: "shivam_soni.webp?v=20261229",
     imagePosition: "center top",
     linkedInUrl: "https://www.linkedin.com/in/shivam-soni-803068118/",
   },
@@ -363,7 +363,7 @@ export default function AboutPage() {
             {teamRoles.map((role) => (
               <article key={role.name} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70 hover:border-cyan-500/40 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-500 ease-in-out motion-reduce:transition-none motion-safe:hover:-translate-y-1">
                 <div className={`relative h-72 overflow-hidden ${role.imageFit === "contain" ? "bg-slate-200" : ""}`}>
-                  <Image src={`${teamImageBase}/${role.image}`} alt={role.name} fill unoptimized={role.imageFit === "contain"} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" style={{ objectPosition: role.imagePosition }} className={`${role.imageFit === "contain" ? "object-cover lg:object-contain" : "object-cover"} transition-transform duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.02]`} />
+                  <Image src={`${teamImageBase}/${role.image}`} alt={role.name} fill unoptimized={role.imageFit === "contain" || role.image.includes("?")} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" style={{ objectPosition: role.imagePosition }} className={`${role.imageFit === "contain" ? "object-cover lg:object-contain" : "object-cover"} transition-transform duration-500 ease-in-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.02]`} />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <h3 className="text-xl font-bold">{role.name}</h3>

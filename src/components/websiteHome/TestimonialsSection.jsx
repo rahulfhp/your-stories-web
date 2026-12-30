@@ -70,11 +70,11 @@ export default function TestimonialsSection() {
       <div className="mt-8 w-full overflow-hidden py-5 motion-reduce:overflow-x-auto">
         <div className="animate-scroll flex w-max items-stretch hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
           {[0, 1].map((groupIndex) => (
-            <div key={groupIndex} className="flex shrink-0 gap-6 pr-6">
-              {Array.from({ length: 2 }, (_, repeatIndex) => testimonials.map((t) => {
-                const duplicate = groupIndex !== 0 || repeatIndex !== 0;
+            <div key={groupIndex} className="flex min-w-[100vw] shrink-0 justify-around gap-6 pr-6">
+              {testimonials.map((t) => {
+                const duplicate = groupIndex !== 0;
                 return (
-                  <article key={`${repeatIndex}-${t.name}`} aria-hidden={duplicate} className="flex w-[280px] shrink-0 flex-col rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20 transition-colors hover:border-cyan-500/30 sm:w-[340px] sm:p-7 lg:w-[380px] lg:p-8">
+                  <article key={t.name} aria-hidden={duplicate} className="flex w-[280px] shrink-0 flex-col rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20 transition-colors hover:border-cyan-500/30 sm:w-[340px] sm:p-7 lg:w-[380px] lg:p-8">
                     <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <div className="flex items-center gap-1">
                         <span className="sr-only">{t.rating} out of 5 stars</span>
@@ -89,7 +89,7 @@ export default function TestimonialsSection() {
                     </div>
                   </article>
                 );
-              }))}
+              })}
             </div>
           ))}
         </div>
