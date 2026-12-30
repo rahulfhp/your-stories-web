@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, ArrowUpRight, BarChart3, BellRing, BookOpen, Check, Clock3,
-  Download, Focus, Heart, LockKeyhole, Moon, Play, Plus, ShieldCheck,
+  Download, Focus, Heart, LockKeyhole, Play, Plus, ShieldCheck,
   Sparkles, Target, Timer, Tv, WandSparkles, X,
 } from "lucide-react";
 import { getStoreUrl, trackStoreClick } from "@/lib/website-analytics";
@@ -48,7 +48,6 @@ const features = [
   { icon: Timer, title: "Floating Time", text: "Keep an Android app-usage timer in view while you use other apps.", badge: "Android", art: "floating-time-card.webp", links: [{ label: "Explore Floating Time", href: "/android-floating-time" }] },
   { icon: LockKeyhole, title: "App Limits", text: "Set daily app limits on Android and iOS, with supported app limits on Android TV.", badge: "Android · iOS · Android TV", art: "ios-dashboard-frame.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
   { icon: Focus, title: "Addiction Level Meter", text: "See your usage level and use that awareness to guide your next step.", badge: "Android & iOS", art: "phoneaddiction_level.webp", links: [{ label: "Android", href: "/yourhour-features#addiction-level-meter" }, { label: "iOS", href: "/yourhour-ios#addiction-level-meter" }] },
-  { icon: Moon, title: "Dark & Light Mode", text: "Choose a comfortable appearance or let the app follow your phone's setting.", badge: "Android & iOS", art: "dark-light.webp", links: [{ label: "Android", href: "/yourhour-features#dark-mode" }, { label: "iOS", href: "/yourhour-ios#dark-mode" }] },
   { icon: BarChart3, title: "Screen Time Tracking", text: "Understand screen time and activity across the devices you use.", badge: "Android · iOS · Android TV", art: "phoneaddiction_reports.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
 ];
 
@@ -191,18 +190,18 @@ export default function WebsiteHomePage() {
   }, []);
 
   return <main className="yh-home overflow-x-clip bg-slate-950 text-white selection:bg-cyan-500/30">
-    <section id="top" className="relative isolate overflow-x-clip bg-slate-950 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:min-h-[min(900px,100svh)] lg:pb-20 lg:pt-32">
+    <section id="top" className="relative isolate overflow-x-clip bg-slate-950 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:min-h-[min(800px,100svh)] lg:pb-20 lg:pt-32">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_77%_34%,rgba(0,188,212,.16),transparent_32%),radial-gradient(circle_at_10%_5%,rgba(74,111,173,.13),transparent_40%)]" />
       <div className="yh-orbit pointer-events-none absolute -right-64 top-0 h-[780px] w-[780px] rounded-full border border-white/5" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-12">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 xl:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] xl:gap-12">
         <div className="relative z-10 min-w-0 max-w-2xl">
           <div className="yh-eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-cyan-400"><Sparkles className="h-4 w-4" aria-hidden="true" /> Digital wellbeing for every screen</div>
           <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take Back Control of Your <span className="text-cyan-400">Screen Time.</span></h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Track your habits, block distractions, and build a healthier digital lifestyle with YourHour.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <StoreLink platform="android" location="home_hero" className="yh-button-primary"><svg viewBox="0 0 96 100" fill="currentColor" className="h-6 w-6 shrink-0 text-[#16834A]" aria-hidden="true"><path d="M29 18 22 4M67 18l7-14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /><path d="M13 39a35 35 0 0 1 70 0H13Z" /><circle cx="35" cy="27" r="3" fill="white" /><circle cx="61" cy="27" r="3" fill="white" /><rect x="13" y="42" width="70" height="40" rx="4" /><rect x="1" y="43" width="10" height="37" rx="5" /><rect x="85" y="43" width="10" height="37" rx="5" /><rect x="28" y="77" width="13" height="22" rx="6.5" /><rect x="55" y="77" width="13" height="22" rx="6.5" /></svg>Download for Android <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></StoreLink>
-            <StoreLink platform="ios" location="home_hero" className="yh-button-secondary"><svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true"><path d={appleMarkPath} /></svg>Download for iPhone <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></StoreLink>
-            <Link href="/yourhour-tv" className="yh-button-secondary"><Tv className="h-5 w-5 shrink-0" aria-hidden="true" />Explore Android TV <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+          <div className="yh-hero-ctas mt-7">
+            <StoreLink platform="android" location="home_hero" className="yh-button-secondary yh-hero-cta"><span>Download for</span><svg viewBox="0 0 96 100" fill="currentColor" className="h-5 w-5 shrink-0 text-white" aria-hidden="true"><path d="M29 18 22 4M67 18l7-14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /><path d="M13 39a35 35 0 0 1 70 0H13Z" /><circle cx="35" cy="27" r="3" fill="#020617" /><circle cx="61" cy="27" r="3" fill="#020617" /><rect x="13" y="42" width="70" height="40" rx="4" /><rect x="1" y="43" width="10" height="37" rx="5" /><rect x="85" y="43" width="10" height="37" rx="5" /><rect x="28" y="77" width="13" height="22" rx="6.5" /><rect x="55" y="77" width="13" height="22" rx="6.5" /></svg><span className="sr-only"> Android</span></StoreLink>
+            <StoreLink platform="ios" location="home_hero" className="yh-button-secondary yh-hero-cta"><span>Download for</span><svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true"><path d={appleMarkPath} /></svg><span className="sr-only"> iPhone</span></StoreLink>
+            <Link href="/yourhour-tv" className="yh-button-secondary yh-hero-cta"><span>Explore Android TV</span><Tv className="h-5 w-5 shrink-0" aria-hidden="true" /></Link>
           </div>
         </div>
         <div className="mx-auto w-full min-w-0 max-w-[690px]">
@@ -226,18 +225,6 @@ export default function WebsiteHomePage() {
             <span className="rounded-full border border-cyan-500/30 bg-slate-900/90 px-4 py-2 text-xs font-semibold text-cyan-300 shadow-xl backdrop-blur">One mindful hour at a time</span>
           </div>
         </div>
-      </div>
-      <div className="relative mx-auto mt-8 grid max-w-7xl gap-3 sm:grid-cols-2 lg:mt-5">
-        <Link href="/reel-blocker" className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 transition-colors hover:border-cyan-500/50 sm:p-4">
-          <Image src={`${img}diet_challenge.png`} alt="YourHour short-video challenge preview" width={484} height={396} className="h-24 w-20 shrink-0 object-contain" />
-          <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-cyan-400">Reel Blocker preview</span><span className="mt-1 block text-sm leading-snug text-slate-200">See how YourHour pauses short-video scrolling on Android.</span></span>
-          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-cyan-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
-        <Link href="/android-multiple-reports" className="group flex min-w-0 items-center gap-4 rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3 transition-colors hover:border-cyan-500/50 sm:p-4">
-          <Image src={`${img}phoneaddiction_reports.webp`} alt="YourHour app usage report" width={807} height={1703} className="h-24 w-16 shrink-0 object-contain" />
-          <span className="min-w-0"><span className="block text-xs font-bold uppercase tracking-wider text-cyan-400">Screen time dashboard & reports</span><span className="mt-1 block text-sm leading-snug text-slate-200">Explore usage patterns and detailed Android reports.</span></span>
-          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-cyan-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </Link>
       </div>
     </section>
 
@@ -292,15 +279,12 @@ export default function WebsiteHomePage() {
     </section>
 
     <section id="reel-blocker-spotlight" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 rounded-[2rem] border border-cyan-500/20 bg-slate-900 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:px-14">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)]">
         <div className="min-w-0">
           <SectionIntro eyebrow="Reel Blocker spotlight" title="Keep the rest of your apps. Pause the endless videos." description="On Android, YourHour can block or limit YouTube Shorts, Instagram Reels, Snapchat Spotlight, and Facebook Reels while regular videos, messages, and feeds stay available." />
           <div className="mt-7 flex flex-wrap gap-2 text-sm text-slate-200">{["Block", "Daily limit", "Nudge", "Just track"].map((mode) => <span key={mode} className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5">{mode}</span>)}</div>
           <p className="mt-6 max-w-xl leading-relaxed text-slate-400">Choose a mode for each supported app. YourHour asks for Android Accessibility permission to detect short-video screens; counts and watch time stay on your phone.</p>
-          <div className="mt-7 grid max-w-[420px] grid-cols-2 gap-3">
-            <div className="flex h-28 min-w-0 items-center justify-center sm:h-32"><Image src={`${img}diet_challenge.png`} alt="Yora with distracting social apps" width={484} height={396} sizes="(max-width: 640px) 40vw, 190px" className="h-full w-full object-contain" /></div>
-            <div className="flex h-28 min-w-0 items-center justify-center sm:h-32"><Image src={`${img}fast_challenge.png`} alt="Yora locking distracting social apps" width={484} height={396} sizes="(max-width: 640px) 40vw, 190px" className="h-full w-full object-contain" /></div>
-          </div>
+          <div className="mt-7 flex h-28 w-full max-w-[200px] items-center justify-center sm:h-32"><Image src={`${img}diet_challenge.png`} alt="Yora with distracting social apps" width={484} height={396} sizes="200px" className="h-full w-full object-contain" /></div>
           <Link href="/reel-blocker" className="yh-button-primary mt-8">Explore Reel Blocker <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <div className="relative flex min-w-0 items-center justify-center py-8 sm:py-12">
@@ -350,7 +334,7 @@ export default function WebsiteHomePage() {
     <AddictionScale />
 
     <section id="privacy" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-7xl rounded-[2rem] border border-cyan-500/25 bg-gradient-to-br from-cyan-500/10 via-slate-900 to-slate-900 p-6 shadow-[0_20px_60px_rgba(0,0,0,.15)] sm:p-10 lg:p-14">
+      <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Privacy & data security" title="Your screen habits deserve careful handling." description="YourHour on Android, iOS, and Android TV does not sniff, harvest, or phish your data. It asks for permissions tied to the tools you choose, with different handling on each platform." />
         <p className="mt-8 inline-flex max-w-full items-start gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 px-5 py-4 font-semibold leading-relaxed text-cyan-200"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />YourHour does not phish or sniff user data.</p>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -388,16 +372,7 @@ export default function WebsiteHomePage() {
 
     <div id="reviews" className="scroll-mt-24"><TestimonialsSection /></div>
 
-    <section id="platforms" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:py-32">
-      <div className="mx-auto max-w-7xl">
-        <SectionIntro eyebrow="Your device, your journey" title="Find the right YourHour for your screen." description="Each platform has its own set of tools. Explore the details for your device, then choose the app that fits your needs." />
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {[{ label: "Android", title: "YourHour for Android", text: "Track screen time, review reports, set limits, and explore supported distraction controls.", image: "phoneaddiction_dashboard.webp", href: "/yourhour-features", action: "Explore Android features" }, { label: "iPhone", title: "YourHour for iOS", text: "See your screen habits and explore the focus and reporting tools available for iPhone.", image: "ios-landing-dashboard.webp", href: "/yourhour-ios", action: "Explore iPhone features" }, { label: "Android TV", title: "YourHour for Android TV", text: "Manage supported TV app limits and make shared viewing more intentional.", image: "tv-hero.webp", href: "/yourhour-tv", action: "Explore TV features" }].map((platform) => <article key={platform.label} className="group flex flex-col overflow-hidden rounded-[1.8rem] border border-slate-700 bg-slate-900"><div className="flex h-52 items-end justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-7 pt-6"><Image src={`${img}${platform.image}`} alt="" width={400} height={350} className="h-full w-full object-contain object-bottom transition-transform duration-500 group-hover:scale-105" /></div><div className="flex flex-1 flex-col p-7"><span className="text-xs font-bold uppercase tracking-[.2em] text-cyan-400">{platform.label}</span><h3 className="mt-3 text-2xl font-semibold">{platform.title}</h3><p className="mt-3 leading-relaxed text-slate-400">{platform.text}</p><Link href={platform.href} className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-cyan-400 hover:text-white">{platform.action} <ArrowRight className="h-4 w-4" /></Link></div></article>)}
-        </div>
-      </div>
-    </section>
-
-    <section id="faq-preview" className="scroll-mt-24 bg-slate-950 px-5 pb-24 sm:px-8 lg:pb-32">
+    <section id="faq-preview" className="scroll-mt-24 bg-slate-950 px-5 py-24 sm:px-8 lg:pt-28 lg:pb-32">
       <div className="mx-auto max-w-7xl">
         <SectionIntro eyebrow="Questions, answered" title="A few things to know before you begin." />
         <div className="mx-auto mt-10 max-w-5xl space-y-3">

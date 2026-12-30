@@ -56,16 +56,16 @@ const comparisons: Record<Competitor, {
 
 const featureGroups: FeatureGroup[] = [
   {
-    title: "Shared-screen controls",
+    title: "Controls for the family TV",
     rows: [{
       title: "Dedicated Android TV app with parental controls",
       platform: "Android TV and paired Android phone",
-      yourHour: "Set per-app TV limits, protect extensions with a parental PIN, see viewing insights, and approve time requests from a paired Android phone.",
+      yourHour: "Set a daily time limit for each TV app and see how long it was used. A parental PIN protects extra time, and you can approve requests from a paired Android phone.",
       competitor: {
-        regain: "Regain's published platforms list Android phones and iPhone; no dedicated Android TV edition is listed.",
-        opal: "Opal's published platforms cover phones and Mac; no dedicated Android TV edition is listed.",
-        stayfree: "StayFree's published platforms cover phones, computers, browsers, and a watch; no dedicated Android TV edition is listed.",
-        appblock: "AppBlock's published platforms cover phones and browsers; no dedicated Android TV edition is listed.",
+        regain: "Regain lists Android phones and iPhone on its public pages, but does not list an Android TV app.",
+        opal: "Opal lists phones and Mac on its public pages, but does not list an Android TV app.",
+        stayfree: "StayFree lists phones, computers, browsers, and a watch on its public pages, but does not list an Android TV app.",
+        appblock: "AppBlock lists phones and browsers on its public pages, but does not list an Android TV app.",
       },
       href: "/yourhour-tv",
       linkLabel: "Explore YourHour for Android TV",
@@ -74,17 +74,17 @@ const featureGroups: FeatureGroup[] = [
     }],
   },
   {
-    title: "Phone awareness",
+    title: "Understand your screen time",
     rows: [
       {
         title: "Seven-day Addiction Level Meter",
         platform: "Android and iPhone",
-        yourHour: "Turn seven days of use into a named level that helps you see whether your phone habits are improving.",
+        yourHour: "YourHour uses the past seven days of phone use to give you a level. Check it over time to see how your habits change.",
         competitor: {
-          regain: "Regain lists screen-time insights, but not YourHour's seven-day level meter.",
-          opal: "Opal lists its Opal Score, but not YourHour's seven-day level meter.",
-          stayfree: "StayFree lists usage reports and graphs, but not YourHour's seven-day level meter.",
-          appblock: "AppBlock lists usage statistics, but not YourHour's seven-day level meter.",
+          regain: "Regain describes screen-time insights, but its public pages do not describe a level based on seven days of use.",
+          opal: "Opal describes its Opal Score, but its public pages do not describe a level based on seven days of use.",
+          stayfree: "StayFree describes usage reports and graphs, but its public pages do not describe a level based on seven days of use.",
+          appblock: "AppBlock describes usage statistics, but its public pages do not describe a level based on seven days of use.",
         },
         href: "/yourhour-features#addiction-level-meter",
         linkLabel: "See the Addiction Level Meter",
@@ -94,12 +94,12 @@ const featureGroups: FeatureGroup[] = [
       {
         title: "Floating app-usage timer",
         platform: "Android",
-        yourHour: "See current app, phone, or category usage over the app you are using, with a color change as a limit approaches.",
+        yourHour: "A small timer stays visible while you use other Android apps. It can show time spent in an app, on your phone, or in an app category, and changes color as you near a limit.",
         competitor: {
-          regain: "Regain describes focus and study timers, but does not list an overlay for live app or category usage.",
-          opal: "Opal describes a Focus Timer, but does not list an Android overlay for live app or category usage.",
-          stayfree: "StayFree documents a floating Pomodoro timer on Windows, but not this Android app-usage overlay.",
-          appblock: "AppBlock describes focus timers and usage limits, but does not list an overlay for live app or category usage.",
+          regain: "Regain describes focus and study timers. Its public pages do not describe a timer over Android apps that shows live usage.",
+          opal: "Opal describes a Focus Timer. Its public pages do not describe a timer over Android apps that shows live usage.",
+          stayfree: "StayFree describes a floating Pomodoro timer on Windows. Its public pages do not describe this live usage timer on Android.",
+          appblock: "AppBlock describes focus timers and usage limits. Its public pages do not describe a timer over Android apps that shows live usage.",
         },
         href: "/android-floating-time",
         linkLabel: "Explore Floating Time",
@@ -109,17 +109,17 @@ const featureGroups: FeatureGroup[] = [
     ],
   },
   {
-    title: "Short-video and habit tools",
+    title: "Short videos and habit goals",
     rows: [
       {
         title: "Four modes for each supported short-video feed",
         platform: "Android",
-        yourHour: "Choose Block, Daily limit, Nudge, or Just track separately for supported Reels, Shorts, and Spotlight feeds.",
+        yourHour: "For each supported short-video feed on Android, choose to block it, set a daily limit, get a nudge to stop, or simply track your time. You can make a different choice for each feed.",
         competitor: {
-          regain: "Regain advertises short-video blocking, but does not list this four-mode, per-feed flow.",
-          opal: "Opal lists app and website rules, but does not list this four-mode, per-feed short-video flow.",
-          stayfree: "StayFree advertises in-app blocking, but does not list this four-mode, per-feed flow.",
-          appblock: "AppBlock advertises selective Reels and Shorts blocking, but does not list this four-mode, per-feed flow.",
+          regain: "Regain describes short-video blocking. Its public pages do not describe four choices for each short-video feed.",
+          opal: "Opal describes app and website rules. Its public pages do not describe four choices for each short-video feed.",
+          stayfree: "StayFree describes blocking content within apps. Its public pages do not describe four choices for each short-video feed.",
+          appblock: "AppBlock describes blocking Reels and Shorts. Its public pages do not describe four choices for each short-video feed.",
         },
         href: "/reel-blocker",
         linkLabel: "Explore Reel Blocker",
@@ -129,12 +129,12 @@ const featureGroups: FeatureGroup[] = [
       {
         title: "No Phone, App Fasting, and Diet challenges",
         platform: "Android and iPhone",
-        yourHour: "Choose a time away from the phone, avoid a selected app, or stay within an app-time goal; Android also documents Standard and Custom paths.",
+        yourHour: "Choose one of three goals: spend a set time away from your phone (No Phone), avoid one app (App Fasting), or stay within an app time limit (Diet). Android also offers Standard and Custom challenge setups.",
         competitor: {
-          regain: "Regain lists study sessions and streaks, but not this three-goal challenge system.",
-          opal: "Opal lists focus milestones and rewards, but not this three-goal challenge system.",
-          stayfree: "StayFree lists limits and a Wellbeing Coach, but not this three-goal challenge system.",
-          appblock: "AppBlock lists focus tools and its Academy, but not this three-goal challenge system.",
+          regain: "Regain describes study sessions and streaks. Its public pages do not describe these three types of challenges.",
+          opal: "Opal describes focus milestones and rewards. Its public pages do not describe these three types of challenges.",
+          stayfree: "StayFree describes limits and a Wellbeing Coach. Its public pages do not describe these three types of challenges.",
+          appblock: "AppBlock describes focus tools and its Academy. Its public pages do not describe these three types of challenges.",
         },
         href: "/android-curated-challenges",
         linkLabel: "Explore YourHour challenges",
@@ -157,11 +157,12 @@ export function getComparisonMetadata(key: Competitor): Metadata {
 }
 
 function DownloadActions() {
+  const buttonClassName = "inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full border border-cyan-300/40 bg-[#080d1f] px-5 py-3 text-center text-sm font-semibold text-white transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-[#102035] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:w-auto";
   return (
     <div className="flex flex-wrap justify-center gap-3">
-      <a href={storeLinks.android} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full bg-[#38b7d3] px-4 py-3 text-center text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-300 sm:w-auto sm:px-5 sm:text-base">Download YourHour for Android <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
-      <a href={storeLinks.ios} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-400/10 px-4 py-3 text-center text-xs font-semibold text-white transition-colors hover:bg-cyan-400/20 sm:w-auto sm:px-5 sm:text-base">Download YourHour for iPhone <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
-      <Link href="/yourhour-tv" className="inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full border border-slate-600 px-4 py-3 text-center text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:text-cyan-300 sm:w-auto sm:px-5 sm:text-base">Explore YourHour on Android TV <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+      <a href={storeLinks.android} target="_blank" rel="noopener noreferrer" className={buttonClassName}>Download YourHour for Android <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+      <a href={storeLinks.ios} target="_blank" rel="noopener noreferrer" className={buttonClassName}>Download YourHour for iPhone <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+      <Link href="/yourhour-tv" className={buttonClassName}>Explore YourHour on Android TV <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
     </div>
   );
 }
@@ -188,8 +189,7 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
           </div>
           <h1 className="mx-auto mt-9 max-w-5xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">YourHour vs {comparison.name}: what YourHour adds.</h1>
           <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">{comparison.subtitle}</p>
-          <div className="mt-8"><DownloadActions /></div>
-          <a href="#comparison" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">Explore the feature differences <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <a href="#comparison" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#00bcd4] px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:w-auto">Explore the feature differences <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           <ul className="mx-auto mt-12 grid max-w-5xl gap-3 text-left sm:grid-cols-3">
             {comparison.summary.map((item) => <li key={item} className="flex min-w-0 items-start gap-3 rounded-2xl border border-cyan-400/20 bg-slate-900/75 p-4 text-sm leading-6 text-slate-200 sm:p-5"><Check className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" />{item}</li>)}
           </ul>
@@ -207,23 +207,28 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
       <section id="comparison" className="scroll-mt-24 border-y border-white/10 bg-slate-900 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="comparison-heading">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-400">Feature differences</p>
-          <h2 id="comparison-heading" className="mt-3 text-3xl font-bold sm:text-4xl">Where YourHour differs from {comparison.name}.</h2>
-          <p className="mt-4 max-w-4xl leading-7 text-slate-300">These YourHour workflows are not described in {comparison.name}&apos;s reviewed public feature pages. Features can change by device and app version, so an unlisted workflow is not proof that a similar feature can never exist.</p>
+          <h2 id="comparison-heading" className="mt-3 text-3xl font-bold sm:text-4xl">What YourHour offers compared with {comparison.name}.</h2>
+          <p className="mt-4 max-w-4xl leading-7 text-slate-300">For each feature, see what YourHour does and what {comparison.name} describes on its public pages. If a feature is not described there, that does not mean the app cannot offer it.</p>
           <div className="mt-12 space-y-12">
             {featureGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="text-xl font-semibold text-white sm:text-2xl">{group.title}</h3>
-                <div className="mt-5 border-t border-slate-700">
+                <div className="mt-5 space-y-4">
                   {group.rows.map((row) => (
-                    <article key={row.title} className="grid min-w-0 gap-6 border-b border-slate-700 py-7 md:grid-cols-2 md:gap-10 md:py-8">
-                      <div className="min-w-0">
+                    <article key={row.title} className="min-w-0 overflow-hidden rounded-2xl border border-slate-700 bg-[#0d172d]">
+                      <div className="border-b border-slate-700 px-5 py-5 sm:px-7">
                         <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">{row.platform}</p>
-                        <h4 className="mt-2 text-xl font-semibold leading-snug text-white">{row.title}</h4>
-                        <p className="mt-4 leading-7 text-slate-300">{row.yourHour}</p>
+                        <h4 className="mt-2 text-lg font-semibold leading-snug text-white sm:text-xl">{row.title}</h4>
                       </div>
-                      <div className="min-w-0 md:border-l md:border-slate-700 md:pl-10">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{comparison.name} public listing</p>
-                        <p className="mt-3 leading-7 text-slate-300">{row.competitor[competitor]}</p>
+                      <div className="grid md:grid-cols-2">
+                        <div className="min-w-0 bg-cyan-400/5 px-5 py-5 sm:px-7 sm:py-6 md:border-r md:border-slate-700">
+                          <p className="text-sm font-semibold text-cyan-300">YourHour</p>
+                          <p className="mt-2 leading-7 text-slate-200">{row.yourHour}</p>
+                        </div>
+                        <div className="min-w-0 border-t border-slate-700 px-5 py-5 sm:px-7 sm:py-6 md:border-t-0">
+                          <p className="text-sm font-semibold text-white">What {comparison.name} describes publicly</p>
+                          <p className="mt-2 leading-7 text-slate-300">{row.competitor[competitor]}</p>
+                        </div>
                       </div>
                     </article>
                   ))}
@@ -235,18 +240,8 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="details-heading">
+      <section id="privacy" className="scroll-mt-24 px-4 pt-16 pb-7 sm:px-6 sm:pt-24 sm:pb-10" aria-labelledby="privacy-heading">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Explore the YourHour tools</p>
-          <h2 id="details-heading" className="mt-3 max-w-4xl text-3xl font-bold sm:text-4xl">How these features work.</h2>
-          <div className="mt-9 grid gap-5 lg:grid-cols-2">
-            {features.map((feature) => { const Icon = feature.icon; return <article key={feature.title} className="rounded-3xl border border-slate-700/70 bg-slate-900/80 p-6 sm:p-8"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold sm:text-2xl">{feature.title}</h3><p className="mt-2 text-sm font-semibold text-cyan-300">{feature.platform}</p><p className="mt-4 leading-8 text-slate-300">{feature.detail}</p><Link href={feature.href} className="mt-5 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white">{feature.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>; })}
-          </div>
-        </div>
-      </section>
-
-      <section id="privacy" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="privacy-heading">
-        <div className="mx-auto max-w-7xl rounded-[2rem] border border-cyan-500/25 bg-gradient-to-br from-cyan-500/10 via-slate-900 to-slate-900 p-6 shadow-[0_20px_60px_rgba(0,0,0,.15)] sm:p-10 lg:p-14">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Privacy &amp; data security</p>
           <h2 id="privacy-heading" className="mt-3 max-w-4xl text-3xl font-bold sm:text-4xl">Your screen habits deserve careful handling.</h2>
           <p className="mt-5 max-w-4xl leading-8 text-slate-300">YourHour on Android, iPhone, and Android TV does not sniff, harvest, or phish your data. It asks for permissions tied to the tools you choose, with different handling on each platform.</p>
@@ -257,6 +252,16 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
             <article className="rounded-[1.8rem] border border-slate-700 bg-slate-900 p-6 sm:p-7"><h3 className="text-xl font-semibold text-cyan-400">Android TV</h3><p className="mt-4 leading-relaxed text-slate-300">Usage, overlay, and notification permissions support tracking, limits, and alerts. TV usage data is stored locally; Premium cloud sync can also transfer it securely when enabled.</p></article>
           </div>
           <Link href="/privacy-policy" className="mt-8 inline-flex items-center gap-2 font-semibold text-cyan-400 hover:text-white">Read the Privacy Policy <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <section className="px-4 pt-7 pb-16 sm:px-6 sm:pt-10 sm:pb-24" aria-labelledby="details-heading">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Explore the YourHour tools</p>
+          <h2 id="details-heading" className="mt-3 max-w-4xl text-3xl font-bold sm:text-4xl">How these features work.</h2>
+          <div className="mt-9 grid gap-5 lg:grid-cols-2">
+            {features.map((feature) => { const Icon = feature.icon; return <article key={feature.title} className="rounded-3xl border border-slate-700/70 bg-slate-900/80 p-6 sm:p-8"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold sm:text-2xl">{feature.title}</h3><p className="mt-2 text-sm font-semibold text-cyan-300">{feature.platform}</p><p className="mt-4 leading-8 text-slate-300">{feature.detail}</p><Link href={feature.href} className="mt-5 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white">{feature.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>; })}
+          </div>
         </div>
       </section>
 

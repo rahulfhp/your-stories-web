@@ -9,6 +9,12 @@
 .yh-button-primary:hover { background: #fff; }
 .yh-button-secondary { border: 1px solid rgba(103,232,249,.35); background: rgba(255,255,255,.04); color: #f0fbfa; }
 .yh-button-secondary:hover { border-color: #00bcd4; background: rgba(255,255,255,.1); }
+.yh-hero-ctas { display: grid; gap: .75rem; max-width: 36rem; }
+.yh-hero-cta { width: 100%; min-width: 0; min-height: 3.5rem; gap: .4rem; padding: .75rem .5rem; border-color: rgba(103,232,249,.4); background: #111d32; color: #f8fafc; font-size: .8rem; white-space: nowrap; }
+.yh-hero-cta:hover { border-color: #22d3ee; background: #172940; }
+@media (min-width: 640px) {
+  .yh-hero-ctas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .yh-yora-story { position: relative; height: 240svh; background: radial-gradient(circle at 50% 48%, rgba(8, 145, 178, .15), transparent 36%), #020617; color: #f8fafc; }
 .yh-yora-sticky { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; align-items: center; overflow: hidden; padding: clamp(6.5rem, 12vh, 8rem) clamp(1.25rem, 4vw, 4rem) clamp(1rem, 3vh, 2rem); }
 .yh-yora-heading { position: relative; z-index: 2; flex: none; text-align: center; }

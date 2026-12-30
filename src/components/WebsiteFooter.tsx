@@ -340,13 +340,13 @@ export default function WebsiteFooter() {
               >
                 Staff Augmentation Services
               </a>
-              {/* <div className="mt-8">
+              <div className="mt-8">
                 <p className="font-semibold text-base text-white mb-4 font-montserrat">COMPARISON</p>
                 <a href="/yourhour-vs-regain" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">VS Regain</a>
                 <a href="/yourhour-vs-opal" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">VS Opal</a>
                 <a href="/yourhour-vs-stayfree" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors mb-4 font-montserrat">VS StayFree</a>
                 <a href="/yourhour-vs-appblock" className="w-fit block text-sm font-medium text-slate-400 hover:text-[#00BCD4] transition-colors font-montserrat">VS AppBlock</a>
-              </div> */}
+              </div>
             </div>
 
           </div>
