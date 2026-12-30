@@ -353,7 +353,7 @@ export default function BlogDetailPage() {
             key={index}
             section={section}
             comparisonTable={blog.id === 16 && section.type === "table" && section.headers?.[0] === "App"}
-            stackTable={blog.id === 16 && section.type === "table" && section.headers?.[0] !== "App"}
+            stackTable={(blog.id === 16 && section.type === "table" && section.headers?.[0] !== "App") || (blog.id === 20 && section.type === "table")}
           />
         ))}
       </article>
