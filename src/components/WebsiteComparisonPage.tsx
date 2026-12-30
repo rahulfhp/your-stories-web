@@ -170,6 +170,40 @@ function DownloadActions() {
 export default function WebsiteComparisonPage({ competitor }: { competitor: Competitor }) {
   const comparison = comparisons[competitor];
   const features = featureGroups.flatMap((group) => group.rows);
+  const tableGroups = competitor === "opal"
+    ? featureGroups.map((group) => ({
+        ...group,
+        title: group.title === "Short videos and habit goals" ? "Habit goals" : group.title,
+        rows: group.rows.filter((row) => row.platform !== "Android"),
+      }))
+    : featureGroups;
+  const detailFeatures = competitor === "opal"
+    ? [
+        ...features.filter((feature) => feature.platform !== "Android").map((feature) => {
+          if (feature.title === "Seven-day Addiction Level Meter") {
+            return { ...feature, platform: "iOS", href: "/yourhour-ios#addiction-level-meter", linkLabel: "See the iOS Addiction Level Meter" };
+          }
+          if (feature.title === "No Phone, App Fasting, and Diet challenges") {
+            return { ...feature, platform: "iOS", href: "/ios-curated-challenges", linkLabel: "Explore iOS challenges", detail: "Choose No Phone to spend time away from your device, App Fasting to avoid a selected app, or Diet to stay within an app-time goal. Available controls vary by device and plan." };
+          }
+          return { ...feature, platform: "Android TV" };
+        }),
+        { title: "Mindful Pause", platform: "iOS", detail: "Choose an app and set up a personal Shortcuts automation. Take a guided breathing pause before opening it, then decide whether to continue or stay focused.", href: "/ios-mindful-pause", linkLabel: "Explore iOS Mindful Pause", icon: ShieldCheck },
+        { title: "Multiple Reports", platform: "iOS", detail: "Review daily, weekly, and monthly screen time, pickups, and app activity. Switch between detailed views and longer-term patterns to better understand your habits.", href: "/ios-multiple-reports", linkLabel: "Explore iOS reports", icon: BarChart3 },
+      ]
+    : features;
+  const featureText = (value: string) => {
+    if (competitor !== "opal") {
+      return value
+        .replaceAll("Android phones and iPhone", "Android phones")
+        .replaceAll("Android and iPhone", "Android");
+    }
+    return value
+      .replaceAll("Android TV and paired Android phone", "Android TV")
+      .replaceAll("A parental PIN protects extra time, and you can approve requests from a paired Android phone.", "A parental PIN protects extra time.")
+      .replaceAll("Android and iPhone", "iOS")
+      .replaceAll(" Android also offers Standard and Custom challenge setups.", "");
+  };
   const faqs = [
     { question: `Does ${comparison.name} have a dedicated Android TV app?`, answer: `${comparison.name}'s reviewed public platform pages do not list one. YourHour's Android TV app offers app limits, a parental PIN, viewing insights, and connected Android phone approvals.` },
     { question: `Does ${comparison.name} offer YourHour's four Reel Blocker modes?`, answer: `${features[3].competitor[competitor]} YourHour lets you choose Block, Daily limit, Nudge, or Just track separately for supported Android short-video feeds.` },
@@ -209,34 +243,38 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-400">Feature differences</p>
           <h2 id="comparison-heading" className="mt-3 text-3xl font-bold sm:text-4xl">What YourHour offers compared with {comparison.name}.</h2>
           <p className="mt-4 max-w-4xl leading-7 text-slate-300">For each feature, see what YourHour does and what {comparison.name} describes on its public pages. If a feature is not described there, that does not mean the app cannot offer it.</p>
-          <div className="mt-12 space-y-12">
-            {featureGroups.map((group) => (
-              <div key={group.title}>
-                <h3 className="text-xl font-semibold text-white sm:text-2xl">{group.title}</h3>
-                <div className="mt-5 space-y-4">
-                  {group.rows.map((row) => (
-                    <article key={row.title} className="min-w-0 overflow-hidden rounded-2xl border border-slate-700 bg-[#0d172d]">
-                      <div className="border-b border-slate-700 px-5 py-5 sm:px-7">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">{row.platform}</p>
-                        <h4 className="mt-2 text-lg font-semibold leading-snug text-white sm:text-xl">{row.title}</h4>
-                      </div>
-                      <div className="grid md:grid-cols-2">
-                        <div className="min-w-0 bg-cyan-400/5 px-5 py-5 sm:px-7 sm:py-6 md:border-r md:border-slate-700">
-                          <p className="text-sm font-semibold text-cyan-300">YourHour</p>
-                          <p className="mt-2 leading-7 text-slate-200">{row.yourHour}</p>
-                        </div>
-                        <div className="min-w-0 border-t border-slate-700 px-5 py-5 sm:px-7 sm:py-6 md:border-t-0">
-                          <p className="text-sm font-semibold text-white">What {comparison.name} describes publicly</p>
-                          <p className="mt-2 leading-7 text-slate-300">{row.competitor[competitor]}</p>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
+          <table className="mt-10 block w-full border-separate border-spacing-0 text-left md:table md:overflow-hidden md:rounded-2xl md:border md:border-slate-600/70">
+            <thead className="hidden bg-slate-800 text-sm md:table-header-group">
+              <tr>
+                <th scope="col" className="w-[27%] px-6 py-5 font-semibold text-white">Feature</th>
+                <th scope="col" className="w-[36.5%] border-l border-slate-600/70 px-6 py-5 font-semibold text-cyan-300">YourHour</th>
+                <th scope="col" className="w-[36.5%] border-l border-slate-600/70 px-6 py-5 font-semibold text-white">{comparison.name}</th>
+              </tr>
+            </thead>
+            {tableGroups.map((group) => (
+              <tbody key={group.title} className="block md:table-row-group">
+                <tr className="block md:table-row">
+                  <th colSpan={3} scope="colgroup" className="block border-y border-slate-600/70 bg-slate-800/60 px-5 py-3 text-sm font-semibold text-cyan-300 md:table-cell md:px-6">{group.title}</th>
+                </tr>
+                {group.rows.map((row) => (
+                  <tr key={row.title} className="mb-4 block overflow-hidden rounded-xl border border-slate-600/70 bg-slate-950/50 md:table-row md:rounded-none md:border-0">
+                    <th scope="row" className="block px-5 py-5 text-left align-top md:table-cell md:border-b md:border-slate-600/70 md:px-6 md:py-6">
+                      <span className="block text-base font-semibold leading-snug text-white">{row.title}</span>
+                      <span className="mt-2 block text-xs font-medium uppercase tracking-wide text-cyan-300">{featureText(row.platform)}</span>
+                    </th>
+                    <td className="block border-t border-slate-600/70 px-5 py-5 align-top leading-7 text-slate-200 md:table-cell md:border-b md:border-l md:border-t-0 md:px-6 md:py-6">
+                      <span className="mb-2 block text-sm font-semibold text-cyan-300 md:hidden">YourHour</span>
+                      {featureText(row.yourHour)}
+                    </td>
+                    <td className="block border-t border-slate-600/70 px-5 py-5 align-top leading-7 text-slate-300 md:table-cell md:border-b md:border-l md:border-t-0 md:px-6 md:py-6">
+                      <span className="mb-2 block text-sm font-semibold text-white md:hidden">{comparison.name}</span>
+                      {featureText(row.competitor[competitor])}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
             ))}
-          </div>
-          <p className="mt-8 text-sm leading-6 text-slate-400">Reviewed 29 December 2026. Feature availability can vary by device, app version, and plan.</p>
+          </table>
         </div>
       </section>
 
@@ -259,8 +297,8 @@ export default function WebsiteComparisonPage({ competitor }: { competitor: Comp
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Explore the YourHour tools</p>
           <h2 id="details-heading" className="mt-3 max-w-4xl text-3xl font-bold sm:text-4xl">How these features work.</h2>
-          <div className="mt-9 grid gap-5 lg:grid-cols-2">
-            {features.map((feature) => { const Icon = feature.icon; return <article key={feature.title} className="rounded-3xl border border-slate-700/70 bg-slate-900/80 p-6 sm:p-8"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold sm:text-2xl">{feature.title}</h3><p className="mt-2 text-sm font-semibold text-cyan-300">{feature.platform}</p><p className="mt-4 leading-8 text-slate-300">{feature.detail}</p><Link href={feature.href} className="mt-5 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white">{feature.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>; })}
+          <div className={`mt-9 grid gap-5 ${competitor === "opal" ? "md:grid-cols-2 lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+            {detailFeatures.map((feature) => { const Icon = feature.icon; return <article key={feature.title} className="rounded-3xl border border-slate-700/70 bg-slate-900/80 p-6 sm:p-8"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3 className="mt-6 text-xl font-semibold sm:text-2xl">{feature.title}</h3><p className="mt-2 text-sm font-semibold text-cyan-300">{feature.platform}</p><p className="mt-4 leading-8 text-slate-300">{feature.detail}</p><Link href={feature.href} className="mt-5 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white">{feature.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>; })}
           </div>
         </div>
       </section>
