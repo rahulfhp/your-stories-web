@@ -65,19 +65,16 @@
   .yh-yora-message-3 { top: auto; right: auto; bottom: 0; left: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .yh-home .animate-scroll { animation: yh-testimonials-scroll 75s linear infinite; }
   .yh-art-android { animation: yh-android-float 7s ease-in-out infinite; }
   .yh-art-ios { animation: yh-ios-float 8s ease-in-out infinite; }
   .yh-art-tv { animation: yh-tv-float 9s ease-in-out infinite; }
   .yh-yora-float { animation: yh-yora-float 6s ease-in-out infinite; }
 }
-@keyframes yh-testimonials-scroll { to { transform: translateX(-50%); } }
 @keyframes yh-android-float { 0%, 100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-12px) rotate(-7deg); } }
 @keyframes yh-ios-float { 0%, 100% { transform: translateY(0) rotate(9deg); } 50% { transform: translateY(-14px) rotate(7deg); } }
 @keyframes yh-tv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes yh-yora-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (max-width: 640px) { .yh-home .yh-hero-art { height: min(100vw, 390px); } }
 @media (prefers-reduced-motion: reduce) {
-  .yh-home .animate-scroll { animation: none; }
   .yh-yora-message { transition: none; }
 }

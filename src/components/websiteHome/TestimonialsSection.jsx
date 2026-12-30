@@ -1,6 +1,88 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import SectionHeading from "./SectionHeading";
 
 export default function TestimonialsSection() {
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const cards = Array.from(track.children);
+    if (cards.length < 2) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wrapped = cards.map(() => false);
+    let positions = [];
+    let cardWidth = 0;
+    let cycleWidth = 0;
+    let distance = 0;
+    let previousTime = 0;
+    let frame = 0;
+    let visible = false;
+
+    const measure = () => {
+      distance = 0;
+      previousTime = 0;
+      track.style.transform = "";
+      cards.forEach((card, index) => {
+        card.style.transform = "";
+        wrapped[index] = false;
+      });
+      positions = cards.map((card) => card.offsetLeft);
+      cardWidth = cards[0].offsetWidth;
+      cycleWidth = (positions[1] - positions[0]) * cards.length;
+    };
+
+    const animate = (now) => {
+      frame = window.requestAnimationFrame(animate);
+      const elapsed = previousTime ? Math.min(now - previousTime, 100) : 0;
+      previousTime = now;
+      if (document.hidden || viewport.matches(":hover, :focus-within") || !cycleWidth) return;
+
+      distance = (distance + (elapsed * cycleWidth) / 75000) % cycleWidth;
+      cards.forEach((card, index) => {
+        const shouldWrap = positions[index] + cardWidth <= distance;
+        if (shouldWrap === wrapped[index]) return;
+        card.style.transform = shouldWrap ? `translateX(${cycleWidth}px)` : "";
+        wrapped[index] = shouldWrap;
+      });
+      track.style.transform = `translate3d(${-distance}px, 0, 0)`;
+    };
+
+    const syncAnimation = () => {
+      if (visible && !reducedMotion.matches && !frame) {
+        previousTime = 0;
+        frame = window.requestAnimationFrame(animate);
+      } else if ((!visible || reducedMotion.matches) && frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+        previousTime = 0;
+      }
+      if (reducedMotion.matches) measure();
+    };
+
+    measure();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncAnimation();
+    }, { rootMargin: "200px" });
+    observer.observe(viewport);
+    window.addEventListener("resize", measure);
+    reducedMotion.addEventListener("change", syncAnimation);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      reducedMotion.removeEventListener("change", syncAnimation);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const testimonials = [
     {
       name: "Nikunj Ojha",
@@ -67,30 +149,23 @@ export default function TestimonialsSection() {
           subtitle="Summaries of five-star reviews from Google Play and the App Store."
         />
       </div>
-      <div className="mt-8 w-full overflow-hidden py-5 motion-reduce:overflow-x-auto">
-        <div className="animate-scroll flex w-max items-stretch hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-          {[0, 1].map((groupIndex) => (
-            <div key={groupIndex} className="flex min-w-[100vw] shrink-0 justify-around gap-6 pr-6">
-              {testimonials.map((t) => {
-                const duplicate = groupIndex !== 0;
-                return (
-                  <article key={t.name} aria-hidden={duplicate} className="flex w-[280px] shrink-0 flex-col rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20 transition-colors hover:border-cyan-500/30 sm:w-[340px] sm:p-7 lg:w-[380px] lg:p-8">
-                    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <div className="flex items-center gap-1">
-                        <span className="sr-only">{t.rating} out of 5 stars</span>
-                        {Array.from({ length: 5 }).map((_, idx) => <span key={idx} className={`text-lg text-yellow-400 ${idx < t.rating ? "" : "opacity-30"}`} aria-hidden="true">★</span>)}
-                      </div>
-                      <span className="text-xs text-slate-400 sm:text-sm">{t.platform} · {t.date}</span>
-                    </div>
-                    <p className="mb-7 text-sm leading-relaxed text-slate-300 sm:text-base">{t.review}</p>
-                    <div className="mt-auto flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] text-sm font-bold text-white">{t.name.charAt(0)}</div>
-                      <div className="min-w-0"><div className="truncate font-bold text-white">{t.name}</div><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" tabIndex={duplicate ? -1 : undefined} className="text-xs text-cyan-300 underline">View on {t.platform}</a></div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+      <div ref={viewportRef} className="mt-8 w-full overflow-hidden py-5 motion-reduce:overflow-x-auto">
+        <div ref={trackRef} className="relative flex w-max min-w-[125vw] items-stretch justify-between gap-6 will-change-transform motion-reduce:min-w-max motion-reduce:will-change-auto">
+          {testimonials.map((t) => (
+            <article key={t.name} className="flex w-[280px] shrink-0 flex-col rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/20 transition-colors hover:border-cyan-500/30 sm:w-[340px] sm:p-7 lg:w-[380px] lg:p-8">
+              <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <div className="flex items-center gap-1">
+                  <span className="sr-only">{t.rating} out of 5 stars</span>
+                  {Array.from({ length: 5 }).map((_, idx) => <span key={idx} className={`text-lg text-yellow-400 ${idx < t.rating ? "" : "opacity-30"}`} aria-hidden="true">★</span>)}
+                </div>
+                <span className="text-xs text-slate-400 sm:text-sm">{t.platform} · {t.date}</span>
+              </div>
+              <p className="mb-7 text-sm leading-relaxed text-slate-300 sm:text-base">{t.review}</p>
+              <div className="mt-auto flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#00BCD4] text-sm font-bold text-white">{t.name.charAt(0)}</div>
+                <div className="min-w-0"><div className="truncate font-bold text-white">{t.name}</div><a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-300 underline">View on {t.platform}</a></div>
+              </div>
+            </article>
           ))}
         </div>
       </div>
