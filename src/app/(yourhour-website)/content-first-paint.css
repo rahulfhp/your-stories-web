@@ -1,6 +1,7 @@
 @import "./first-paint.css";
 
 @source "../../components/PopularBlogs.tsx";
+@source "../../components/WebsiteComparisonPage.tsx";
 @source "../../components/reelBlocker";
 @source "../not-found.tsx";
 @source "./";
