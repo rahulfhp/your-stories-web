@@ -40,15 +40,15 @@ const pillars = [
 ];
 
 const features = [
-  { icon: Play, title: "Reels & Shorts Blocker", text: "Block or limit supported short-video feeds on Android while the rest of each app stays available.", badge: "Android", art: "block-reels.webp", links: [{ label: "Explore Reel Blocker", href: "/reel-blocker" }] },
-  { icon: ShieldCheck, title: "Mindful Pause", text: "Add a moment to reflect before opening selected apps, with setup tailored to each phone.", badge: "Android & iOS", art: "mindful-pause.webp", links: [{ label: "Android", href: "/android-mindful-pause" }, { label: "iOS", href: "/ios-mindful-pause" }] },
-  { icon: ShieldCheck, title: "Parental Controls", text: "Set supported app limits on Android and manage family viewing on Android TV.", badge: "Android & Android TV", art: "tv-pin.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "Android TV", href: "/yourhour-tv" }] },
-  { icon: Target, title: "Curated Challenges", text: "Choose a No Phone, app fasting, or usage goal to put healthier habits into practice.", badge: "Android & iOS", art: "phoneaddiction_challenges.webp", links: [{ label: "Android", href: "/android-curated-challenges" }, { label: "iOS", href: "/ios-curated-challenges" }] },
-  { icon: BarChart3, title: "Multiple Reports", text: "Review daily, weekly, and monthly usage patterns on your phone.", badge: "Android & iOS", art: "ios-report-frame.webp", links: [{ label: "Android", href: "/android-multiple-reports" }, { label: "iOS", href: "/ios-multiple-reports" }] },
-  { icon: Timer, title: "Floating Time", text: "Keep an Android app-usage timer in view while you use other apps.", badge: "Android", art: "floating-time-card.webp", links: [{ label: "Explore Floating Time", href: "/android-floating-time" }] },
-  { icon: LockKeyhole, title: "App Limits", text: "Set daily app limits on Android and iOS, with supported app limits on Android TV.", badge: "Android · iOS · Android TV", art: "ios-dashboard-frame.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
-  { icon: Focus, title: "Addiction Level Meter", text: "See your usage level and use that awareness to guide your next step.", badge: "Android & iOS", art: "phoneaddiction_level.webp", links: [{ label: "Android", href: "/yourhour-features#addiction-level-meter" }, { label: "iOS", href: "/yourhour-ios#addiction-level-meter" }] },
-  { icon: BarChart3, title: "Screen Time Tracking", text: "Understand screen time and activity across the devices you use.", badge: "Android · iOS · Android TV", art: "phoneaddiction_reports.webp", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
+  { icon: Play, title: "Reels & Shorts Blocker", text: "Block or limit supported short-video feeds on Android while the rest of each app stays available.", badge: "Android", art: "block-reels.webp", artAlt: "YourHour Reels and Shorts blocker screen", links: [{ label: "Explore Reel Blocker", href: "/reel-blocker" }] },
+  { icon: ShieldCheck, title: "Mindful Pause", text: "Add a moment to reflect before opening selected apps, with setup tailored to each phone.", badge: "Android & iOS", art: "mindful-pause.webp", artAlt: "YourHour Mindful Pause app screen", links: [{ label: "Android", href: "/android-mindful-pause" }, { label: "iOS", href: "/ios-mindful-pause" }] },
+  { icon: ShieldCheck, title: "Parental Controls", text: "Set supported app limits on Android and manage family viewing on Android TV.", badge: "Android & Android TV", art: "tv-pin.webp", artAlt: "YourHour Android TV PIN screen", links: [{ label: "Android", href: "/yourhour-features" }, { label: "Android TV", href: "/yourhour-tv" }] },
+  { icon: Target, title: "Curated Challenges", text: "Choose a No Phone, app fasting, or usage goal to put healthier habits into practice.", badge: "Android & iOS", art: "phoneaddiction_challenges.webp", artAlt: "YourHour curated phone habit challenges", links: [{ label: "Android", href: "/android-curated-challenges" }, { label: "iOS", href: "/ios-curated-challenges" }] },
+  { icon: BarChart3, title: "Multiple Reports", text: "Review daily, weekly, and monthly usage patterns on your phone.", badge: "Android & iOS", art: "ios-report-frame.webp", artAlt: "YourHour iPhone screen time reports", links: [{ label: "Android", href: "/android-multiple-reports" }, { label: "iOS", href: "/ios-multiple-reports" }] },
+  { icon: Timer, title: "Floating Time", text: "Keep an Android app-usage timer in view while you use other apps.", badge: "Android", art: "floating-time-card.webp", artAlt: "YourHour Android dashboard with a floating 00:27 usage timer", links: [{ label: "Explore Floating Time", href: "/android-floating-time" }] },
+  { icon: LockKeyhole, title: "App Limits", text: "Set daily app limits on Android and iOS, with supported app limits on Android TV.", badge: "Android · iOS · Android TV", art: "ios-dashboard-frame.webp", artAlt: "YourHour iPhone dashboard with app limits", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
+  { icon: Focus, title: "Addiction Level Meter", text: "See your usage level and use that awareness to guide your next step.", badge: "Android & iOS", art: "phoneaddiction_level.webp", artAlt: "YourHour phone usage level screen", links: [{ label: "Android", href: "/yourhour-features#addiction-level-meter" }, { label: "iOS", href: "/yourhour-ios#addiction-level-meter" }] },
+  { icon: BarChart3, title: "Screen Time Tracking", text: "Understand screen time and activity across the devices you use.", badge: "Android · iOS · Android TV", art: "phoneaddiction_reports.webp", artAlt: "YourHour screen time and app usage reports", links: [{ label: "Android", href: "/yourhour-features" }, { label: "iOS", href: "/yourhour-ios" }, { label: "Android TV", href: "/yourhour-tv" }] },
 ];
 
 const howItWorks = [
@@ -197,7 +197,7 @@ export default function WebsiteHomePage() {
         <div className="relative z-10 min-w-0 max-w-2xl">
           <div className="yh-eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-4 py-2 text-cyan-400"><Sparkles className="h-4 w-4" aria-hidden="true" /> Digital wellbeing for every screen</div>
           <h1 className="mt-6 text-[clamp(2.7rem,9vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[clamp(3.3rem,6vw,4.5rem)] lg:text-[clamp(3.1rem,3.8vw,4rem)]">Take Back Control of Your <span className="text-cyan-400">Screen Time.</span></h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Track your habits, block distractions, and build a healthier digital lifestyle with YourHour. See where your time goes in clear reports, set supported app limits, and pause before opening distracting apps. Choose the tools available on your device and make more time for study, focus, and family.</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">Use YourHour as a screen time tracker to spot habits, block distractions, and build a healthier digital lifestyle. See where your time goes in clear reports, set supported app limits, and pause before opening distracting apps. Choose the tools available on your device and make more time for study, focus, and family.</p>
           <div className="yh-hero-ctas mt-7">
             <StoreLink platform="android" location="home_hero" className="yh-button-secondary yh-hero-cta"><span>Download for</span><svg viewBox="0 0 96 100" fill="currentColor" className="h-5 w-5 shrink-0 text-white" aria-hidden="true"><path d="M29 18 22 4M67 18l7-14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /><path d="M13 39a35 35 0 0 1 70 0H13Z" /><circle cx="35" cy="27" r="3" fill="#020617" /><circle cx="61" cy="27" r="3" fill="#020617" /><rect x="13" y="42" width="70" height="40" rx="4" /><rect x="1" y="43" width="10" height="37" rx="5" /><rect x="85" y="43" width="10" height="37" rx="5" /><rect x="28" y="77" width="13" height="22" rx="6.5" /><rect x="55" y="77" width="13" height="22" rx="6.5" /></svg><span className="sr-only"> Android</span></StoreLink>
             <StoreLink platform="ios" location="home_hero" className="yh-button-secondary yh-hero-cta"><span>Download for</span><svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true"><path d={appleMarkPath} /></svg><span className="sr-only"> iPhone</span></StoreLink>
@@ -212,9 +212,9 @@ export default function WebsiteHomePage() {
             <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]">
               <DeviceAssetFrame label="YourHour light-theme Android dashboard with Instagram as the most used and most visited app" className="w-full">
                 <div className="relative h-full w-full overflow-hidden bg-white">
-                  <Image src={`${img}android_white_dashboard.webp`} alt="" fill sizes="(max-width: 640px) 36vw, 250px" className="object-cover" priority />
+                  <Image src={`${img}android_white_dashboard.webp`} alt="Android white dashboard" fill sizes="(max-width: 640px) 36vw, 250px" className="object-cover" priority />
                   {["left-[10%]", "left-[56%]"].map((position) => <div key={position} className={`absolute top-[55.9%] h-[10.2%] w-[34%] bg-white [container-type:inline-size] ${position}`}>
-                    <Image src={`${img}instagram-app.webp`} alt="" width={110} height={110} className="absolute left-1/2 top-[6%] h-auto w-[31%] -translate-x-1/2 rounded-[20%]" priority />
+                    <Image src={`${img}instagram-app.webp`} alt="Instagram app" width={110} height={110} className="absolute left-1/2 top-[6%] h-auto w-[31%] -translate-x-1/2 rounded-[20%]" priority />
                     <span className="absolute left-0 top-[68%] w-full text-center text-[10.7cqw] font-bold leading-[1.1] text-[#1c1c1c]" style={{ fontFamily: "Roboto, Arial, sans-serif" }}>Instagram</span>
                   </div>)}
                 </div>
@@ -268,11 +268,28 @@ export default function WebsiteHomePage() {
             <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-b from-slate-800 to-slate-900 px-8 pt-6">
               {feature.title === "Floating Time" ? (
                 <div className="relative aspect-[1078/2278] h-full shrink-0 origin-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
-                  <Image src={`${img}${feature.art}`} alt="YourHour Android dashboard with a floating 00:27 usage timer" fill sizes="80px" className="object-contain" />
+                  <Image src={`${img}${feature.art}`} alt={feature.artAlt} fill sizes="80px" className="object-contain" />
                 </div>
-              ) : <Image src={`${img}${feature.art}`} alt="" width={430} height={310} className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-105" />}
+              ) : <Image src={`${img}${feature.art}`} alt={feature.artAlt} width={430} height={310} className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-105" />}
             </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-7"><span className="mb-4 w-fit rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400">{feature.badge}</span><div className="flex items-center gap-3"><feature.icon className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3></div><p className="mt-3 leading-relaxed text-slate-400">{feature.text}</p><div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-7">{feature.links.map((link) => <Link key={link.href} href={link.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-white">{link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}</div></div>
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <span className="mb-4 w-fit rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-400">{feature.badge}</span>
+              <div className="flex items-center gap-3"><feature.icon className="h-5 w-5 shrink-0 text-cyan-400" aria-hidden="true" /><h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3></div>
+              <p className="mt-3 leading-relaxed text-slate-400">{feature.text}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-7">
+                {feature.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="inline-flex min-h-7 items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-cyan-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                  >
+                    {link.label}
+                    {(link.label === "Android" || link.label === "iOS" || link.label === "Android TV") && <span className="sr-only"> for {feature.title}</span>}
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </div>
           </article>)}
         </div>
       </div>
@@ -288,10 +305,10 @@ export default function WebsiteHomePage() {
           <Link href="/reel-blocker" className="yh-button-primary mt-8">Explore Reel Blocker <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <div className="relative flex min-w-0 items-center justify-center py-8 sm:py-12">
-          <div aria-hidden="true" className="yh-yora-float absolute left-0 top-[8%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:left-[5%] sm:gap-2 sm:p-2 sm:text-xs"><Image src={`${img}instagram-app.webp`} alt="" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>Instagram<span className="block text-cyan-300">Reels blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
-          <div aria-hidden="true" className="yh-yora-float absolute right-0 top-[24%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:right-[3%] sm:gap-2 sm:p-2 sm:text-xs" style={{ animationDelay: "-2s" }}><Image src={`${img}youtube-app.webp`} alt="" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>YouTube<span className="block text-cyan-300">Shorts blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
+          <div aria-hidden="true" className="yh-yora-float absolute left-0 top-[8%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:left-[5%] sm:gap-2 sm:p-2 sm:text-xs"><Image src={`${img}instagram-app.webp`} alt="Instagram app" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>Instagram<span className="block text-cyan-300">Reels blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
+          <div aria-hidden="true" className="yh-yora-float absolute right-0 top-[24%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:right-[3%] sm:gap-2 sm:p-2 sm:text-xs" style={{ animationDelay: "-2s" }}><Image src={`${img}youtube-app.webp`} alt="YouTube app" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>YouTube<span className="block text-cyan-300">Shorts blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
           <div aria-hidden="true" className="yh-yora-float absolute bottom-[20%] left-0 z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:left-[4%] sm:gap-2 sm:p-2 sm:text-xs" style={{ animationDelay: "-4s" }}><span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-950 text-cyan-300 sm:h-8 sm:w-8"><svg viewBox="0 0 32 32" fill="currentColor" className="h-5 w-5 sm:h-6 sm:w-6"><path d="M18 4h4c.5 3.5 2.4 5.5 6 6v4c-2.4-.1-4.5-.9-6-2.3v10.1a7.2 7.2 0 1 1-7.2-7.2c.4 0 .8 0 1.2.1v4a3.2 3.2 0 1 0 2 3V4Z" /></svg></span><span>TikTok<span className="block text-cyan-300">Video blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
-          <DeviceAssetFrame label="YourHour Instagram Reels blocked screen on Android" className="w-48 max-w-[64%] sm:w-60 sm:max-w-[70%]"><Image src={`${img}reel_blocker.webp`} alt="" fill sizes="(max-width: 640px) 45vw, 240px" className="object-cover" /></DeviceAssetFrame>
+          <DeviceAssetFrame label="YourHour Instagram Reels blocked screen on Android" className="w-48 max-w-[64%] sm:w-60 sm:max-w-[70%]"><Image src={`${img}reel_blocker.webp`} alt="Reel blocker" fill sizes="(max-width: 640px) 45vw, 240px" className="object-cover" /></DeviceAssetFrame>
         </div>
       </div>
     </section>
