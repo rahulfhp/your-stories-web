@@ -14,7 +14,6 @@ import BlogSection from "./websiteHome/BlogSection";
 import LogoTicker from "./websiteHome/LogoTicker";
 import TrustedBySection from "./websiteHome/TrustedBySection";
 import AddictionScale from "./websiteHome/AddictionScale";
-import { DeviceAssetFrame } from "./reelBlocker/ReelScreenMock";
 import "./websiteHome/home-redesign.css";
 
 const img = "/yourhour-website-img/";
@@ -86,6 +85,14 @@ function SectionIntro({ eyebrow, title, description }: { eyebrow: string; title:
     <p className="yh-eyebrow text-cyan-400">{eyebrow}</p>
     <h2 className="mt-4 text-4xl font-semibold leading-[1.13] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.5rem]">{title}</h2>
     {description && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">{description}</p>}
+  </div>;
+}
+
+function HomepageDeviceFrame({ children, label, frameAlt, className }: { children: React.ReactNode; label: string; frameAlt: string; className: string }) {
+  return <div role="img" aria-label={label} className={`${className} relative aspect-[807/1709] shrink-0`}>
+    <Image src={`${img}dashboard-hero.webp`} alt={frameAlt} aria-hidden="true" width={807} height={1709} sizes="(max-width: 640px) 70vw, 288px" className="absolute inset-0 h-full w-full object-fill" />
+    <div className="absolute inset-x-[3.6%] inset-y-[2.25%] overflow-hidden bg-[#00838F]" style={{ borderRadius: "4.2% / 2%" }}>{children}</div>
+    <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[4.8%] z-10 aspect-square h-[2.6%] -translate-x-1/2 rounded-full bg-slate-950" />
   </div>;
 }
 
@@ -210,7 +217,7 @@ export default function WebsiteHomePage() {
             <div className="yh-art-tv absolute bottom-[4%] right-0 w-[83%] drop-shadow-[0_40px_55px_rgba(0,0,0,.65)]"><Image src={`${img}tv-hero.webp`} alt="YourHour dashboard on Android TV" width={960} height={570} sizes="(max-width: 640px) 83vw, 575px" className="h-auto w-full" priority /></div>
             <div className="yh-art-ios absolute right-[2%] top-[3%] w-[30%] rotate-[9deg] drop-shadow-[0_30px_35px_rgba(0,0,0,.75)]"><Image src={`${img}ios-landing-dashboard.webp`} alt="YourHour screen time dashboard on iPhone" width={296} height={592} sizes="(max-width: 640px) 30vw, 207px" className="h-auto w-full" priority /></div>
             <div className="yh-art-android absolute bottom-[1%] left-[10%] z-20 w-[36%] rotate-[-9deg] drop-shadow-[0_32px_40px_rgba(0,0,0,.8)] sm:left-[7%] lg:left-[8%]">
-              <DeviceAssetFrame label="YourHour light-theme Android dashboard with Instagram as the most used and most visited app" className="w-full">
+              <HomepageDeviceFrame label="YourHour light-theme Android dashboard with Instagram as the most used and most visited app" frameAlt="YourHour Android phone frame around the screen time dashboard" className="w-full">
                 <div className="relative h-full w-full overflow-hidden bg-white">
                   <Image src={`${img}android_white_dashboard.webp`} alt="Android white dashboard" fill sizes="(max-width: 640px) 36vw, 250px" className="object-cover" priority />
                   {["left-[10%]", "left-[56%]"].map((position) => <div key={position} className={`absolute top-[55.9%] h-[10.2%] w-[34%] bg-white [container-type:inline-size] ${position}`}>
@@ -218,7 +225,7 @@ export default function WebsiteHomePage() {
                     <span className="absolute left-0 top-[68%] w-full text-center text-[10.7cqw] font-bold leading-[1.1] text-[#1c1c1c]" style={{ fontFamily: "Roboto, Arial, sans-serif" }}>Instagram</span>
                   </div>)}
                 </div>
-              </DeviceAssetFrame>
+              </HomepageDeviceFrame>
             </div>
           </div>
           <div className="relative z-30 mt-8 flex justify-center sm:justify-end">
@@ -308,7 +315,7 @@ export default function WebsiteHomePage() {
           <div aria-hidden="true" className="yh-yora-float absolute left-0 top-[8%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:left-[5%] sm:gap-2 sm:p-2 sm:text-xs"><Image src={`${img}instagram-app.webp`} alt="Instagram app" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>Instagram<span className="block text-cyan-300">Reels blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
           <div aria-hidden="true" className="yh-yora-float absolute right-0 top-[24%] z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:right-[3%] sm:gap-2 sm:p-2 sm:text-xs" style={{ animationDelay: "-2s" }}><Image src={`${img}youtube-app.webp`} alt="YouTube app" width={36} height={36} className="h-6 w-6 rounded-md sm:h-8 sm:w-8" /><span>YouTube<span className="block text-cyan-300">Shorts blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
           <div aria-hidden="true" className="yh-yora-float absolute bottom-[20%] left-0 z-10 flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-slate-800/95 p-1.5 text-[9px] font-bold leading-tight text-white shadow-xl shadow-black/30 backdrop-blur-sm sm:left-[4%] sm:gap-2 sm:p-2 sm:text-xs" style={{ animationDelay: "-4s" }}><span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-950 text-cyan-300 sm:h-8 sm:w-8"><svg viewBox="0 0 32 32" fill="currentColor" className="h-5 w-5 sm:h-6 sm:w-6"><path d="M18 4h4c.5 3.5 2.4 5.5 6 6v4c-2.4-.1-4.5-.9-6-2.3v10.1a7.2 7.2 0 1 1-7.2-7.2c.4 0 .8 0 1.2.1v4a3.2 3.2 0 1 0 2 3V4Z" /></svg></span><span>TikTok<span className="block text-cyan-300">Video blocked</span></span><ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400 sm:h-4 sm:w-4" /></div>
-          <DeviceAssetFrame label="YourHour Instagram Reels blocked screen on Android" className="w-48 max-w-[64%] sm:w-60 sm:max-w-[70%]"><Image src={`${img}reel_blocker.webp`} alt="Reel blocker" fill sizes="(max-width: 640px) 45vw, 240px" className="object-cover" /></DeviceAssetFrame>
+          <HomepageDeviceFrame label="YourHour Instagram Reels blocked screen on Android" frameAlt="YourHour Android phone frame around the Reels blocker screen" className="w-48 max-w-[64%] sm:w-60 sm:max-w-[70%]"><Image src={`${img}reel_blocker.webp`} alt="Reel blocker" fill sizes="(max-width: 640px) 45vw, 240px" className="object-cover" /></HomepageDeviceFrame>
         </div>
       </div>
     </section>
